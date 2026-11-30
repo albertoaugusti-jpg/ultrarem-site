@@ -49,7 +49,7 @@ export default function Fondatori() {
         </Cols>
       </Sec>
 
-      <CtaBand title={c.ctaT} text={c.ctaX} a={{ href: "/contatti", label: c.ctaA }} b={{ href: "/percorsi/diario-di-bordo", label: c.ctaB }} />
+      <CtaBand title={c.ctaT} text={c.ctaX} a={{ href: "/contatti", label: c.ctaA }} b={{ href: "/prova/diario-di-bordo", label: c.ctaB }} />
     </Page>
   );
 }

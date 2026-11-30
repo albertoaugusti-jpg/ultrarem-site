@@ -14,6 +14,8 @@ import { pageHref } from "@/content/seo";
 import Seo from "@/components/Seo";
 import Guida from "@/pages/Guida";
 import Officina from "@/pages/Officina";
+import ProvaDiario from "@/pages/ProvaDiario";
+import ProvaMarinai from "@/pages/ProvaMarinai";
 
 function Router() {
   return (
@@ -24,6 +26,8 @@ function Router() {
       <Route path="/come-funziona" component={ComeFunziona} />
       <Route path="/percorsi" component={ComeFunziona} />
       <Route path="/percorsi/:slug" component={Percorso} />
+      <Route path="/prova/diario-di-bordo" component={ProvaDiario} />
+      <Route path="/prova/i-marinai-del-tempo" component={ProvaMarinai} />
       <Route path="/ricerca" component={Ricerca} />
       <Route path="/guide/:slug" component={Guida} />
       <Route path="/storie" component={Storie} />

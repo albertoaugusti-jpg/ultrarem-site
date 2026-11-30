@@ -18,7 +18,7 @@ const T = {
     mail: "Scrivici", mailX: "Ti rispondiamo noi, di persona.", phone: "Telefono", phoneX: "Chiamaci, rispondiamo noi.",
     sK: "Dove siamo", sT: "Due sedi.", legal: "Sede legale", ops: "Sede operativa", map: "Apri la mappa",
     cK: "La società", cT: "UltraRem S.r.l.", cX: "Start-up innovativa. Partita IVA e codice fiscale 14404030968, REA MI-2780427. PEC: ",
-    ctaT: "Preferisci cominciare subito?", ctaX: "Creazione del Diario: 290 € per dieci ore di raccolta, PDF e dodici mesi di conservazione. Consultazione separata: 20 €/mese. Altre dieci ore di raccolta: 200 €.", ctaA: "Inizia dal Diario di bordo", ctaB: "Scrivici",
+    ctaT: "Preferisci provare subito?", ctaX: "Un'ora gratuita con il companion, senza impegno: se poi acquisti, quanto hai raccontato non va perso. Creazione del Diario: 290 € per dieci ore di raccolta, PDF e dodici mesi di conservazione. Consultazione separata: 20 €/mese.", ctaA: "Prova gratis un'ora", ctaB: "Scrivici",
   },
   en: {
     k: "Contact", a: "Write to us, ", b: "we reply in person.",
@@ -27,7 +27,7 @@ const T = {
     mail: "Write to us", mailX: "We reply ourselves, in person.", phone: "Phone", phoneX: "Call us, we answer ourselves.",
     sK: "Where we are", sT: "Two offices.", legal: "Registered office", ops: "Operating office", map: "Open the map",
     cK: "The company", cT: "UltraRem S.r.l.", cX: "Innovative start-up. VAT and tax code 14404030968, REA MI-2780427. PEC: ",
-    ctaT: "Would you rather start right away?", ctaX: "Diary creation: €290 for ten gathering hours, a PDF and twelve months of storage. Separate consultation: €20/month. Ten more gathering hours: €200.", ctaA: "Start with the Diario di bordo", ctaB: "Write to us",
+    ctaT: "Would you rather try it right away?", ctaX: "A free hour with the companion, no commitment: if you then purchase, what you recounted is not lost. Diary creation: €290 for ten gathering hours, a PDF and twelve months of storage. Separate consultation: €20/month.", ctaA: "Try a free hour", ctaB: "Write to us",
   },
   fr: {
     k: "Contact", a: "Écrivez-nous, ", b: "nous répondons nous-mêmes.",
@@ -36,7 +36,7 @@ const T = {
     mail: "Écrivez-nous", mailX: "Nous répondons nous-mêmes.", phone: "Téléphone", phoneX: "Appelez-nous, nous répondons nous-mêmes.",
     sK: "Où nous trouver", sT: "Deux sites.", legal: "Siège social", ops: "Siège opérationnel", map: "Ouvrir la carte",
     cK: "La société", cT: "UltraRem S.r.l.", cX: "Start-up innovante. TVA et code fiscal 14404030968, REA MI-2780427. PEC : ",
-    ctaT: "Vous préférez commencer tout de suite ?", ctaX: "Création du Diario : 290 € pour dix heures de collecte, PDF et douze mois de conservation. Consultation séparée : 20 €/mois. Dix heures supplémentaires : 200 €.", ctaA: "Commencer par le Diario di bordo", ctaB: "Écrivez-nous",
+    ctaT: "Vous préférez essayer tout de suite ?", ctaX: "Une heure gratuite avec le companion, sans engagement : si vous achetez ensuite, ce que vous avez raconté n'est pas perdu. Création du Diario : 290 € pour dix heures de collecte, PDF et douze mois de conservation. Consultation séparée : 20 €/mois.", ctaA: "Essayez gratuitement une heure", ctaB: "Écrivez-nous",
   },
   de: {
     k: "Kontakt", a: "Schreiben Sie uns, ", b: "wir antworten persönlich.",
@@ -45,7 +45,7 @@ const T = {
     mail: "Schreiben Sie uns", mailX: "Wir antworten selbst, persönlich.", phone: "Telefon", phoneX: "Rufen Sie uns an, wir nehmen selbst ab.",
     sK: "Wo wir sind", sT: "Zwei Standorte.", legal: "Sitz der Gesellschaft", ops: "Operativer Sitz", map: "Karte öffnen",
     cK: "Die Gesellschaft", cT: "UltraRem S.r.l.", cX: "Innovatives Start-up. USt-IdNr. und Steuernummer 14404030968, REA MI-2780427. PEC: ",
-    ctaT: "Lieber gleich beginnen?", ctaX: "Erstellung des Diario: 290 € für zehn Stunden Sammlung, PDF und zwölf Monate Aufbewahrung. Abfrage gesondert: 20 €/Monat. Weitere zehn Stunden Sammlung: 200 €.", ctaA: "Mit dem Diario di bordo beginnen", ctaB: "Schreiben Sie uns",
+    ctaT: "Lieber gleich ausprobieren?", ctaX: "Eine kostenlose Stunde mit dem Companion, unverbindlich: Kaufst du danach, geht das Erzählte nicht verloren. Erstellung des Diario: 290 € für zehn Stunden Sammlung, PDF und zwölf Monate Aufbewahrung. Abfrage gesondert: 20 €/Monat.", ctaA: "Eine Stunde gratis probieren", ctaB: "Schreiben Sie uns",
   },
 };
 
@@ -88,7 +88,7 @@ export default function Contatti() {
         <p style={{ margin: 0, maxWidth: 760 }}>{t.cX}<a href={`mailto:${CONTACT.pec}`} style={{ color: RED, fontWeight: 700 }}>{CONTACT.pec}</a></p>
       </Sec>
 
-      <CtaBand title={t.ctaT} text={t.ctaX} a={{ href: "/percorsi/diario-di-bordo", label: t.ctaA }} b={{ href: `mailto:${CONTACT.email}`, label: t.ctaB }} />
+      <CtaBand title={t.ctaT} text={t.ctaX} a={{ href: "/prova/diario-di-bordo", label: t.ctaA }} b={{ href: `mailto:${CONTACT.email}`, label: t.ctaB }} />
     </Page>
   );
 }

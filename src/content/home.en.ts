@@ -28,7 +28,7 @@ export const en: HomeContent = {
           "One user, one diary: only its adult owner can consult it",
           "A selectable voice of the Diary’s own; no avatar and no cloning of your voice"
         ],
-        "note": "Gathering and consultation are separate. €290 does not include ongoing consultation. Storage-only terms after the first year remain to be defined."
+        "note": "Gathering and consultation are separate. €290 does not include ongoing consultation. The first twelve months of storage are included in the €290; from the second year the Diary stays active only with the €20/month subscription, otherwise it is closed (you can export it first)."
       },
       {
         "tag": "Step 2 · certified path",
@@ -141,9 +141,9 @@ export const en: HomeContent = {
     "ladderBtn": "All the paths",
     "learn": "Discover",
     "whoBtn": "Meet the Founders",
-    "ctaTitle": "Start with the Diario di bordo.",
-    "ctaText": "Creation: €290 for ten hours of gathering, a PDF notebook and twelve months of storage. Separate consultation: €20/month. Additional gathering: €200 for ten more hours.",
-    "ctaA": "Discover the Diario di bordo",
+    "ctaTitle": "Try a free hour of the Diario di bordo.",
+    "ctaText": "One hour with the companion, to see how it works before deciding: it gathers and releases nothing. If you then choose to continue, that hour already counts toward the ten included in the €290 creation (ten hours of gathering, a PDF notebook and twelve months of storage). Separate consultation: €20/month. Additional gathering: €200 for ten more hours.",
+    "ctaA": "Try a free hour",
     "ctaB": "Write to us",
     "ctaProject": "Discover the project",
     "ricBtn": "University and research",

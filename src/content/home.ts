@@ -27,7 +27,7 @@ export const ladder = {
         "Un utente, un diario: lo consulta soltanto il titolare maggiorenne",
         "Voce propria del Diario, selezionabile; nessun avatar e nessuna clonazione della tua voce"
       ],
-      "note": "Raccolta e consultazione sono distinte. I 290 € non includono la consultazione continuativa. La sola conservazione dopo il primo anno resta da definire."
+      "note": "Raccolta e consultazione sono distinte. I 290 € non includono la consultazione continuativa. I primi dodici mesi di conservazione sono compresi nei 290 €; dal secondo anno il Diario resta attivo solo con l’abbonamento di 20 €/mese, altrimenti viene chiuso (puoi comunque esportarlo prima)."
     },
     {
       "tag": "Gradino 2 · percorso certificato",
@@ -143,9 +143,9 @@ export const ui = {
   "ladderBtn": "Tutti i percorsi",
   "learn": "Scopri",
   "whoBtn": "Conosci i Founder",
-  "ctaTitle": "Comincia dal Diario di bordo.",
-  "ctaText": "Creazione: 290 €, con dieci ore di raccolta, quaderno PDF e dodici mesi di conservazione. Consultazione separata: 20 €/mese. Raccolta aggiuntiva: 200 € per altre dieci ore.",
-  "ctaA": "Scopri il Diario di bordo",
+  "ctaTitle": "Prova gratis un'ora del Diario di bordo.",
+  "ctaText": "Un'ora con il companion, per capire come funziona prima di decidere: non raccoglie né rilascia nulla. Se poi scegli di proseguire, quell'ora conta già nelle dieci incluse nei 290 € di creazione (dieci ore di raccolta, quaderno PDF e dodici mesi di conservazione). Consultazione separata: 20 €/mese. Raccolta aggiuntiva: 200 € per altre dieci ore.",
+  "ctaA": "Prova gratis un'ora",
   "ctaB": "Scrivici",
   "ctaProject": "Scopri il progetto",
   "ricBtn": "Università e ricerca",

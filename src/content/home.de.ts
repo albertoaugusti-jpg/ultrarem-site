@@ -28,7 +28,7 @@ export const de: HomeContent = {
           "Ein Nutzer, ein Tagebuch: nur der volljährige Inhaber kann es abfragen",
           "Eigene, wählbare Stimme des Diario; kein Avatar und kein Klonen deiner Stimme"
         ],
-        "note": "Sammlung und Abfrage sind getrennt. Die 290 € umfassen keine laufende Abfrage. Bedingungen für reine Aufbewahrung nach dem ersten Jahr sind noch festzulegen."
+        "note": "Sammlung und Abfrage sind getrennt. Die 290 € umfassen keine laufende Abfrage. Die ersten zwölf Monate Aufbewahrung sind in den 290 € enthalten; ab dem zweiten Jahr bleibt das Diario nur mit dem Abonnement von 20 €/Monat aktiv, andernfalls wird es geschlossen (du kannst es vorher exportieren)."
       },
       {
         "tag": "Stufe 2 · zertifizierter Weg",
@@ -141,9 +141,9 @@ export const de: HomeContent = {
     "ladderBtn": "Alle Wege",
     "learn": "Entdecken",
     "whoBtn": "Die Founder kennenlernen",
-    "ctaTitle": "Beginne mit dem Diario di bordo.",
-    "ctaText": "Erstellung: 290 € für zehn Stunden Sammlung, ein PDF-Heft und zwölf Monate Aufbewahrung. Gesonderte Abfrage: 20 €/Monat. Weitere Sammlung: 200 € für zehn Stunden.",
-    "ctaA": "Das Diario di bordo entdecken",
+    "ctaTitle": "Probiere eine Stunde des Diario di bordo gratis.",
+    "ctaText": "Eine Stunde mit dem Companion, um zu sehen, wie es funktioniert, bevor du dich entscheidest: Sie sammelt und veröffentlicht nichts. Entscheidest du dich danach fortzufahren, zählt diese Stunde schon zu den zehn Stunden der Erstellung für 290 € (zehn Stunden Sammlung, PDF-Heft und zwölf Monate Aufbewahrung). Gesonderte Abfrage: 20 €/Monat. Weitere Sammlung: 200 € für zehn Stunden.",
+    "ctaA": "Eine Stunde gratis probieren",
     "ctaB": "Schreib uns",
     "ctaProject": "Das Projekt entdecken",
     "ricBtn": "Universität und Forschung",

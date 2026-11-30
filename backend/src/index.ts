@@ -1,0 +1,175 @@
+import express, { type NextFunction, type Request, type Response } from "express";
+import cors from "cors";
+import { pool, ensureSchema } from "./db";
+import { sendEmail, NOTIFY_TO } from "./email";
+
+const app = express();
+app.use(express.json());
+
+// CORS ristretto al sito pubblico (più localhost, utile in sviluppo).
+const ALLOWED_ORIGINS = [
+  "https://ultrarem.eu",
+  "https://www.ultrarem.eu",
+  "http://localhost:5173",
+];
+app.use(
+  cors({
+    origin: (origin, cb) => {
+      if (!origin || ALLOWED_ORIGINS.includes(origin)) cb(null, true);
+      else cb(new Error("Origine non consentita"));
+    },
+  })
+);
+
+// Limite di invii molto semplice, per IP, in memoria (si azzera a ogni riavvio del servizio).
+const hits = new Map<string, { count: number; resetAt: number }>();
+function rateLimit(req: Request, res: Response, next: NextFunction) {
+  const ip = req.ip ?? "unknown";
+  const now = Date.now();
+  const windowMs = 60 * 60 * 1000; // un'ora
+  const max = 10;
+  const entry = hits.get(ip);
+  if (!entry || entry.resetAt < now) {
+    hits.set(ip, { count: 1, resetAt: now + windowMs });
+    return next();
+  }
+  if (entry.count >= max) {
+    return res.status(429).json({ error: "Troppe richieste. Riprova più tardi." });
+  }
+  entry.count += 1;
+  next();
+}
+
+// Autenticazione di base per le rotte admin (pannello e pulsante di test).
+function requireAdmin(req: Request, res: Response, next: NextFunction) {
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) return res.status(503).send("ADMIN_PASSWORD non configurata.");
+  const header = req.headers.authorization || "";
+  const [scheme, encoded] = header.split(" ");
+  if (scheme !== "Basic" || !encoded) {
+    res.set("WWW-Authenticate", 'Basic realm="UltraRem Admin"');
+    return res.status(401).send("Accesso richiesto.");
+  }
+  const [, pass] = Buffer.from(encoded, "base64").toString("utf8").split(":");
+  if (pass !== password) {
+    res.set("WWW-Authenticate", 'Basic realm="UltraRem Admin"');
+    return res.status(401).send("Credenziali non valide.");
+  }
+  next();
+}
+
+app.get("/", (_req, res) => res.json({ ok: true, service: "ultrarem-trial-backend" }));
+app.get("/health", (_req, res) => res.json({ ok: true }));
+
+interface TrialBody {
+  nome?: string;
+  email?: string;
+  telefono?: string;
+  annoNascita?: number;
+  comeConosciuto?: string;
+  consensoDati?: boolean;
+  consensoContatto?: boolean;
+}
+
+function validateTrial(body: TrialBody): string | null {
+  if (!body.nome?.trim()) return "Nome mancante.";
+  if (!body.email?.trim()) return "Email mancante.";
+  if (!body.telefono?.trim()) return "Telefono mancante.";
+  if (!body.comeConosciuto?.trim()) return "Campo 'come ci hai conosciuto' mancante.";
+  if (!body.consensoDati) return "Consenso obbligatorio mancante.";
+  const anno = Number(body.annoNascita);
+  const currentYear = new Date().getFullYear();
+  if (!anno || anno < 1900 || currentYear - anno < 18) return "Servizio riservato ai maggiorenni.";
+  return null;
+}
+
+async function handleTrial(product: "diario" | "marinai", req: Request, res: Response) {
+  const body = req.body as TrialBody;
+  const error = validateTrial(body);
+  if (error) return res.status(400).json({ error });
+
+  const { nome, email, telefono, annoNascita, comeConosciuto, consensoDati, consensoContatto } = body;
+
+  try {
+    await pool.query(
+      `INSERT INTO trial_registrations (product, nome, email, telefono, anno_nascita, come_conosciuto, consenso_dati, consenso_contatto)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [product, nome, email, telefono, annoNascita, comeConosciuto, !!consensoDati, !!consensoContatto]
+    );
+  } catch (e) {
+    console.error("Errore salvataggio registrazione prova:", e);
+    return res.status(500).json({ error: "Errore interno. Riprova più tardi." });
+  }
+
+  const productLabel = product === "diario" ? "Diario di bordo" : "I marinai del tempo";
+  try {
+    await sendEmail(
+      `Nuova prenotazione prova gratuita — ${productLabel}`,
+      `<h2>Nuova prenotazione: ${productLabel}</h2>
+       <p><b>Nome:</b> ${nome}</p>
+       <p><b>Email:</b> ${email}</p>
+       <p><b>Telefono:</b> ${telefono}</p>
+       <p><b>Anno di nascita:</b> ${annoNascita}</p>
+       <p><b>Come ci ha conosciuto:</b> ${comeConosciuto}</p>
+       <p><b>Consenso a ricontattare:</b> ${consensoContatto ? "sì" : "no"}</p>`
+    );
+  } catch (e) {
+    // La registrazione è comunque salvata: l'email è solo una notifica, non blocca la richiesta.
+    console.error("Errore invio email di notifica:", e);
+  }
+
+  res.json({ ok: true });
+}
+
+app.post("/api/trial/diario", rateLimit, (req, res) => handleTrial("diario", req, res));
+app.post("/api/trial/marinai", rateLimit, (req, res) => handleTrial("marinai", req, res));
+
+// Pulsante di test richiesto: invia una email di prova ai due indirizzi, senza toccare il database.
+app.post("/api/trial/test-email", requireAdmin, async (_req, res) => {
+  try {
+    await sendEmail(
+      "Email di test — UltraRem registrazioni prova",
+      `<p>Questa è una email di test del backend di registrazione delle prove gratuite UltraRem.</p>
+       <p>Se la ricevi, l'invio funziona correttamente.</p>`
+    );
+    res.json({ ok: true, to: NOTIFY_TO });
+  } catch (e) {
+    res.status(500).json({ error: String(e) });
+  }
+});
+
+// Pannello minimo: un bottone che chiama il test email qui sopra. Protetto dalla stessa autenticazione.
+app.get("/admin", requireAdmin, (_req, res) => {
+  res.type("html").send(`<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>UltraRem — Admin</title></head>
+<body style="font-family: sans-serif; max-width: 480px; margin: 60px auto;">
+  <h1>UltraRem — Pannello minimo</h1>
+  <p>Invia una email di test a ${NOTIFY_TO.join(" e ")}.</p>
+  <button id="btn" style="padding: 10px 18px; font-size: 16px; cursor: pointer;">Invia email di test</button>
+  <p id="out"></p>
+  <script>
+    document.getElementById('btn').addEventListener('click', async () => {
+      const out = document.getElementById('out');
+      out.textContent = 'Invio in corso…';
+      try {
+        const res = await fetch('/api/trial/test-email', { method: 'POST' });
+        const data = await res.json();
+        out.textContent = res.ok ? 'Email di test inviata.' : ('Errore: ' + (data.error || res.status));
+      } catch (e) {
+        out.textContent = 'Errore di rete: ' + e;
+      }
+    });
+  </script>
+</body></html>`);
+});
+
+const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
+
+ensureSchema()
+  .then(() => {
+    app.listen(PORT, () => console.log(`ultrarem-trial-backend in ascolto sulla porta ${PORT}`));
+  })
+  .catch((e) => {
+    console.error("Errore inizializzazione schema database:", e);
+    process.exit(1);
+  });

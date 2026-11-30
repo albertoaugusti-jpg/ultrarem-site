@@ -28,7 +28,7 @@ export const fr: HomeContent = {
           "Un utilisateur, un journal : seul son titulaire majeur peut le consulter",
           "Voix propre du Diario, sélectionnable ; aucun avatar ni clonage de votre voix"
         ],
-        "note": "Collecte et consultation sont distinctes. Les 290 € ne comprennent pas la consultation continue. Les conditions de conservation seule après la première année restent à définir."
+        "note": "Collecte et consultation sont distinctes. Les 290 € ne comprennent pas la consultation continue. Les douze premiers mois de conservation sont compris dans les 290 € ; à partir de la deuxième année, le Diario reste actif seulement avec l'abonnement de 20 €/mois, sinon il est clôturé (vous pouvez l'exporter avant)."
       },
       {
         "tag": "Échelon 2 · parcours certifié",
@@ -141,9 +141,9 @@ export const fr: HomeContent = {
     "ladderBtn": "Tous les parcours",
     "learn": "Découvrir",
     "whoBtn": "Rencontrer les Founders",
-    "ctaTitle": "Commencez par le Diario di bordo.",
-    "ctaText": "Création : 290 €, avec dix heures de collecte, cahier PDF et douze mois de conservation. Consultation séparée : 20 €/mois. Collecte supplémentaire : 200 € pour dix heures.",
-    "ctaA": "Découvrir le Diario di bordo",
+    "ctaTitle": "Essayez gratuitement une heure du Diario di bordo.",
+    "ctaText": "Une heure avec le companion, pour voir comment ça fonctionne avant de décider : elle ne recueille ni ne publie rien. Si vous décidez ensuite de continuer, cette heure compte déjà parmi les dix incluses dans la création à 290 € (dix heures de collecte, cahier PDF et douze mois de conservation). Consultation séparée : 20 €/mois. Collecte supplémentaire : 200 € pour dix heures.",
+    "ctaA": "Essayez gratuitement une heure",
     "ctaB": "Écrivez-nous",
     "ctaProject": "Découvrir le projet",
     "ricBtn": "Université et recherche",

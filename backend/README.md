@@ -1,0 +1,45 @@
+# Backend registrazioni prova gratuita — UltraRem
+
+Servizio minimo (Node/Express + Postgres) che riceve le registrazioni per le due prove gratuite
+(Diario di bordo e I marinai del tempo), le salva e invia una notifica email.
+
+## Variabili d'ambiente richieste
+
+- `DATABASE_URL` — stringa di connessione Postgres (fornita automaticamente da Render se il
+  database viene collegato a questo servizio).
+- `RESEND_API_KEY` — chiave API di [Resend](https://resend.com).
+- `MAIL_FROM` — mittente verificato, es. `UltraRem <notifiche@ultrarem.eu>`. Richiede di
+  verificare il dominio `ultrarem.eu` su Resend (record DNS forniti dal loro pannello).
+- `ADMIN_PASSWORD` — password per `/admin` e per il pulsante di test email (autenticazione
+  HTTP Basic, utente vuoto).
+- `PORT` — impostata automaticamente da Render.
+
+## Endpoint
+
+- `POST /api/trial/diario` — registrazione prova Diario di bordo.
+- `POST /api/trial/marinai` — registrazione prova I marinai del tempo.
+- `POST /api/trial/test-email` (richiede autenticazione admin) — invia una email di test a
+  a.augusti@energelia.it e a.castagnaro@energelia.it.
+- `GET /admin` (richiede autenticazione admin) — pagina minima con il pulsante di test email.
+
+## Distribuzione su Render
+
+1. Creare un nuovo Web Service puntando a questo repository, con **Root Directory**
+   impostata su `backend`.
+2. Build command: `npm install && npm run build`. Start command: `npm start`.
+3. Creare un database Postgres (piano Starter: il piano gratuito scade dopo 30 giorni) e
+   collegarlo al servizio: Render imposta `DATABASE_URL` automaticamente.
+4. Impostare `RESEND_API_KEY`, `MAIL_FROM`, `ADMIN_PASSWORD` tra le variabili d'ambiente.
+5. Una volta ottenuto l'indirizzo pubblico del servizio (es. `https://ultrarem-trial-api.onrender.com`),
+   impostarlo come `TRIAL_API_URL` in `src/lib/config.ts` nel sito frontend.
+
+## Limiti noti
+
+- Nessuna interfaccia admin per consultare le registrazioni: si interrogano direttamente con
+  una query SQL (via Render Shell o `psql`), ad es.:
+  `SELECT * FROM trial_registrations ORDER BY created_at DESC;`
+- Nessuna cancellazione automatica dei dati delle prove non acquistate: il periodo non è stato
+  ancora definito. Quando sarà deciso, si può aggiungere un Render Cron Job che esegue una query
+  di cancellazione sulle righe più vecchie di quel periodo con `status = 'in_prova'` e
+  `consenso_contatto = false` (cancellando il racconto, non il contatto se c'è consenso).
+- Limite di invii per IP molto semplice, in memoria: si azzera a ogni riavvio del servizio.

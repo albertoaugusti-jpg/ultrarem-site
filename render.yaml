@@ -17,3 +17,26 @@ services:
       - path: /*
         name: X-Frame-Options
         value: SAMEORIGIN
+
+  - type: web
+    name: ultrarem-trial-api
+    runtime: node
+    rootDir: backend
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ultrarem-trial-db
+          property: connectionString
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: ultrarem-trial-db
+    plan: starter
