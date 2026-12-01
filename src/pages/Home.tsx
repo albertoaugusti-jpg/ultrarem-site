@@ -250,6 +250,13 @@ export default function Home() {
     de: { intro: "Drei Wege, Ihre Geschichte zu erzählen, inspiriert von der Seefahrt.", cta: "Sammeln Sie Ihre Erinnerungen, erzählen Sie Ihre Geschichte und entdecken Sie sie durch Ihre Fragen wieder." },
   }[lang];
 
+  const trialCta = {
+    it: { title: "Vuoi provarla prima di decidere?", text: "Un'ora gratuita con il companion, senza impegno: capisci come funziona prima di scegliere.", btn: "Fai la prova gratis", btn2: "Prova anche I marinai del tempo →" },
+    en: { title: "Want to try it before deciding?", text: "A free hour with the companion, no commitment: see how it works before you choose.", btn: "Try it for free", btn2: "Try I marinai del tempo too →" },
+    fr: { title: "Vous voulez l'essayer avant de décider ?", text: "Une heure gratuite avec le companion, sans engagement : comprenez comment ça marche avant de choisir.", btn: "Essayez gratuitement", btn2: "Essayez aussi I marinai del tempo →" },
+    de: { title: "Möchten Sie es vor der Entscheidung ausprobieren?", text: "Eine kostenlose Stunde mit dem Companion, unverbindlich: So verstehen Sie, wie es funktioniert, bevor Sie sich entscheiden.", btn: "Kostenlos testen", btn2: "Testen Sie auch I marinai del tempo →" },
+  }[lang];
+
   const chain = {
     it: {
       k: "Raccontarsi è antico",
@@ -435,6 +442,61 @@ export default function Home() {
                 {ui.caption}
               </figcaption>
             </figure>
+          </div>
+        </Wrap>
+      </section>
+
+      <section
+        style={{
+          background: RED,
+          color: "#fff",
+          textAlign: "center",
+          padding: "clamp(28px,4vw,44px) 0",
+          borderBottom: `3px solid ${INK}`,
+        }}
+      >
+        <Wrap>
+          <h2
+            style={{
+              margin: "0 0 10px",
+              fontFamily: BODONI,
+              fontWeight: 900,
+              fontSize: "clamp(26px,3.4vw,38px)",
+              lineHeight: 1.1,
+            }}
+          >
+            {trialCta.title}
+          </h2>
+          <p
+            style={{
+              margin: "0 auto",
+              maxWidth: 640,
+              fontSize: 17,
+              lineHeight: 1.55,
+              opacity: 0.95,
+            }}
+          >
+            {trialCta.text}
+          </p>
+          <div style={{ marginTop: 22 }}>
+            <Link href="/prova/diario-di-bordo">
+              <span style={btn("#fff", RED)}>{trialCta.btn}</span>
+            </Link>
+          </div>
+          <div style={{ marginTop: 14 }}>
+            <Link href="/prova/i-marinai-del-tempo">
+              <span
+                style={{
+                  color: "#fff",
+                  textDecoration: "underline",
+                  textUnderlineOffset: 4,
+                  fontSize: 15,
+                  cursor: "pointer",
+                }}
+              >
+                {trialCta.btn2}
+              </span>
+            </Link>
           </div>
         </Wrap>
       </section>
@@ -744,7 +806,7 @@ export default function Home() {
         title={ui.ctaTitle}
         text={homeCopy.cta}
         a={{
-          href: "/percorsi/diario-di-bordo",
+          href: "/prova/diario-di-bordo",
           label: ui.ctaA,
         }}
         b={{
