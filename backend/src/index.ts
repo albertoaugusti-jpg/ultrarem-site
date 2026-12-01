@@ -187,3 +187,42 @@ app.get("/admin/registrazioni", requireAdmin, async (_req, res) => {
           <td>${escapeHtml(r.telefono)}</td>
           <td>${r.anno_nascita}</td>
           <td>${escapeHtml(r.come_conosciuto)}</td>
+          <td>${r.consenso_contatto ? "sì" : "no"}</td>
+          <td>${escapeHtml(r.status)}</td>
+        </tr>`
+      )
+      .join("");
+    res.type("html").send(`<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>UltraRem — Registrazioni prova</title>
+<style>
+  body { font-family: sans-serif; margin: 40px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; }
+</style></head>
+<body>
+  <p><a href="/admin">&larr; Pannello</a></p>
+  <h1>Registrazioni prove gratuite (${rows.length})</h1>
+  <table>
+    <thead><tr>
+      <th>Data</th><th>Prova</th><th>Nome</th><th>Email</th><th>Telefono</th>
+      <th>Anno nascita</th><th>Come conosciuto</th><th>Consenso contatto</th><th>Stato</th>
+    </tr></thead>
+    <tbody>${righe || `<tr><td colspan="9">Nessuna registrazione ancora.</td></tr>`}</tbody>
+  </table>
+</body></html>`);
+  } catch (e) {
+    res.status(500).send("Errore nel leggere le registrazioni: " + String(e));
+  }
+});
+
+const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
+
+ensureSchema()
+  .then(() => {
+    app.listen(PORT, () => console.log(`ultrarem-trial-backend in ascolto sulla porta ${PORT}`));
+  })
+  .catch((e) => {
+    console.error("Errore inizializzazione schema database:", e);
+    process.exit(1);
+  });
