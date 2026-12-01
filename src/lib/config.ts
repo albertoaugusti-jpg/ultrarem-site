@@ -8,5 +8,4 @@ export const AVATAR_URL = "";
 export const VIDEO_URL = "";
 
 // Indirizzo del backend di registrazione per le prove gratuite (Diario di bordo e I marinai del tempo).
-// Da impostare con l'indirizzo del servizio Render una volta distribuito (vedi README del backend).
-export const TRIAL_API_URL = "";
+export const TRIAL_API_URL = "https://ultrarem-trial-api.onrender.com";
