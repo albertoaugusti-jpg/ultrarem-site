@@ -138,7 +138,8 @@ app.post("/api/trial/test-email", requireAdmin, async (_req, res) => {
   }
 });
 
-// Pannello minimo: un bottone che chiama il test email qui sopra. Protetto dalla stessa autenticazione.
+// Pannello minimo: un bottone che chiama il test email qui sopra, più il link all'elenco registrazioni.
+// Protetto dalla stessa autenticazione.
 app.get("/admin", requireAdmin, (_req, res) => {
   res.type("html").send(`<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><title>UltraRem — Admin</title></head>
@@ -147,6 +148,7 @@ app.get("/admin", requireAdmin, (_req, res) => {
   <p>Invia una email di test a ${NOTIFY_TO.join(" e ")}.</p>
   <button id="btn" style="padding: 10px 18px; font-size: 16px; cursor: pointer;">Invia email di test</button>
   <p id="out"></p>
+  <p><a href="/admin/registrazioni">Vedi le registrazioni alle prove gratuite &rarr;</a></p>
   <script>
     document.getElementById('btn').addEventListener('click', async () => {
       const out = document.getElementById('out');
@@ -163,13 +165,25 @@ app.get("/admin", requireAdmin, (_req, res) => {
 </body></html>`);
 });
 
-const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
+// Elenco di sola lettura delle registrazioni alle prove gratuite. Protetto come sopra.
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-ensureSchema()
-  .then(() => {
-    app.listen(PORT, () => console.log(`ultrarem-trial-backend in ascolto sulla porta ${PORT}`));
-  })
-  .catch((e) => {
-    console.error("Errore inizializzazione schema database:", e);
-    process.exit(1);
-  });
+app.get("/admin/registrazioni", requireAdmin, async (_req, res) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT id, product, nome, email, telefono, anno_nascita, come_conosciuto,
+              consenso_dati, consenso_contatto, status, created_at
+       FROM trial_registrations ORDER BY created_at DESC LIMIT 500`
+    );
+    const productLabel = (p: string) => (p === "diario" ? "Diario di bordo" : "I marinai del tempo");
+    const righe = rows
+      .map(
+        (r) => `<tr>
+          <td>${new Date(r.created_at).toLocaleString("it-IT")}</td>
+          <td>${escapeHtml(productLabel(r.product))}</td>
+          <td>${escapeHtml(r.nome)}</td>
+          <td>${escapeHtml(r.email)}</td>
+          <td>${escapeHtml(r.telefono)}</td>
+          <td>${r.anno_nascita}</td>
+          <td>${escapeHtml(r.come_conosciuto)}</td>
