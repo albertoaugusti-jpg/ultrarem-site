@@ -6,11 +6,13 @@ import { sendEmail, NOTIFY_TO } from "./email";
 const app = express();
 app.use(express.json());
 
-// CORS ristretto al sito pubblico (più localhost, utile in sviluppo).
+// CORS ristretto al sito pubblico (più localhost, utile in sviluppo, e il backend
+// stesso: il pannello /admin gira su questo stesso indirizzo e chiama le sue API).
 const ALLOWED_ORIGINS = [
   "https://ultrarem.eu",
   "https://www.ultrarem.eu",
   "http://localhost:5173",
+  "https://ultrarem-trial-api.onrender.com",
 ];
 app.use(
   cors({
