@@ -20,6 +20,7 @@ services:
   - type: web
     name: ultrarem-trial-api
     runtime: node
+    region: frankfurt
     rootDir: backend
     plan: starter
     buildCommand: npm install && npm run build
