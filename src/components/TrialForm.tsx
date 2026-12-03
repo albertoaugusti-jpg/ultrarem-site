@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Page, Hero, Sec, Prose, btn, kicker, RED, INK, GREY, PALE } from "@/components/Mag";
 import { Link } from "wouter";
-import { TRIAL_API_URL } from "@/lib/config";
+import { API_URL } from "@/lib/config";
 import type { ProvaContent } from "@/content/prova";
 
 const inputStyle = {
@@ -54,7 +54,7 @@ export function TrialForm({ product, t, backHref }: { product: "diario" | "marin
 
     setStatus("submitting");
     try {
-      const res = await fetch(`${TRIAL_API_URL}/api/trial/${product}`, {
+      const res = await fetch(`${API_URL}/api/trial/${product}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

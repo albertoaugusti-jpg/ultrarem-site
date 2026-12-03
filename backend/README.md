@@ -14,6 +14,21 @@ Servizio minimo (Node/Express + Postgres) che riceve le registrazioni per le due
   HTTP Basic, utente vuoto).
 - `PORT` — impostata automaticamente da Render.
 
+## Sviluppo locale
+
+```bash
+cd backend
+npm install
+cp .env.example .env   # poi compilare i valori
+npm run dev            # http://localhost:3000, si riavvia a ogni salvataggio
+```
+
+- Le variabili si leggono da `backend/.env` (escluso da git) tramite `dotenv`.
+- Senza `DATABASE_URL` il servizio parte lo stesso: le rotte delle prove gratuite e
+  `/admin/registrazioni` rispondono 503. Postgres serve solo per lavorare su quelle rotte.
+- Lasciare vuote `RESEND_API_KEY` e `MAIL_FROM`: le notifiche vanno a indirizzi reali.
+- `npm run dev` non controlla i tipi: prima di un commit eseguire `npm run build`.
+
 ## Endpoint
 
 - `POST /api/trial/diario` — registrazione prova Diario di bordo.

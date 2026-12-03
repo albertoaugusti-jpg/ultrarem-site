@@ -2,6 +2,10 @@ import { Pool } from "pg";
 
 // Richiede DATABASE_URL (fornita automaticamente da Render se il database Postgres
 // è collegato a questo servizio come variabile d'ambiente).
+// In locale può mancare: il servizio parte lo stesso e le rotte che usano il database
+// rispondono 503 (vedi index.ts).
+export const dbEnabled = Boolean(process.env.DATABASE_URL);
+
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_URL?.includes("localhost") ? false : { rejectUnauthorized: false },
