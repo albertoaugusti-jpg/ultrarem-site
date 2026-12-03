@@ -19,6 +19,16 @@ export const avatarConfig = {
   },
   maxSessionSeconds: Math.min(Math.max(requestedSeconds, 1), MAX_SESSION_SECONDS_CAP),
   sessionSecret: env("SESSION_SECRET"),
+  openai: {
+    apiKey: env("OPENAI_API_KEY"),
+    model: env("OPENAI_MODEL") || "gpt-6-luna",
+    instructions: process.env.OPENAI_INSTRUCTIONS ?? "",
+    vectorStoreId: env("OPENAI_VECTOR_STORE_ID"),
+  },
+  inworld: {
+    apiKey: env("INWORLD_API_KEY"),
+    voiceId: env("INWORLD_VOICE_ID"),
+  },
 };
 
 // Variabili necessarie per avviare e chiudere una sessione.
@@ -28,8 +38,19 @@ const SESSION_VARS = {
   SESSION_SECRET: avatarConfig.sessionSecret,
 };
 
-export function missingSessionVars(): string[] {
-  return Object.entries(SESSION_VARS)
+// Variabili necessarie in più per far parlare l'avatar (/speak).
+const SPEAK_VARS = {
+  ...SESSION_VARS,
+  OPENAI_API_KEY: avatarConfig.openai.apiKey,
+  OPENAI_INSTRUCTIONS: avatarConfig.openai.instructions.trim(),
+  INWORLD_API_KEY: avatarConfig.inworld.apiKey,
+  INWORLD_VOICE_ID: avatarConfig.inworld.voiceId,
+};
+
+const missing = (vars: Record<string, string>) =>
+  Object.entries(vars)
     .filter(([, value]) => value === "")
     .map(([name]) => name);
-}
+
+export const missingSessionVars = () => missing(SESSION_VARS);
+export const missingSpeakVars = () => missing(SPEAK_VARS);
