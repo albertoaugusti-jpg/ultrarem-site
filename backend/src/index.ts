@@ -5,6 +5,7 @@ import express, { type NextFunction, type Request, type Response } from "express
 import cors from "cors";
 import { pool, ensureSchema, dbEnabled } from "./db";
 import { sendEmail, NOTIFY_TO } from "./email";
+import { avatarRouter } from "./avatar/routes";
 
 const app = express();
 app.use(express.json());
@@ -25,6 +26,9 @@ app.use(
     },
   })
 );
+
+// Avatar della pagina "Il progetto" (LiveAvatar + OpenAI + Inworld): vedi src/avatar/.
+app.use("/api/avatar", avatarRouter);
 
 // Limite di invii molto semplice, per IP, in memoria (si azzera a ogni riavvio del servizio).
 const hits = new Map<string, { count: number; resetAt: number }>();
