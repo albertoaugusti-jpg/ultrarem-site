@@ -1,5 +1,6 @@
 import { Page, Hero, Sec, Prose, Cols, Card, Quote, CtaBand, Photo, kicker, RED, INK, GREY, PALE, BODONI, BLACK, NARROW } from "@/components/Mag";
-import { AVATAR_URL, VIDEO_URL } from "@/lib/config";
+import { VIDEO_URL } from "@/lib/config";
+import AvatarChat from "@/components/AvatarChat";
 
 function Slot({ text, img }: { text: string; img: string }) {
   return (
@@ -56,9 +57,7 @@ export default function IlProgetto() {
           <p>Prima di parlare sai che stai interagendo con un sistema di intelligenza artificiale e che la voce è sintetica. Puoi interrompere quando vuoi, senza inviti o messaggi per riprendere la conversazione.</p>
         </Prose>
         <div style={{ margin: "26px 0" }}>
-          {AVATAR_URL
-            ? <iframe src={AVATAR_URL} title="Avatar UltraRem" allow="microphone; camera; autoplay" style={{ width: "100%", maxWidth: 960, minHeight: 560, border: `2px solid ${INK}`, background: INK }} />
-            : <Slot img="riempitivo2" text="L'avatar sarà disponibile a breve" />}
+          <AvatarChat />
         </div>
         <div style={{ ...kicker(), marginBottom: 10 }}>Che cosa puoi chiedergli</div>
         <Cols gap={0}>

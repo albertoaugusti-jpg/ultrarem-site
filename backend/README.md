@@ -14,6 +14,34 @@ Servizio minimo (Node/Express + Postgres) che riceve le registrazioni per le due
   HTTP Basic, utente vuoto).
 - `PORT` — impostata automaticamente da Render.
 
+Per l'avatar della pagina "Il progetto" (rotte `/api/avatar/*`; se mancano, solo queste
+rotte rispondono 503):
+
+- `LIVEAVATAR_API_KEY`, `LIVEAVATAR_AVATAR_ID` — account e avatar LiveAvatar (HeyGen).
+- `OPENAI_API_KEY`, `OPENAI_INSTRUCTIONS` (prompt di sistema, fuori dal repository che è
+  pubblico), `OPENAI_VECTOR_STORE_ID` (facoltativa, documentazione per la file search).
+- `INWORLD_API_KEY`, `INWORLD_VOICE_ID` — voce Inworld.
+- `SESSION_SECRET` — stringa casuale lunga, cifra il token di sessione dato al browser.
+- Facoltative: `OPENAI_MODEL` (predefinito `gpt-6-luna`), `AVATAR_MAX_SESSION_SECONDS`
+  (predefinito e massimo 120).
+
+Node 22 (campo `engines` del `package.json`).
+
+## Sviluppo locale
+
+```bash
+cd backend
+npm install
+cp .env.example .env   # poi compilare i valori
+npm run dev            # http://localhost:3000, si riavvia a ogni salvataggio
+```
+
+- Le variabili si leggono da `backend/.env` (escluso da git) tramite `dotenv`.
+- Senza `DATABASE_URL` il servizio parte lo stesso: le rotte delle prove gratuite e
+  `/admin/registrazioni` rispondono 503. Postgres serve solo per lavorare su quelle rotte.
+- Lasciare vuote `RESEND_API_KEY` e `MAIL_FROM`: le notifiche vanno a indirizzi reali.
+- `npm run dev` non controlla i tipi: prima di un commit eseguire `npm run build`.
+
 ## Endpoint
 
 - `POST /api/trial/diario` — registrazione prova Diario di bordo.

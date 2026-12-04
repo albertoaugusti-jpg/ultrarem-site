@@ -14,6 +14,11 @@ export default defineConfig({
       "@assets": path.resolve(__dirname, "src/assets"),
     },
   },
+  // Caricate con import() solo all'avvio dell'avatar: senza questa riga il dev server le
+  // scopre a quel punto e ricarica la pagina, interrompendo la conversazione appena avviata.
+  optimizeDeps: {
+    include: ["livekit-client", "@mediapipe/tasks-vision"],
+  },
   build: {
     outDir: "dist",
     emptyOutDir: true,

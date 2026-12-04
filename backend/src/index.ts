@@ -1,7 +1,11 @@
+// Carica backend/.env se presente (sviluppo locale). Su Render il file non esiste e le
+// variabili arrivano dal pannello. Deve restare il primo import.
+import "dotenv/config";
 import express, { type NextFunction, type Request, type Response } from "express";
 import cors from "cors";
-import { pool, ensureSchema } from "./db";
+import { pool, ensureSchema, dbEnabled } from "./db";
 import { sendEmail, NOTIFY_TO } from "./email";
+import { avatarRouter } from "./avatar/routes";
 
 const app = express();
 app.use(express.json());
@@ -22,6 +26,9 @@ app.use(
     },
   })
 );
+
+// Avatar della pagina "Il progetto" (LiveAvatar + OpenAI + Inworld): vedi src/avatar/.
+app.use("/api/avatar", avatarRouter);
 
 // Limite di invii molto semplice, per IP, in memoria (si azzera a ogni riavvio del servizio).
 const hits = new Map<string, { count: number; resetAt: number }>();
@@ -85,7 +92,10 @@ function validateTrial(body: TrialBody): string | null {
   return null;
 }
 
+const DB_DISABLED_MESSAGE = "Database non configurato (DATABASE_URL mancante).";
+
 async function handleTrial(product: "diario" | "marinai", req: Request, res: Response) {
+  if (!dbEnabled) return res.status(503).json({ error: DB_DISABLED_MESSAGE });
   const body = req.body as TrialBody;
   const error = validateTrial(body);
   if (error) return res.status(400).json({ error });
@@ -172,6 +182,7 @@ const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 app.get("/admin/registrazioni", requireAdmin, async (_req, res) => {
+  if (!dbEnabled) return res.status(503).send(DB_DISABLED_MESSAGE);
   try {
     const { rows } = await pool.query(
       `SELECT id, product, nome, email, telefono, anno_nascita, come_conosciuto,
@@ -220,11 +231,17 @@ app.get("/admin/registrazioni", requireAdmin, async (_req, res) => {
 
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
 
-ensureSchema()
-  .then(() => {
-    app.listen(PORT, () => console.log(`ultrarem-trial-backend in ascolto sulla porta ${PORT}`));
-  })
-  .catch((e) => {
-    console.error("Errore inizializzazione schema database:", e);
-    process.exit(1);
-  });
+const startServer = () =>
+  app.listen(PORT, () => console.log(`ultrarem-trial-backend in ascolto sulla porta ${PORT}`));
+
+if (dbEnabled) {
+  ensureSchema()
+    .then(startServer)
+    .catch((e) => {
+      console.error("Errore inizializzazione schema database:", e);
+      process.exit(1);
+    });
+} else {
+  console.warn(`${DB_DISABLED_MESSAGE} Le rotte delle prove gratuite risponderanno 503.`);
+  startServer();
+}

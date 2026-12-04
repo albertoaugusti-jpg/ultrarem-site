@@ -74,6 +74,8 @@ npm run dev
 
 Il sito sarà disponibile su `http://localhost:5173`.
 
+Per collegare il sito al backend locale (vedi `backend/README.md`) copia `.env.example` in `.env.development.local`: imposta `VITE_API_URL=http://localhost:3000`. Il file vale solo per `npm run dev`; `npm run build` usa sempre il backend di produzione. Apri il sito su `localhost` (non `127.0.0.1`), l’unica origine locale ammessa dal CORS del backend.
+
 Per verificare che compili correttamente prima di pubblicare:
 
 ```bash
