@@ -14,6 +14,19 @@ Servizio minimo (Node/Express + Postgres) che riceve le registrazioni per le due
   HTTP Basic, utente vuoto).
 - `PORT` — impostata automaticamente da Render.
 
+Per l'avatar della pagina "Il progetto" (rotte `/api/avatar/*`; se mancano, solo queste
+rotte rispondono 503):
+
+- `LIVEAVATAR_API_KEY`, `LIVEAVATAR_AVATAR_ID` — account e avatar LiveAvatar (HeyGen).
+- `OPENAI_API_KEY`, `OPENAI_INSTRUCTIONS` (prompt di sistema, fuori dal repository che è
+  pubblico), `OPENAI_VECTOR_STORE_ID` (facoltativa, documentazione per la file search).
+- `INWORLD_API_KEY`, `INWORLD_VOICE_ID` — voce Inworld.
+- `SESSION_SECRET` — stringa casuale lunga, cifra il token di sessione dato al browser.
+- Facoltative: `OPENAI_MODEL` (predefinito `gpt-6-luna`), `AVATAR_MAX_SESSION_SECONDS`
+  (predefinito e massimo 120).
+
+Node 22 (campo `engines` del `package.json`).
+
 ## Sviluppo locale
 
 ```bash
