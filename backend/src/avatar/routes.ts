@@ -9,7 +9,7 @@
 //                  alla chiusura della scheda.
 
 import express, { type Request, type Response } from "express";
-import { avatarConfig, missingSessionVars, missingSpeakVars } from "./config";
+import { avatarConfig, missingVars } from "./config";
 import { startSession, stopSession } from "./liveavatar";
 import { decryptSession, encryptSession } from "./session-token";
 import { streamAnswer, type ChatMessage } from "./llm";
@@ -21,8 +21,8 @@ const MAX_PROMPT_CHARS = 1000;
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 4000;
 
-function configMissing(res: Response, check = missingSessionVars): boolean {
-  const missing = check();
+function configMissing(res: Response, speak = false): boolean {
+  const missing = missingVars(speak);
   if (missing.length === 0) return false;
   res.status(503).json({ error: `Avatar non configurato: mancano ${missing.join(", ")}.` });
   return true;
@@ -67,7 +67,7 @@ function sanitizeHistory(value: unknown): ChatMessage[] {
 avatarRouter.post("/speak", async (req: Request, res: Response) => {
   const claims = decryptSession(req.body?.sessionToken);
   if (!claims) return res.status(401).json({ error: "Sessione scaduta o non valida." });
-  if (configMissing(res, missingSpeakVars)) return;
+  if (configMissing(res, true)) return;
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
   if (!prompt) return res.status(400).json({ error: "Domanda mancante." });
   if (prompt.length > MAX_PROMPT_CHARS) return res.status(400).json({ error: "Domanda troppo lunga." });

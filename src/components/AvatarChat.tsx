@@ -15,29 +15,18 @@ import { useSpeechInput } from "@/lib/avatar/useSpeechInput";
 import type { BackgroundReplacer } from "@/lib/avatar/background";
 
 type Phase = "idle" | "connecting" | "active";
-type EndReason = "user" | "expired" | "disconnected" | "error" | "leave";
-
-interface Line {
-  role: "user" | "assistant";
-  text: string;
-}
 
 const MAX_HISTORY = 20;
-
-const END_NOTICES: Record<EndReason, string> = {
-  user: "Conversazione terminata.",
-  expired: "Il tempo a disposizione è terminato.",
-  disconnected: "La connessione con l'avatar si è interrotta.",
-  error: "",
-  leave: "",
-};
+const DISCONNECTED = "La connessione con l'avatar si è interrotta.";
 
 const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const dim = (disabled: boolean) => ({ opacity: disabled ? 0.4 : 1 });
+const badge = (background: string) => ({ ...kicker("#fff"), position: "absolute" as const, top: 12, background, padding: "6px 10px" });
 
 export default function AvatarChat() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [notice, setNotice] = useState("");
-  const [lines, setLines] = useState<Line[]>([]);
+  const [lines, setLines] = useState<ChatMessage[]>([]); // trascrizione mostrata
   const [input, setInput] = useState("");
   const [answering, setAnswering] = useState(false); // risposta in arrivo dal backend
   const [speaking, setSpeaking] = useState(false); // l'avatar sta parlando
@@ -52,9 +41,9 @@ export default function AvatarChat() {
   const roomRef = useRef<Room | null>(null);
   const socketRef = useRef<AvatarSocket | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const historyRef = useRef<ChatMessage[]>([]);
+  const historyRef = useRef<ChatMessage[]>([]); // storico inviato al backend
   const answeringRef = useRef(false);
-  const timerRef = useRef<number | null>(null);
+  const timerRef = useRef<number | undefined>(undefined);
   const primerRef = useRef("");
 
   // Chiude tutto: stream in corso, WebSocket, stanza LiveKit e sessione LiveAvatar.
@@ -62,13 +51,11 @@ export default function AvatarChat() {
     const session = sessionRef.current;
     sessionRef.current = null;
     abortRef.current?.abort();
-    abortRef.current = null;
     socketRef.current?.close();
     socketRef.current = null;
     void roomRef.current?.disconnect();
     roomRef.current = null;
-    if (timerRef.current !== null) window.clearInterval(timerRef.current);
-    timerRef.current = null;
+    window.clearInterval(timerRef.current);
     void backgroundRef.current?.then((bg) => bg?.stop());
     if (videoRef.current) videoRef.current.srcObject = null;
     answeringRef.current = false;
@@ -76,14 +63,13 @@ export default function AvatarChat() {
   }, []);
 
   const end = useCallback(
-    (reason: EndReason, message?: string) => {
-      if (!sessionRef.current && reason !== "error") return;
-      teardown(reason === "leave");
+    (message: string) => {
+      teardown(false);
       setPhase("idle");
       setAnswering(false);
       setSpeaking(false);
       setBackgroundOn(false);
-      setNotice(message ?? END_NOTICES[reason]);
+      setNotice(message);
     },
     [teardown]
   );
@@ -100,8 +86,7 @@ export default function AvatarChat() {
     };
   }, [teardown]);
 
-  const updateLastAnswer = (text: string) =>
-    setLines((l) => [...l.slice(0, -1), { role: "assistant", text }]);
+  const updateLastAnswer = (content: string) => setLines((l) => [...l.slice(0, -1), { role: "assistant", content }]);
 
   const ask = useCallback(async (raw: string) => {
     const text = raw.trim();
@@ -112,7 +97,7 @@ export default function AvatarChat() {
     answeringRef.current = true;
     setAnswering(true);
     setInput("");
-    setLines((l) => [...l, { role: "user", text }, { role: "assistant", text: "" }]);
+    setLines((l) => [...l, { role: "user", content: text }, { role: "assistant", content: "" }]);
 
     const eventId = `speak-${Date.now()}`;
     socket.speak(eventId, primerRef.current);
@@ -125,24 +110,18 @@ export default function AvatarChat() {
         text,
         historyRef.current,
         (event) => {
-          if (event.type === "text_delta") {
-            answer += event.delta;
-            updateLastAnswer(answer);
-          } else if (event.type === "audio") {
-            socket.speak(eventId, event.audio);
-          }
+          if (event.type === "text_delta") updateLastAnswer((answer += event.delta));
+          else if (event.type === "audio") socket.speak(eventId, event.audio);
         },
         abort.signal
       );
-      historyRef.current = [
-        ...historyRef.current,
-        { role: "user" as const, content: text },
-        { role: "assistant" as const, content: answer },
-      ].slice(-MAX_HISTORY);
+      const turn: ChatMessage[] = [
+        { role: "user", content: text },
+        { role: "assistant", content: answer },
+      ];
+      historyRef.current = [...historyRef.current, ...turn].slice(-MAX_HISTORY);
     } catch (e) {
-      if (!abort.signal.aborted) {
-        updateLastAnswer(answer || (e instanceof Error ? e.message : "L'avatar non è riuscito a rispondere."));
-      }
+      if (!abort.signal.aborted) updateLastAnswer(answer || (e instanceof Error ? e.message : "L'avatar non è riuscito a rispondere."));
     } finally {
       socket.speakEnd(eventId);
       if (abortRef.current === abort) abortRef.current = null;
@@ -151,11 +130,7 @@ export default function AvatarChat() {
     }
   }, []);
 
-  const speech = useSpeechInput({
-    onInterim: setInput,
-    onFinal: (text) => void ask(text),
-    onError: setMicError,
-  });
+  const speech = useSpeechInput({ onInterim: setInput, onFinal: (text) => void ask(text), onError: setMicError });
 
   // Se la sessione finisce da sola (tempo scaduto, connessione persa) il microfono si spegne.
   const { listening: micOn, stop: stopMic } = speech;
@@ -165,18 +140,13 @@ export default function AvatarChat() {
 
   // Caricato alla prima conversazione, in parallelo all'avvio della sessione. Se non funziona
   // (niente WebGL2, modello non scaricato) resta visibile il video originale.
-  const loadBackground = () => {
-    backgroundRef.current ??= (async () => {
-      const { backgroundModeFromUrl, createAvatarBackground } = await import("@/lib/avatar/background");
-      const mode = backgroundModeFromUrl();
-      if (mode === "no" || !canvasRef.current) return null;
-      return createAvatarBackground(canvasRef.current, mode);
-    })().catch((e) => {
-      console.warn("Sfondo personalizzato non disponibile", e);
-      return null;
-    });
-    return backgroundRef.current;
-  };
+  const loadBackground = () =>
+    (backgroundRef.current ??= import("@/lib/avatar/background")
+      .then(({ BackgroundReplacer }) => BackgroundReplacer.create(canvasRef.current!))
+      .catch((e) => {
+        console.warn("Sfondo personalizzato non disponibile", e);
+        return null;
+      }));
 
   const start = async () => {
     setPhase("connecting");
@@ -198,19 +168,16 @@ export default function AvatarChat() {
       room.on(RoomEvent.TrackSubscribed, (track) => {
         stream.addTrack(track.mediaStreamTrack);
         const video = videoRef.current;
-        if (video && video.srcObject !== stream) {
+        if (!video) return;
+        if (video.srcObject !== stream) {
           video.srcObject = stream;
           void video.play().catch(() => {});
         }
         if (track.mediaStreamTrack.kind === "video") {
-          void background.then((bg) => {
-            if (bg && roomRef.current === room && videoRef.current) bg.start(videoRef.current, () => setBackgroundOn(true));
-          });
+          void background.then((bg) => roomRef.current === room && bg?.start(video, () => setBackgroundOn(true)));
         }
       });
-      room.on(RoomEvent.Disconnected, () => {
-        if (roomRef.current === room) end("disconnected");
-      });
+      room.on(RoomEvent.Disconnected, () => roomRef.current === room && end(DISCONNECTED));
       await room.connect(session.livekitUrl, session.livekitToken);
 
       const socket = new AvatarSocket(
@@ -218,7 +185,7 @@ export default function AvatarChat() {
           if (event.type === "agent.speak_started") setSpeaking(true);
           else if (event.type === "agent.speak_ended" || event.type === "agent.speak_interrupted") setSpeaking(false);
         },
-        () => end("disconnected")
+        () => end(DISCONNECTED)
       );
       socketRef.current = socket;
       await socket.connect(session.wsUrl);
@@ -229,12 +196,12 @@ export default function AvatarChat() {
       timerRef.current = window.setInterval(() => {
         const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
         setRemaining(left);
-        if (left === 0) end("expired");
+        if (left === 0) end("Il tempo a disposizione è terminato.");
       }, 1000);
       setPhase("active");
     } catch (e) {
       console.error("Avvio avatar fallito", e);
-      end("error", "Non è stato possibile avviare l'avatar. Riprova più tardi.");
+      end("Non è stato possibile avviare l'avatar. Riprova più tardi.");
     }
   };
 
@@ -244,18 +211,13 @@ export default function AvatarChat() {
     setSpeaking(false);
   };
 
-  const stopByUser = () => {
-    speech.stop(false);
-    end("user");
-  };
-
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     void ask(input);
   };
 
   const busy = answering || speaking;
-  const active = phase === "active";
+  const cannotAsk = busy || speech.listening || !input.trim();
 
   return (
     <div style={{ maxWidth: 960, border: `2px solid ${INK}`, background: "#fff" }}>
@@ -268,18 +230,14 @@ export default function AvatarChat() {
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: backgroundOn ? "block" : "none" }}
         />
 
-        {active && (
+        {phase === "active" ? (
           <>
-            <div style={{ ...kicker("#fff"), position: "absolute", top: 12, left: 12, background: "rgba(0,0,0,0.55)", padding: "6px 10px" }}>
-              Avatar IA · voce sintetica
-            </div>
-            <div aria-label="Tempo rimanente" style={{ ...kicker("#fff"), position: "absolute", top: 12, right: 12, background: RED, padding: "6px 10px" }}>
+            <div style={{ ...badge("rgba(0,0,0,0.55)"), left: 12 }}>Avatar IA · voce sintetica</div>
+            <div aria-label="Tempo rimanente" style={{ ...badge(RED), right: 12 }}>
               {formatTime(remaining)}
             </div>
           </>
-        )}
-
-        {!active && (
+        ) : (
           <div style={{ position: "absolute", inset: 0 }}>
             <Photo name="riempitivo2" ar="16 / 9" />
             <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.6)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, padding: 24, textAlign: "center", color: "#fff" }}>
@@ -302,7 +260,7 @@ export default function AvatarChat() {
         )}
       </div>
 
-      {active && (
+      {phase === "active" && (
         <form onSubmit={onSubmit} style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: 12, borderTop: `2px solid ${INK}` }}>
           <input
             value={input}
@@ -319,18 +277,18 @@ export default function AvatarChat() {
               onClick={() => (speech.listening ? speech.stop(true) : (setMicError(""), speech.start()))}
               disabled={busy}
               aria-pressed={speech.listening}
-              style={{ ...btn(speech.listening ? RED : "#fff", speech.listening ? "#fff" : INK, `1px solid ${INK}`), opacity: busy ? 0.4 : 1 }}
+              style={{ ...btn(speech.listening ? RED : "#fff", speech.listening ? "#fff" : INK, `1px solid ${INK}`), ...dim(busy) }}
             >
               {speech.listening ? "Invia" : "Parla"}
             </button>
           )}
-          <button type="submit" disabled={busy || speech.listening || !input.trim()} style={{ ...btn(INK, "#fff"), opacity: busy || speech.listening || !input.trim() ? 0.4 : 1 }}>
+          <button type="submit" disabled={cannotAsk} style={{ ...btn(INK, "#fff"), ...dim(cannotAsk) }}>
             Chiedi
           </button>
-          <button type="button" onClick={interrupt} disabled={!busy} style={{ ...btn("#fff", INK, `1px solid ${INK}`), opacity: busy ? 1 : 0.4 }}>
+          <button type="button" onClick={interrupt} disabled={!busy} style={{ ...btn("#fff", INK, `1px solid ${INK}`), ...dim(!busy) }}>
             Interrompi
           </button>
-          <button type="button" onClick={stopByUser} style={btn("#fff", RED, `1px solid ${RED}`)}>
+          <button type="button" onClick={() => end("Conversazione terminata.")} style={btn("#fff", RED, `1px solid ${RED}`)}>
             Termina
           </button>
           {micError && <div style={{ flexBasis: "100%", fontSize: 14, color: RED }}>{micError}</div>}
@@ -344,7 +302,7 @@ export default function AvatarChat() {
               <span style={{ fontFamily: NARROW, fontWeight: 700, color: line.role === "user" ? GREY : RED, marginRight: 6 }}>
                 {line.role === "user" ? "Tu:" : "Avatar:"}
               </span>
-              {line.text || (answering && i === lines.length - 1 ? "…" : "")}
+              {line.content || (answering && i === lines.length - 1 ? "…" : "")}
             </div>
           ))}
         </div>

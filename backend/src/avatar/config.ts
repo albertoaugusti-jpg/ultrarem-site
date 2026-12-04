@@ -4,9 +4,7 @@
 const env = (name: string) => process.env[name]?.trim() ?? "";
 
 // Le sessioni durano al massimo 2 minuti: il valore in .env può solo ridurre questo limite.
-const MAX_SESSION_SECONDS_CAP = 120;
-
-const requestedSeconds = Number(env("AVATAR_MAX_SESSION_SECONDS")) || MAX_SESSION_SECONDS_CAP;
+const MAX_SESSION_SECONDS = 120;
 
 export const avatarConfig = {
   liveavatar: {
@@ -17,12 +15,12 @@ export const avatarConfig = {
     videoQuality: "high",
     videoEncoding: "H264",
   },
-  maxSessionSeconds: Math.min(Math.max(requestedSeconds, 1), MAX_SESSION_SECONDS_CAP),
+  maxSessionSeconds: Math.min(Math.max(Number(env("AVATAR_MAX_SESSION_SECONDS")) || MAX_SESSION_SECONDS, 1), MAX_SESSION_SECONDS),
   sessionSecret: env("SESSION_SECRET"),
   openai: {
     apiKey: env("OPENAI_API_KEY"),
     model: env("OPENAI_MODEL") || "gpt-6-luna",
-    instructions: process.env.OPENAI_INSTRUCTIONS ?? "",
+    instructions: env("OPENAI_INSTRUCTIONS"),
     vectorStoreId: env("OPENAI_VECTOR_STORE_ID"),
   },
   inworld: {
@@ -31,26 +29,8 @@ export const avatarConfig = {
   },
 };
 
-// Variabili necessarie per avviare e chiudere una sessione.
-const SESSION_VARS = {
-  LIVEAVATAR_API_KEY: avatarConfig.liveavatar.apiKey,
-  LIVEAVATAR_AVATAR_ID: avatarConfig.liveavatar.avatarId,
-  SESSION_SECRET: avatarConfig.sessionSecret,
-};
+// Variabili obbligatorie per avviare e chiudere una sessione, e in più per farla parlare.
+const SESSION_VARS = ["LIVEAVATAR_API_KEY", "LIVEAVATAR_AVATAR_ID", "SESSION_SECRET"];
+const SPEAK_VARS = [...SESSION_VARS, "OPENAI_API_KEY", "OPENAI_INSTRUCTIONS", "INWORLD_API_KEY", "INWORLD_VOICE_ID"];
 
-// Variabili necessarie in più per far parlare l'avatar (/speak).
-const SPEAK_VARS = {
-  ...SESSION_VARS,
-  OPENAI_API_KEY: avatarConfig.openai.apiKey,
-  OPENAI_INSTRUCTIONS: avatarConfig.openai.instructions.trim(),
-  INWORLD_API_KEY: avatarConfig.inworld.apiKey,
-  INWORLD_VOICE_ID: avatarConfig.inworld.voiceId,
-};
-
-const missing = (vars: Record<string, string>) =>
-  Object.entries(vars)
-    .filter(([, value]) => value === "")
-    .map(([name]) => name);
-
-export const missingSessionVars = () => missing(SESSION_VARS);
-export const missingSpeakVars = () => missing(SPEAK_VARS);
+export const missingVars = (speak = false) => (speak ? SPEAK_VARS : SESSION_VARS).filter((name) => !env(name));
