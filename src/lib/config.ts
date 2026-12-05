@@ -5,7 +5,7 @@
 export const AVATAR_URL = "";
 
 // Video: link a un file .mp4 (hosting proprio) oppure link di anteprima di Google Drive.
-export const VIDEO_URL = "";
+export const VIDEO_URL = "/video/ultrarem-il-senso.mp4";
 
 // Indirizzo del backend (prove gratuite e avatar). In locale si imposta VITE_API_URL in
 // .env.development.local (es. http://localhost:3000); se manca si usa il backend di produzione.

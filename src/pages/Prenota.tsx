@@ -201,8 +201,8 @@ export default function Prenota() {
               </span>
               <p style={{ fontSize: "1.05rem", color: BX, lineHeight: 1.6 }}>
                 {lang === "en"
-                  ? <>An error occurred. Please write directly to <strong>info@ultrarem.it</strong> or try again shortly.</>
-                  : <>Si è verificato un errore. Per favore scrivi direttamente a <strong>info@ultrarem.it</strong> o riprova tra poco.</>}
+                  ? <>An error occurred. Please write directly to <strong>contatti@ultrarem.eu</strong> or try again shortly.</>
+                  : <>Si è verificato un errore. Per favore scrivi direttamente a <strong>contatti@ultrarem.eu</strong> o riprova tra poco.</>}
               </p>
             </div>
           )}
