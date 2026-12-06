@@ -10,7 +10,8 @@ export default function Guida() {
     <article lang="it">
       <Hero k="Le guide di UltraRem" title={guide.title} lead={guide.lead} />
       {guide.sections.map(section => <Sec key={section.title} k="Raccontarsi" title={section.title}>
-        <Prose max={800}>{section.paragraphs.map(p => <p key={p}>{p}</p>)}</Prose>
+        <Prose max={800}>{section.paragraphs.map(p => <p key={p}>{p}</p>)}
+          {"list" in section && section.list && <ul style={{ margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 8, listStyle: "disc" }}>{section.list.map(q => <li key={q}>{q}</li>)}</ul>}</Prose>
       </Sec>)}
       <Sec k="Continua a leggere" title="Altri modi per cominciare">
         <ul>{guides.filter(g => g.slug !== guide.slug).map(g => <li key={g.slug}><Link href={"/guide/" + g.slug} style={{ color: RED }}>{g.title}</Link></li>)}</ul>
