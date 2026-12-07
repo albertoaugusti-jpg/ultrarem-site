@@ -29,7 +29,9 @@ rotte rispondono 503):
   `avatar-budget.php`, es. `https://hdt.qbt.ch/ultrarem/avatar-budget.php`) e
   `AVATAR_BUDGET_KEY` (chiave condivisa con il servizio). Prima di ogni sessione il backend
   prenota sul servizio la durata massima; se il budget è esaurito, o il servizio non risponde
-  entro 5 secondi, la sessione non parte (risposta 429). Senza URL il controllo è spento.
+  entro 5 secondi, la sessione non parte (risposta 429). Alla chiusura (`/stop`) la
+  prenotazione viene rilasciata e il servizio conta solo il tempo effettivo; se la chiusura
+  non arriva resta contata la durata massima. Senza URL il controllo è spento.
 
 Node 22 (campo `engines` del `package.json`).
 

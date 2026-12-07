@@ -2,6 +2,7 @@
 //   POST /session  avvia una sessione LiveAvatar (max 4 minuti) e restituisce le credenziali
 //                  LiveKit, il ws_url e il token di sessione cifrato. Prima prenota la durata
 //                  sul servizio del budget (budget.ts): senza budget risponde 429.
+//                  Alla chiusura (/stop) la prenotazione viene rilasciata: conta il tempo effettivo.
 //   POST /speak    (SSE) domanda dell'utente → OpenAI in streaming → voce Inworld. Invia al
 //                  browser gli eventi text_delta, audio (PCM 24 kHz base64), done, error,
 //                  come avatar-hub; il browser inoltra l'audio all'avatar sul ws_url.
@@ -13,7 +14,7 @@
 
 import express, { type Request, type Response } from "express";
 import { avatarConfig, missingVars } from "./config";
-import { reserveBudget } from "./budget";
+import { releaseBudget, reserveBudget } from "./budget";
 import { startSession, stopSession } from "./liveavatar";
 import { decryptSession, encryptSession } from "./session-token";
 import { streamAnswer, type ChatMessage } from "./llm";
@@ -37,7 +38,8 @@ function configMissing(res: Response, speak = false): boolean {
 avatarRouter.post("/session", async (_req: Request, res: Response) => {
   if (configMissing(res)) return;
   const { maxSessionSeconds, chatAfterSeconds } = avatarConfig;
-  if (!(await reserveBudget(maxSessionSeconds))) {
+  const budgetId = await reserveBudget(maxSessionSeconds);
+  if (budgetId === false) {
     return res.status(429).json({ error: "L'avatar non è disponibile in questo momento. Riprova più tardi." });
   }
   try {
@@ -49,6 +51,7 @@ avatarRouter.post("/session", async (_req: Request, res: Response) => {
         sessionId: session.sessionId,
         sessionToken: session.sessionToken,
         expiresAt,
+        budgetId: budgetId || undefined,
       }),
       livekitUrl: session.livekitUrl,
       livekitToken: session.livekitClientToken,
@@ -59,6 +62,7 @@ avatarRouter.post("/session", async (_req: Request, res: Response) => {
     });
   } catch (e) {
     console.error("[avatar] avvio sessione fallito:", e);
+    void releaseBudget(budgetId); // la sessione non è partita: si restituisce la prenotazione
     res.status(502).json({ error: "Non è stato possibile avviare l'avatar. Riprova più tardi." });
   }
 });
@@ -207,6 +211,9 @@ avatarRouter.post("/stop", express.text({ type: "text/plain" }), async (req: Req
   try {
     await stopSession(claims.sessionId, claims.sessionToken);
     console.log(`[avatar] sessione chiusa ${claims.sessionId}`);
+    // Solo dopo una chiusura riuscita: il servizio del budget conta il tempo effettivo.
+    // Se la chiusura fallisce (es. sessione già finita da sola) resta la durata massima.
+    await releaseBudget(claims.budgetId);
   } catch (e) {
     // Succede anche se la sessione era già terminata da sola (durata massima raggiunta).
     console.warn(`[avatar] stop remoto fallito per ${claims.sessionId}:`, e);
