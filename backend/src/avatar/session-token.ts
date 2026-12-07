@@ -9,6 +9,7 @@ export interface SessionClaims {
   sessionId: string;
   sessionToken: string; // token LiveAvatar della sessione (Bearer per stop)
   expiresAt: number; // millisecondi epoch
+  budgetId?: string; // prenotazione sul servizio del budget, da rilasciare alla chiusura
 }
 
 const IV_LENGTH = 12;

@@ -53,6 +53,10 @@ services:
         sync: false
       - key: SESSION_SECRET
         sync: false
+      - key: AVATAR_BUDGET_URL
+        sync: false
+      - key: AVATAR_BUDGET_KEY
+        sync: false
 
 databases:
   - name: ultrarem-trial-db

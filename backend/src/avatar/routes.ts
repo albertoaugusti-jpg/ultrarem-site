@@ -1,15 +1,20 @@
 // Rotte dell'avatar della pagina "Il progetto", montate su /api/avatar.
-//   POST /session  avvia una sessione LiveAvatar (max 2 minuti) e restituisce le credenziali
-//                  LiveKit, il ws_url e il token di sessione cifrato.
+//   POST /session  avvia una sessione LiveAvatar (max 4 minuti) e restituisce le credenziali
+//                  LiveKit, il ws_url e il token di sessione cifrato. Prima prenota la durata
+//                  sul servizio del budget (budget.ts): senza budget risponde 429.
+//                  Alla chiusura (/stop) la prenotazione viene rilasciata: conta il tempo effettivo.
 //   POST /speak    (SSE) domanda dell'utente → OpenAI in streaming → voce Inworld. Invia al
 //                  browser gli eventi text_delta, audio (PCM 24 kHz base64), done, error,
 //                  come avatar-hub; il browser inoltra l'audio all'avatar sul ws_url.
 //                  Richiede un token di sessione valido e non scaduto.
+//   POST /chat     (SSE) come /speak ma solo testo (text_delta, done, error): finito il tempo
+//                  dell'avatar la conversazione può continuare per iscritto per altri 5 minuti.
 //   POST /stop     chiude la sessione. Accetta anche text/plain, per navigator.sendBeacon
 //                  alla chiusura della scheda.
 
 import express, { type Request, type Response } from "express";
 import { avatarConfig, missingVars } from "./config";
+import { releaseBudget, reserveBudget } from "./budget";
 import { startSession, stopSession } from "./liveavatar";
 import { decryptSession, encryptSession } from "./session-token";
 import { streamAnswer, type ChatMessage } from "./llm";
@@ -20,6 +25,8 @@ export const avatarRouter = express.Router();
 const MAX_PROMPT_CHARS = 1000;
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 4000;
+// Margine per la latenza: il conto alla rovescia del browser parte poco dopo quello del backend.
+const CHAT_GRACE_MS = 15_000;
 
 function configMissing(res: Response, speak = false): boolean {
   const missing = missingVars(speak);
@@ -30,8 +37,12 @@ function configMissing(res: Response, speak = false): boolean {
 
 avatarRouter.post("/session", async (_req: Request, res: Response) => {
   if (configMissing(res)) return;
+  const { maxSessionSeconds, chatAfterSeconds } = avatarConfig;
+  const budgetId = await reserveBudget(maxSessionSeconds);
+  if (budgetId === false) {
+    return res.status(429).json({ error: "L'avatar non è disponibile in questo momento. Riprova più tardi." });
+  }
   try {
-    const maxSessionSeconds = avatarConfig.maxSessionSeconds;
     const session = await startSession(maxSessionSeconds);
     const expiresAt = Date.now() + maxSessionSeconds * 1000;
     console.log(`[avatar] sessione avviata ${session.sessionId} (${maxSessionSeconds}s)`);
@@ -40,15 +51,18 @@ avatarRouter.post("/session", async (_req: Request, res: Response) => {
         sessionId: session.sessionId,
         sessionToken: session.sessionToken,
         expiresAt,
+        budgetId: budgetId || undefined,
       }),
       livekitUrl: session.livekitUrl,
       livekitToken: session.livekitClientToken,
       wsUrl: session.wsUrl,
       maxSessionSeconds,
+      chatAfterSeconds,
       expiresAt,
     });
   } catch (e) {
     console.error("[avatar] avvio sessione fallito:", e);
+    void releaseBudget(budgetId); // la sessione non è partita: si restituisce la prenotazione
     res.status(502).json({ error: "Non è stato possibile avviare l'avatar. Riprova più tardi." });
   }
 });
@@ -64,23 +78,35 @@ function sanitizeHistory(value: unknown): ChatMessage[] {
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_CHARS) }));
 }
 
-avatarRouter.post("/speak", async (req: Request, res: Response) => {
-  const claims = decryptSession(req.body?.sessionToken);
-  if (!claims) return res.status(401).json({ error: "Sessione scaduta o non valida." });
-  if (configMissing(res, true)) return;
+// Domanda e storico dal corpo della richiesta; se non sono validi risponde 400 e restituisce null.
+function readQuestion(req: Request, res: Response): { prompt: string; history: ChatMessage[] } | null {
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
-  if (!prompt) return res.status(400).json({ error: "Domanda mancante." });
-  if (prompt.length > MAX_PROMPT_CHARS) return res.status(400).json({ error: "Domanda troppo lunga." });
-  const history = sanitizeHistory(req.body?.history);
+  if (!prompt || prompt.length > MAX_PROMPT_CHARS) {
+    res.status(400).json({ error: prompt ? "Domanda troppo lunga." : "Domanda mancante." });
+    return null;
+  }
+  return { prompt, history: sanitizeHistory(req.body?.history) };
+}
 
+// Apre lo stream SSE verso il browser e restituisce la funzione per inviare gli eventi.
+function openEventStream(res: Response) {
   res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
   res.setHeader("Cache-Control", "no-cache, no-transform");
   res.setHeader("Connection", "keep-alive");
   res.setHeader("X-Accel-Buffering", "no");
   res.flushHeaders();
-  const send = (payload: Record<string, unknown>) => {
+  return (payload: Record<string, unknown>) => {
     if (!res.writableEnded && !res.destroyed) res.write(`data: ${JSON.stringify(payload)}\n\n`);
   };
+}
+
+avatarRouter.post("/speak", async (req: Request, res: Response) => {
+  const claims = decryptSession(req.body?.sessionToken);
+  if (!claims) return res.status(401).json({ error: "Sessione scaduta o non valida." });
+  if (configMissing(res, true)) return;
+  const question = readQuestion(req, res);
+  if (!question) return;
+  const send = openEventStream(res);
 
   let ttsError = "";
   let clientGone = false;
@@ -116,8 +142,8 @@ avatarRouter.post("/speak", async (req: Request, res: Response) => {
 
   try {
     const answer = await streamAnswer(
-      history,
-      prompt,
+      question.history,
+      question.prompt,
       async (delta) => {
         send({ type: "text_delta", delta });
         await tts.pushText(delta);
@@ -138,6 +164,38 @@ avatarRouter.post("/speak", async (req: Request, res: Response) => {
   }
 });
 
+avatarRouter.post("/chat", async (req: Request, res: Response) => {
+  const claims = decryptSession(req.body?.sessionToken, false);
+  const chatEndsAt = (claims?.expiresAt ?? 0) + avatarConfig.chatAfterSeconds * 1000 + CHAT_GRACE_MS;
+  if (!claims || Date.now() > chatEndsAt) return res.status(401).json({ error: "Conversazione scaduta." });
+  if (configMissing(res, true)) return;
+  const question = readQuestion(req, res);
+  if (!question) return;
+  const send = openEventStream(res);
+
+  const abort = new AbortController();
+  res.on("close", () => {
+    if (!res.writableEnded) abort.abort();
+  });
+
+  try {
+    const answer = await streamAnswer(
+      question.history,
+      question.prompt,
+      async (delta) => send({ type: "text_delta", delta }),
+      abort.signal
+    );
+    send({ type: "done", text: answer });
+  } catch (e) {
+    if (!abort.signal.aborted) {
+      console.error(`[avatar] risposta scritta fallita ${claims.sessionId}:`, e);
+      send({ type: "error", error: "Non è stato possibile rispondere. Riprova." });
+    }
+  } finally {
+    if (!res.writableEnded) res.end();
+  }
+});
+
 avatarRouter.post("/stop", express.text({ type: "text/plain" }), async (req: Request, res: Response) => {
   if (configMissing(res)) return;
   let body: { sessionToken?: unknown } = {};
@@ -153,6 +211,9 @@ avatarRouter.post("/stop", express.text({ type: "text/plain" }), async (req: Req
   try {
     await stopSession(claims.sessionId, claims.sessionToken);
     console.log(`[avatar] sessione chiusa ${claims.sessionId}`);
+    // Solo dopo una chiusura riuscita: il servizio del budget conta il tempo effettivo.
+    // Se la chiusura fallisce (es. sessione già finita da sola) resta la durata massima.
+    await releaseBudget(claims.budgetId);
   } catch (e) {
     // Succede anche se la sessione era già terminata da sola (durata massima raggiunta).
     console.warn(`[avatar] stop remoto fallito per ${claims.sessionId}:`, e);

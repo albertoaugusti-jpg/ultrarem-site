@@ -23,7 +23,15 @@ rotte rispondono 503):
 - `INWORLD_API_KEY`, `INWORLD_VOICE_ID` — voce Inworld.
 - `SESSION_SECRET` — stringa casuale lunga, cifra il token di sessione dato al browser.
 - Facoltative: `OPENAI_MODEL` (predefinito `gpt-6-luna`), `AVATAR_MAX_SESSION_SECONDS`
-  (predefinito e massimo 120).
+  (durata con l'avatar, predefinito e massimo 240) e `AVATAR_CHAT_AFTER_SECONDS` (tempo per
+  continuare solo per iscritto, predefinito e massimo 300).
+- Facoltative, budget complessivo delle ore di avatar: `AVATAR_BUDGET_URL` (indirizzo di
+  `avatar-budget.php`, es. `https://hdt.qbt.ch/ultrarem/avatar-budget.php`) e
+  `AVATAR_BUDGET_KEY` (chiave condivisa con il servizio). Prima di ogni sessione il backend
+  prenota sul servizio la durata massima; se il budget è esaurito, o il servizio non risponde
+  entro 5 secondi, la sessione non parte (risposta 429). Alla chiusura (`/stop`) la
+  prenotazione viene rilasciata e il servizio conta solo il tempo effettivo; se la chiusura
+  non arriva resta contata la durata massima. Senza URL il controllo è spento.
 
 Node 22 (campo `engines` del `package.json`).
 
