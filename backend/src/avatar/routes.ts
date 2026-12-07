@@ -9,6 +9,8 @@
 //                  Richiede un token di sessione valido e non scaduto.
 //   POST /chat     (SSE) come /speak ma solo testo (text_delta, done, error): finito il tempo
 //                  dell'avatar la conversazione può continuare per iscritto per altri 5 minuti.
+//                  /speak e /chat accettano una domanda alla volta (altrimenti 409) e al
+//                  massimo 20 per conversazione (poi 429), vedi questions.ts.
 //   POST /stop     chiude la sessione. Accetta anche text/plain, per navigator.sendBeacon
 //                  alla chiusura della scheda.
 
@@ -19,6 +21,7 @@ import { startSession, stopSession } from "./liveavatar";
 import { decryptSession, encryptSession } from "./session-token";
 import { streamAnswer, type ChatMessage } from "./llm";
 import { InworldStreamingTts } from "./inworld-tts";
+import { endQuestion, startQuestion } from "./questions";
 
 export const avatarRouter = express.Router();
 
@@ -88,6 +91,20 @@ function readQuestion(req: Request, res: Response): { prompt: string; history: C
   return { prompt, history: sanitizeHistory(req.body?.history) };
 }
 
+// Una domanda alla volta e al massimo 20 per conversazione (questions.ts). Se la domanda non
+// può partire risponde con l'errore e restituisce false; altrimenti la conversazione torna
+// libera quando la risposta si chiude (completata, fallita o interrotta dal browser).
+function claimQuestion(res: Response, sessionId: string, expiresAt: number): boolean {
+  const until = expiresAt + avatarConfig.chatAfterSeconds * 1000 + CHAT_GRACE_MS;
+  const result = startQuestion(sessionId, until);
+  if ("error" in result) {
+    res.status(result.status).json({ error: result.error });
+    return false;
+  }
+  res.on("close", () => endQuestion(sessionId, result.ticket));
+  return true;
+}
+
 // Apre lo stream SSE verso il browser e restituisce la funzione per inviare gli eventi.
 function openEventStream(res: Response) {
   res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
@@ -105,7 +122,7 @@ avatarRouter.post("/speak", async (req: Request, res: Response) => {
   if (!claims) return res.status(401).json({ error: "Sessione scaduta o non valida." });
   if (configMissing(res, true)) return;
   const question = readQuestion(req, res);
-  if (!question) return;
+  if (!question || !claimQuestion(res, claims.sessionId, claims.expiresAt)) return;
   const send = openEventStream(res);
 
   let ttsError = "";
@@ -170,7 +187,7 @@ avatarRouter.post("/chat", async (req: Request, res: Response) => {
   if (!claims || Date.now() > chatEndsAt) return res.status(401).json({ error: "Conversazione scaduta." });
   if (configMissing(res, true)) return;
   const question = readQuestion(req, res);
-  if (!question) return;
+  if (!question || !claimQuestion(res, claims.sessionId, claims.expiresAt)) return;
   const send = openEventStream(res);
 
   const abort = new AbortController();
