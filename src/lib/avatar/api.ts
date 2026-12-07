@@ -9,6 +9,7 @@ export interface AvatarSession {
   livekitToken: string;
   wsUrl: string;
   maxSessionSeconds: number;
+  chatAfterSeconds: number; // tempo per continuare solo per iscritto, finito quello dell'avatar
 }
 
 export interface ChatMessage {
@@ -43,16 +44,18 @@ export function stopAvatarSession(sessionToken: string, beacon = false): void {
   );
 }
 
-// Una domanda: il backend risponde con uno stream SSE di eventi SpeakEvent.
+// Una domanda: il backend risponde con uno stream SSE di eventi SpeakEvent. Con voice la
+// risposta è anche parlata dall'avatar (/speak), altrimenti solo testo (/chat).
 // Un evento "error" diventa un'eccezione.
-export async function speak(
+export async function ask(
+  voice: boolean,
   sessionToken: string,
   prompt: string,
   history: ChatMessage[],
   onEvent: (event: SpeakEvent) => void,
   signal: AbortSignal
 ): Promise<void> {
-  const res = await fetch(`${BASE}/speak`, {
+  const res = await fetch(`${BASE}/${voice ? "speak" : "chat"}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ sessionToken, prompt, history }),

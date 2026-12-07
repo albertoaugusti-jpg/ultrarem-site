@@ -3,8 +3,11 @@
 
 const env = (name: string) => process.env[name]?.trim() ?? "";
 
-// Le sessioni durano al massimo 2 minuti: il valore in .env può solo ridurre questo limite.
-const MAX_SESSION_SECONDS = 120;
+// Una conversazione dura al massimo 4 minuti con l'avatar, poi altri 5 solo per iscritto
+// (testo OpenAI, senza avatar né voce). I valori in .env possono solo ridurre questi limiti.
+const MAX_SESSION_SECONDS = 240;
+const MAX_CHAT_AFTER_SECONDS = 300;
+const seconds = (name: string, max: number) => Math.min(Math.max(Number(env(name)) || max, 1), max);
 
 export const avatarConfig = {
   liveavatar: {
@@ -15,7 +18,8 @@ export const avatarConfig = {
     videoQuality: "high",
     videoEncoding: "H264",
   },
-  maxSessionSeconds: Math.min(Math.max(Number(env("AVATAR_MAX_SESSION_SECONDS")) || MAX_SESSION_SECONDS, 1), MAX_SESSION_SECONDS),
+  maxSessionSeconds: seconds("AVATAR_MAX_SESSION_SECONDS", MAX_SESSION_SECONDS),
+  chatAfterSeconds: seconds("AVATAR_CHAT_AFTER_SECONDS", MAX_CHAT_AFTER_SECONDS),
   sessionSecret: env("SESSION_SECRET"),
   openai: {
     apiKey: env("OPENAI_API_KEY"),

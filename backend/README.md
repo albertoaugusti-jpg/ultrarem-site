@@ -23,7 +23,8 @@ rotte rispondono 503):
 - `INWORLD_API_KEY`, `INWORLD_VOICE_ID` — voce Inworld.
 - `SESSION_SECRET` — stringa casuale lunga, cifra il token di sessione dato al browser.
 - Facoltative: `OPENAI_MODEL` (predefinito `gpt-6-luna`), `AVATAR_MAX_SESSION_SECONDS`
-  (predefinito e massimo 120).
+  (durata con l'avatar, predefinito e massimo 240) e `AVATAR_CHAT_AFTER_SECONDS` (tempo per
+  continuare solo per iscritto, predefinito e massimo 300).
 
 Node 22 (campo `engines` del `package.json`).
 

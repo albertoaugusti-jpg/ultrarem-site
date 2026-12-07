@@ -1,7 +1,7 @@
 // Risposta di OpenAI in streaming (Responses API), testo a pezzi verso la voce.
 // Configurazione: gpt-6-luna, reasoning e verbosity "low", file search sul vector store
 // di documentazione. store: false: le conversazioni non restano salvate presso OpenAI;
-// lo storico (breve, sessioni da 2 minuti) arriva dal browser a ogni domanda.
+// lo storico (breve, al massimo 20 messaggi) arriva dal browser a ogni domanda.
 
 import OpenAI from "openai";
 import { avatarConfig } from "./config";
