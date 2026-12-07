@@ -166,7 +166,13 @@ export default function AvatarChat() {
       ];
       historyRef.current = [...historyRef.current, ...turn].slice(-MAX_HISTORY);
     } catch (e) {
-      if (!abort.signal.aborted) updateLastAnswer(answer || (e instanceof Error ? e.message : "L'avatar non è riuscito a rispondere."));
+      if (e instanceof AvatarUnavailableError) {
+        // Limite di domande raggiunto: la conversazione finisce (e con lei la sessione avatar).
+        updateLastAnswer(e.message);
+        end(e.message);
+      } else if (!abort.signal.aborted) {
+        updateLastAnswer(answer || (e instanceof Error ? e.message : "L'avatar non è riuscito a rispondere."));
+      }
     } finally {
       socket?.speakEnd(eventId);
       // Se nel frattempo è partita un'altra domanda (fine del tempo durante la risposta),
@@ -177,7 +183,7 @@ export default function AvatarChat() {
         setAnswering(false);
       }
     }
-  }, []);
+  }, [end]);
 
   const speech = useSpeechInput({ onInterim: setInput, onFinal: (text) => void ask(text), onError: setMicError });
 
