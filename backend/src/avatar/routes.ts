@@ -1,6 +1,7 @@
 // Rotte dell'avatar della pagina "Il progetto", montate su /api/avatar.
 //   POST /session  avvia una sessione LiveAvatar (max 4 minuti) e restituisce le credenziali
-//                  LiveKit, il ws_url e il token di sessione cifrato.
+//                  LiveKit, il ws_url e il token di sessione cifrato. Prima prenota la durata
+//                  sul servizio del budget (budget.ts): senza budget risponde 429.
 //   POST /speak    (SSE) domanda dell'utente → OpenAI in streaming → voce Inworld. Invia al
 //                  browser gli eventi text_delta, audio (PCM 24 kHz base64), done, error,
 //                  come avatar-hub; il browser inoltra l'audio all'avatar sul ws_url.
@@ -12,6 +13,7 @@
 
 import express, { type Request, type Response } from "express";
 import { avatarConfig, missingVars } from "./config";
+import { reserveBudget } from "./budget";
 import { startSession, stopSession } from "./liveavatar";
 import { decryptSession, encryptSession } from "./session-token";
 import { streamAnswer, type ChatMessage } from "./llm";
@@ -34,8 +36,11 @@ function configMissing(res: Response, speak = false): boolean {
 
 avatarRouter.post("/session", async (_req: Request, res: Response) => {
   if (configMissing(res)) return;
+  const { maxSessionSeconds, chatAfterSeconds } = avatarConfig;
+  if (!(await reserveBudget(maxSessionSeconds))) {
+    return res.status(429).json({ error: "L'avatar non è disponibile in questo momento. Riprova più tardi." });
+  }
   try {
-    const { maxSessionSeconds, chatAfterSeconds } = avatarConfig;
     const session = await startSession(maxSessionSeconds);
     const expiresAt = Date.now() + maxSessionSeconds * 1000;
     console.log(`[avatar] sessione avviata ${session.sessionId} (${maxSessionSeconds}s)`);

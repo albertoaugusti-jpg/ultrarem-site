@@ -11,7 +11,14 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type { Room } from "livekit-client";
 import { Photo, btn, kicker, INK, RED, GREY, PALE, NARROW } from "@/components/Mag";
-import { ask as askBackend, startAvatarSession, stopAvatarSession, type AvatarSession, type ChatMessage } from "@/lib/avatar/api";
+import {
+  AvatarUnavailableError,
+  ask as askBackend,
+  startAvatarSession,
+  stopAvatarSession,
+  type AvatarSession,
+  type ChatMessage,
+} from "@/lib/avatar/api";
 import { AvatarSocket, silencePcmBase64 } from "@/lib/avatar/avatar-socket";
 import { useSpeechInput } from "@/lib/avatar/useSpeechInput";
 import type { BackgroundReplacer } from "@/lib/avatar/background";
@@ -242,6 +249,7 @@ export default function AvatarChat() {
       countdown(avatarDeadline, timeUp);
       setPhase("active");
     } catch (e) {
+      if (e instanceof AvatarUnavailableError) return end(e.message);
       console.error("Avvio avatar fallito", e);
       end("Non è stato possibile avviare l'avatar. Riprova più tardi.");
     }

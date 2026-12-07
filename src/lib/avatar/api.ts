@@ -28,8 +28,12 @@ async function errorMessage(res: Response): Promise<string> {
   return body?.error ?? `Errore ${res.status}`;
 }
 
+// Avatar non disponibile (budget di utilizzo esaurito): il messaggio va mostrato così com'è.
+export class AvatarUnavailableError extends Error {}
+
 export async function startAvatarSession(): Promise<AvatarSession> {
   const res = await fetch(`${BASE}/session`, { method: "POST" });
+  if (res.status === 429) throw new AvatarUnavailableError(await errorMessage(res));
   if (!res.ok) throw new Error(await errorMessage(res));
   return res.json();
 }

@@ -31,6 +31,12 @@ export const avatarConfig = {
     apiKey: env("INWORLD_API_KEY"),
     voiceId: env("INWORLD_VOICE_ID"),
   },
+  // Servizio esterno con il budget complessivo delle ore di avatar (budget.ts). Senza URL
+  // il controllo è spento.
+  budget: {
+    url: env("AVATAR_BUDGET_URL"),
+    apiKey: env("AVATAR_BUDGET_KEY"),
+  },
 };
 
 // Variabili obbligatorie per avviare e chiudere una sessione, e in più per farla parlare.
