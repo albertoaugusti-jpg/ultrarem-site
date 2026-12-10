@@ -1,7 +1,7 @@
 import { seoPages } from "./seo";
 export const guides = [
   {
-    slug: "regalo-genitori-anziani-natale", title: "Regalo per genitori anziani: un’idea diversa per Natale", description: "Cosa regalare a Natale a genitori e nonni che dicono di avere già tutto: idee per regalare tempo, ascolto e la possibilità di raccontare la propria storia.",
+    slug: "regalo-genitori-anziani-natale", seoTitle: "Regalo per genitori anziani: un’idea per Natale", title: "Regalo per genitori anziani: un’idea diversa per Natale", description: "Cosa regalare a Natale a genitori e nonni che dicono di avere già tutto: idee per regalare tempo, ascolto e la possibilità di raccontare la propria storia.",
     lead: "Ogni dicembre torna la stessa domanda: che cosa regalare a chi dice di non aver bisogno di niente? Ai genitori anziani, e ai nonni, gli oggetti non mancano quasi mai; quello che manca, più spesso, è qualcuno che si sieda accanto a loro con il tempo di ascoltarli.",
     sections: [
       { title: "Perché gli oggetti non bastano più", paragraphs: ["Dopo una certa età la casa è piena, i cassetti anche, e il regalo rischia di essere l’ennesima sciarpa, l’ennesimo cesto, l’ennesima cornice. Non è ingratitudine: è che, quando si è già vissuto molto, ciò che fa davvero piacere è sentirsi ancora interessanti per qualcuno, avere qualcuno che chieda com’era, che cosa si è imparato, come si è diventati ciò che si è.", "Per questo i regali che lasciano il segno, con i genitori anziani, sono spesso quelli che non si incartano: un tempo dedicato, una domanda fatta con calma, un ricordo che finalmente qualcuno ha voglia di sentire."] },
@@ -35,7 +35,7 @@ export const guides = [
     ], path: "/prova/i-marinai-del-tempo", cta: "Prenota il colloquio gratuito",
   },
   {
-    slug: "raccontare-vita-professionale", title: "Come raccontare una vita di lavoro e trasmettere la propria esperienza", description: "Raccogli scelte, incontri e insegnamenti di una vita professionale in un racconto da trasmettere a chi prosegue il tuo lavoro.",
+    slug: "raccontare-vita-professionale", seoTitle: "Come trasmettere la propria esperienza di lavoro", title: "Come raccontare una vita di lavoro e trasmettere la propria esperienza", description: "Raccogli scelte, incontri e insegnamenti di una vita professionale in un racconto da trasmettere a chi prosegue il tuo lavoro.",
     lead: "Un curriculum elenca incarichi e risultati. Un racconto professionale conserva anche le ragioni di una scelta, il mestiere imparato e ciò che l’esperienza ti ha fatto capire.",
     sections: [
       { title: "Scegli gli episodi che spiegano il tuo metodo", paragraphs: ["Il primo cliente, un progetto riuscito, una crisi, una decisione impopolare: parti da situazioni precise. Quali alternative avevi? Su quali informazioni ti sei basato? Che cosa hai capito dopo?", "Raccontare anche dubbi ed errori permette a chi ascolta di conoscere il percorso che ha portato a un risultato. Non occorre dare a ogni episodio una morale: a volte il valore sta nel mostrare la complessità di una decisione."] },
@@ -44,4 +44,4 @@ export const guides = [
     ], path: "/percorsi/i-capitani-di-lungo-corso", cta: "Scopri I Capitani di lungo corso",
   },
 ];
-for (const guide of guides) seoPages["/guide/" + guide.slug] = { title: guide.title + " | UltraRem", description: guide.description };
+for (const guide of guides) seoPages["/guide/" + guide.slug] = { title: ("seoTitle" in guide && guide.seoTitle ? guide.seoTitle : guide.title) + " | UltraRem", description: guide.description };

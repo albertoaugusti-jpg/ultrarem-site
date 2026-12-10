@@ -6,12 +6,81 @@ services:
     staticPublishPath: dist
     pullRequestPreviewsEnabled: false
     routes:
+      # Indirizzi senza barra finale: rinvio permanente alla pagina prerenderizzata con la barra.
+      # Ogni nuova pagina o guida va aggiunta qui (la build avvisa se ne manca una).
       - type: redirect
         source: /percorsi
-        destination: /come-funziona
+        destination: /come-funziona/
       - type: redirect
         source: /incontra
-        destination: /il-progetto
+        destination: /il-progetto/
+      - type: redirect
+        source: /percorsi/
+        destination: /come-funziona/
+      - type: redirect
+        source: /incontra/
+        destination: /il-progetto/
+      - type: redirect
+        source: /guide
+        destination: /storie/
+      - type: redirect
+        source: /guide/
+        destination: /storie/
+      - type: redirect
+        source: /il-progetto
+        destination: /il-progetto/
+      - type: redirect
+        source: /per-chi
+        destination: /per-chi/
+      - type: redirect
+        source: /come-funziona
+        destination: /come-funziona/
+      - type: redirect
+        source: /percorsi/diario-di-bordo
+        destination: /percorsi/diario-di-bordo/
+      - type: redirect
+        source: /percorsi/i-marinai-del-tempo
+        destination: /percorsi/i-marinai-del-tempo/
+      - type: redirect
+        source: /percorsi/i-capitani-di-lungo-corso
+        destination: /percorsi/i-capitani-di-lungo-corso/
+      - type: redirect
+        source: /prova/diario-di-bordo
+        destination: /prova/diario-di-bordo/
+      - type: redirect
+        source: /prova/i-marinai-del-tempo
+        destination: /prova/i-marinai-del-tempo/
+      - type: redirect
+        source: /ricerca
+        destination: /ricerca/
+      - type: redirect
+        source: /storie
+        destination: /storie/
+      - type: redirect
+        source: /fondatori
+        destination: /fondatori/
+      - type: redirect
+        source: /contatti
+        destination: /contatti/
+      - type: redirect
+        source: /guide/regalo-genitori-anziani-natale
+        destination: /guide/regalo-genitori-anziani-natale/
+      - type: redirect
+        source: /guide/come-raccontare-la-propria-vita
+        destination: /guide/come-raccontare-la-propria-vita/
+      - type: redirect
+        source: /guide/domande-ricordi-genitori
+        destination: /guide/domande-ricordi-genitori/
+      - type: redirect
+        source: /guide/raccontare-vita-professionale
+        destination: /guide/raccontare-vita-professionale/
+      - type: redirect
+        source: /officina-immagini
+        destination: /officina-immagini/
+      # Tutto il resto (pagine inesistenti): pagina 404 con noindex, non la home.
+      - type: rewrite
+        source: /*
+        destination: /404.html
     headers:
       - path: /*
         name: X-Frame-Options

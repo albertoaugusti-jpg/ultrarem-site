@@ -31,5 +31,8 @@ for (const path of paths) {
 }
 await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(seoPages).map(path => `<url><loc>${escape(getSeo(path).canonical)}</loc></url>`).join("")}</urlset>\n`);
 await writeFile("dist/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://ultrarem.eu/sitemap.xml\n");
+const renderYaml = await readFile("render.yaml", "utf8");
+const missing = Object.keys(seoPages).filter(p => p !== "/" && !renderYaml.includes(`source: ${p}\n`));
+if (missing.length) console.warn(`ATTENZIONE: in render.yaml manca il rinvio senza barra finale per: ${missing.join(", ")}`);
 await rm(".prerender", { recursive: true, force: true });
 console.log(`Prerendered ${paths.length} pages; generated sitemap and robots.txt.`);
