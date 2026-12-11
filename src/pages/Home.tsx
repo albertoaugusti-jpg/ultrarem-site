@@ -17,6 +17,7 @@ import {
 } from "@/components/Mag";
 import { useHome, SLUGS } from "@/content/useHome";
 import { useLang } from "@/lib/i18n";
+import { GuideBox } from "@/components/GuideBox";
 
 const grid = (min: number, gap = 24): CSSProperties => ({
   display: "grid",
@@ -797,6 +798,8 @@ export default function Home() {
             ))}
         </div>
       </Zone>
+
+      <GuideBox slugs={["domande-da-fare-ai-nonni", "come-raccontare-la-propria-vita", "regalo-genitori-anziani-natale"]} />
 
       <CtaBand
         title={ui.ctaTitle}

@@ -3,6 +3,13 @@ import { Page, Hero, Sec, Prose, Cols, Photo, CtaBand, btn, RED, INK, GREY, PALE
 import { useHome, SLUGS } from "@/content/useHome";
 import { useLang } from "@/lib/i18n";
 import { percorso } from "@/content/percorso";
+import { GuideBox } from "@/components/GuideBox";
+
+const GUIDE_PER_PERCORSO = [
+  ["come-raccontare-la-propria-vita", "regalo-genitori-anziani-natale"],
+  ["domande-da-fare-ai-nonni", "domande-ricordi-genitori"],
+  ["raccontare-vita-professionale", "come-raccontare-la-propria-vita"],
+];
 
 export default function Percorso() {
   const [, params] = useRoute("/percorsi/:slug");
@@ -49,6 +56,8 @@ export default function Percorso() {
           <Link href={`/percorsi/${SLUGS[i + 1]}`}><span style={btn(INK, "#fff")}>{t.nextBtn} {next.name}</span></Link>
         </Sec>
       )}
+
+      <GuideBox slugs={GUIDE_PER_PERCORSO[i] ?? []} />
 
       {i === 0
         ? <CtaBand title={t.startT} text={t.startX} a={{ href: "/prova/diario-di-bordo", label: t.startL }} b={{ href: "/il-progetto#avatar", label: t.ctaL2 }} />
