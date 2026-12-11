@@ -66,6 +66,9 @@ services:
         source: /guide/regalo-genitori-anziani-natale
         destination: /guide/regalo-genitori-anziani-natale/
       - type: redirect
+        source: /guide/domande-da-fare-ai-nonni
+        destination: /guide/domande-da-fare-ai-nonni/
+      - type: redirect
         source: /guide/come-raccontare-la-propria-vita
         destination: /guide/come-raccontare-la-propria-vita/
       - type: redirect
