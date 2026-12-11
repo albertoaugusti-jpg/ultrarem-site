@@ -1,21 +1,16 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import { Page, Hero, Sec, RED } from "@/components/Mag";
 
 export default function NotFound() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
+  return <Page>
+    <Hero k="Pagina non trovata" title="Questa pagina non c’è." lead="L’indirizzo potrebbe essere cambiato, oppure contenere un errore di battitura. Puoi ripartire da qui." />
+    <Sec k="Da dove ripartire" title="Alcune strade possibili">
+      <ul>
+        <li><Link href="/" style={{ color: RED }}>La pagina iniziale di UltraRem</Link></li>
+        <li><Link href="/come-funziona" style={{ color: RED }}>Come funziona l’autobiografia interattiva</Link></li>
+        <li><Link href="/storie" style={{ color: RED }}>Storie e guide per cominciare a raccontarti</Link></li>
+        <li><Link href="/contatti" style={{ color: RED }}>Scrivici</Link></li>
+      </ul>
+    </Sec>
+  </Page>;
 }
