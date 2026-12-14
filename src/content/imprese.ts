@@ -8,11 +8,12 @@ export type ImpreseContent = {
   nav: string;
   door: { bizK: string; bizT: string; bizP: string; enter: string };
   hero: { k: string; t: string; lead: string; cta: string; cta2: string };
-  story: { k: string; t: string; p: string[] };
+  soul: { k: string; t: string; p: string[] };
+  me: { k: string; t: string; p: string; sign: string; cta: string };
   psy: { k: string; t: string; p: string[] };
+  success: { k: string; t: string; p: string };
+  scale: { k: string; t: string; p: string; items: Item[] };
   how: { k: string; t: string; items: Item[] };
-  uses: { k: string; t: string; items: Item[] };
-  self: { k: string; t: string; p: string; cta: string };
   offer: { t: string; p: string; cta: string; cta2: string; credits: string };
 };
 
@@ -34,22 +35,45 @@ export const imprese: Record<Lang, ImpreseContent> = {
       cta: "Richiedi un incontro",
       cta2: "Come funziona",
     },
-    story: {
-      k: "La storia",
-      t: "Il cliente compra una storia, oltre a un prodotto.",
+    soul: {
+      k: "L'anima di ciò che fai",
+      t: "Tutti ti vendono la tecnologia. Nessuno cerca l'anima di quello che fai.",
       p: [
-        "Un piatto si mangia prima con gli occhi che con la bocca; allo stesso modo un prodotto si sceglie anche per la storia che si porta dietro. L'impresa italiana vive di qualità e di fiducia; le informazioni sul prodotto sono ovunque (schede tecniche, cataloghi, confronti in rete), mentre la fiducia la costruisce il racconto di chi quel prodotto lo ha voluto, pensato e difeso.",
-        "Una stufa a pellet si può confrontare riga per riga con quelle dei concorrenti, finché a decidere resta il prezzo. Perché siano stati scelti quei materiali, quali errori siano stati corretti e che cosa l'azienda non cambierebbe mai per venderla a meno, invece, può raccontarlo soltanto chi a quella stufa ha dedicato anni di lavoro (per aspera ad astra, appunto).",
-        "Di storie confezionate, scritte da un'agenzia dopo mezz'ora di incontro, il mercato è pieno e il cliente ha imparato a diffidarne. Per questo ogni imprenditore si sente dire la stessa cosa: «se lo vendi tu è un'altra storia». Chi ha costruito l'azienda ne porta il cuore e il cliente lo sente, anche quando non saprebbe spiegarselo; l'imprenditore però non può essere dappertutto. UltraRem lo mette accanto a chiunque venda per lui.",
+        "La tecnologia ce l'abbiamo anche noi (e prima o poi l'avranno tutti). Quello che nessuno ti offre è il senso che ti guida, le ragioni che trasformano un'idea in un oggetto: una pulsione che ogni imprenditore ha dentro di sé e che raramente trova le parole per uscire. Noi la facciamo emergere.",
+        "Conta, perché il cliente compra una storia oltre a un prodotto. Un piatto si mangia prima con gli occhi che con la bocca; l'impresa italiana vive di qualità e di fiducia, che nasce dal racconto di chi quel prodotto lo ha voluto, pensato e difeso.",
+        "Una stufa a pellet si confronta riga per riga con quelle dei concorrenti, finché a decidere resta il prezzo; perché siano stati scelti quei materiali e che cosa l'azienda non cambierebbe mai per venderla a meno, invece, può raccontarlo soltanto chi a quella stufa ha dedicato anni di lavoro (per aspera ad astra, appunto).",
       ],
+    },
+    me: {
+      k: "L'ho visto su di me",
+      t: "Quando racconto UltraRem io, il prodotto cambia.",
+      p: "Me lo sento dire spesso: «se lo vendi tu è un conto, perché lo conosci a menadito e ne hai il cuore; se lo vende un altro non è la stessa cosa». Hanno ragione ed è lo stesso per ogni imprenditore, che quasi sempre è il miglior commerciale della propria azienda. Per questo sul nostro sito sono io a presentare UltraRem, attraverso il mio avatar: chi arriva può farmi le domande che mi farebbe di persona, anche quando sono altrove.",
+      sign: "Alberto Augusti, ideatore di UltraRem",
+      cta: "Parla con il mio avatar",
     },
     psy: {
       k: "Perché uno psicologo",
-      t: "La storia che conta sta sotto quella ufficiale.",
+      t: "Un prodotto somiglia a chi lo ha fatto.",
       p: [
         "La storia che un imprenditore sa raccontare di sé è quasi sempre quella ufficiale, ripetuta mille volte a banche, clienti e giornalisti e col tempo diventata liscia come un sasso di fiume. È vera, ma somiglia a quella di tutti.",
-        "La fiducia nasce da ciò che sta sotto: il primo tentativo andato male, il cliente perso per non abbassare la qualità, la scelta fatta quando non conveniva. Per arrivarci serve qualcuno che sappia ascoltare senza avere un prodotto da confezionare. Il giornalista cerca la notizia e il copywriter lo slogan; lo psicologo cerca la persona ed è l'unico davanti al quale l'imprenditore abbassa la guardia.",
-        "È sempre con lo psicologo che l'imprenditore decide che cosa resta tra le mura dell'azienda e che cosa può parlare al cliente.",
+        "Lo psicologo non cerca un personaggio da vendere; cerca la persona di cui il prodotto è il riflesso, con la sua cura, la sua ostinazione, i suoi gusti e le scelte fatte quando non convenivano. Quando chi parla e ciò che si vende sono coerenti, il cliente lo sente ed è lì che nasce la fiducia.",
+        "Il giornalista cerca la notizia e il copywriter lo slogan; lo psicologo cerca la persona ed è l'unico davanti al quale l'imprenditore abbassa la guardia. Con lui decide anche che cosa resta tra le mura dell'azienda e che cosa può parlare al cliente.",
+      ],
+    },
+    success: {
+      k: "Una celebrazione",
+      t: "Raccontare come ci si è arrivati è celebrare un successo.",
+      p: "Ogni impresa che dura è un successo, costruito tra dubbi, cadute e ripartenze. Raccontato da un'agenzia rischia di sembrare autocelebrazione; raccontato dalla voce di chi l'ha costruito, con le sue parole, diventa un esempio che cambia (e non di poco) il modo in cui clienti, collaboratori e nuovi assunti guardano l'azienda.",
+    },
+    scale: {
+      k: "Scalabile per natura",
+      t: "Ti racconti una volta, la tua voce risponde ovunque.",
+      p: "L'imprenditore si racconta una volta sola; la sua voce risponde nello stesso momento al cliente sul sito, al commerciale in fiera e al nuovo assunto in formazione, sempre coerente e senza stancarsi. Cresce con l'azienda, perché nel tempo si possono aggiungere voci, materiali e canali.",
+      items: [
+        { t: "Accanto ai commerciali", p: "In fiera, in showroom o durante una trattativa il commerciale ha con sé la voce dell'imprenditore e il cliente può chiedere direttamente a lui perché le cose si fanno così." },
+        { t: "Sul sito", p: "Accanto alla pagina «Chi siamo» i visitatori incontrano chi ha costruito l'azienda e possono fargli domande. È racconto d'impresa e trova posto nel budget di comunicazione." },
+        { t: "Nella formazione", p: "I nuovi assunti imparano la cultura dell'azienda dalla fonte e possono tornare a chiedere ogni volta che serva." },
+        { t: "Nell'assistenza", p: "L'avatar indica al cliente chi chiamare e, con il modulo tecnico, risponde anche sui prodotti citando la documentazione aziendale; sui temi di sicurezza rimanda subito all'assistenza." },
       ],
     },
     how: {
@@ -61,22 +85,6 @@ export const imprese: Record<Lang, ImpreseContent> = {
         { t: "Un'IA che non inventa", p: "È configurata soltanto su quel racconto. Risponde con le parole dell'imprenditore e, quando una cosa non è stata detta, lo dichiara invece di riempire il vuoto, perché una frase inventata a nome dell'impresa peserebbe quanto una vera." },
         { t: "La voce e il volto", p: "Un avatar con cui si dialoga per iscritto o a voce. La tecnologia si aggiorna nel tempo; il racconto resta all'impresa." },
       ],
-    },
-    uses: {
-      k: "Dove lavora",
-      t: "Ovunque qualcuno parli della tua impresa.",
-      items: [
-        { t: "Accanto ai commerciali", p: "In fiera, in showroom o durante una trattativa il commerciale ha con sé la voce dell'imprenditore e il cliente può chiedere direttamente a lui perché le cose si fanno così." },
-        { t: "Sul sito", p: "Accanto alla pagina «Chi siamo» i visitatori incontrano chi ha costruito l'azienda e possono fargli domande. È racconto d'impresa e trova posto nel budget di comunicazione." },
-        { t: "Nella formazione", p: "I nuovi assunti imparano la cultura dell'azienda dalla fonte e possono tornare a chiedere ogni volta che serva." },
-        { t: "Nell'assistenza", p: "L'avatar indica al cliente chi chiamare e, con il modulo tecnico, risponde anche sui prodotti citando la documentazione aziendale; sui temi di sicurezza rimanda subito all'assistenza." },
-      ],
-    },
-    self: {
-      k: "Lo usiamo anche noi",
-      t: "Il primo imprenditore a usarlo è stato chi l'ha ideato.",
-      p: "Anche ad Alberto Augusti, che ha ideato UltraRem, capita di sentirsi dire che se a venderla è lui è un'altra cosa. Per questo sul nostro sito è il suo avatar a spiegare che cos'è UltraRem a chi arriva: provalo e fagli le domande che faresti a lui.",
-      cta: "Parla con l'avatar",
     },
     offer: {
       t: "Una proposta su misura.",
@@ -102,22 +110,45 @@ export const imprese: Record<Lang, ImpreseContent> = {
       cta: "Request a meeting",
       cta2: "How it works",
     },
-    story: {
-      k: "The story",
-      t: "Customers buy a story, not just a product.",
+    soul: {
+      k: "The soul of what you do",
+      t: "Everyone sells you technology. Nobody looks for the soul of what you do.",
       p: [
-        "We eat with our eyes before our mouths, and we choose a product for the story it carries too. Italian business lives on quality and trust; product information is everywhere (data sheets, catalogues, online comparisons), while trust is built by the account of whoever wanted, designed and defended that product.",
-        "A pellet stove can be compared line by line with its competitors until price decides. Why those materials were chosen, which mistakes were corrected and what the company would never change just to sell it cheaper can only be told by someone who has devoted years to that stove (per aspera ad astra, as it were).",
-        "The market is full of packaged stories written by an agency after a half-hour meeting, and customers have learned to distrust them. That is why every entrepreneur hears the same thing: \"when you sell it, it's a different story\". Whoever built the company carries its heart and customers feel it, even when they couldn't explain why; but the entrepreneur cannot be everywhere. UltraRem puts them beside anyone who sells for them.",
+        "We have the technology too (and sooner or later everyone will). What nobody offers you is the sense that guides you, the reasons that turn an idea into an object: a drive every entrepreneur carries inside and that rarely finds the words to come out. We bring it out.",
+        "It matters, because customers buy a story as well as a product. We eat with our eyes before our mouths, and Italian business lives on quality and trust, which is born from the account of whoever wanted, designed and defended that product.",
+        "A pellet stove can be compared line by line with its competitors until price decides; why those materials were chosen and what the company would never change just to sell it cheaper can only be told by someone who has devoted years to that stove (per aspera ad astra, as it were).",
       ],
+    },
+    me: {
+      k: "I've seen it myself",
+      t: "When I tell the UltraRem story myself, the product changes.",
+      p: "I hear it often: \"when you sell it, it's one thing, because you know it inside out and you have its heart; when someone else sells it, it's not the same\". They are right, and the same is true of every entrepreneur, who is almost always the best salesperson in their own company. That is why on our website I present UltraRem myself, through my avatar: anyone who arrives can ask me what they would ask me in person, even when I am elsewhere.",
+      sign: "Alberto Augusti, creator of UltraRem",
+      cta: "Talk to my avatar",
     },
     psy: {
       k: "Why a psychologist",
-      t: "The story that matters lies beneath the official one.",
+      t: "A product resembles the person who made it.",
       p: [
         "The story an entrepreneur can tell about themselves is almost always the official one, repeated a thousand times to banks, customers and journalists until it has become as smooth as a river stone. It is true, but it sounds like everyone else's.",
-        "Trust comes from what lies beneath: the first attempt that failed, the customer lost rather than lowering quality, the choice made when it did not pay. Getting there takes someone who can listen without a product to package. The journalist looks for the news and the copywriter for the slogan; the psychologist looks for the person, and is the only one in front of whom the entrepreneur lowers their guard.",
-        "It is always with the psychologist that the entrepreneur decides what stays within the company walls and what can speak to customers.",
+        "The psychologist is not looking for a character to sell; they look for the person the product reflects, with their care, their stubbornness, their tastes and the choices made when they did not pay. When the one speaking and what is being sold are consistent, customers feel it, and that is where trust is born.",
+        "The journalist looks for the news and the copywriter for the slogan; the psychologist looks for the person, and is the only one in front of whom the entrepreneur lowers their guard. Together they also decide what stays within the company walls and what can speak to customers.",
+      ],
+    },
+    success: {
+      k: "A celebration",
+      t: "Telling how you got here is celebrating a success.",
+      p: "Every company that lasts is a success, built through doubts, falls and fresh starts. Told by an agency, it risks sounding like self-praise; told in the voice of the person who built it, in their own words, it becomes an example that changes (and not by a little) the way customers, staff and new hires look at the company.",
+    },
+    scale: {
+      k: "Scalable by nature",
+      t: "Tell your story once, and your voice answers everywhere.",
+      p: "The entrepreneur tells their story just once; their voice answers at the same moment the customer on the website, the salesperson at a trade fair and the new hire in training, always consistent and never tired. It grows with the company, because voices, materials and channels can be added over time.",
+      items: [
+        { t: "Beside your sales team", p: "At a trade fair, in the showroom or during a negotiation, the salesperson has the entrepreneur's voice at hand and customers can ask them directly why things are done this way." },
+        { t: "On the website", p: "Next to the \"About us\" page, visitors meet the person who built the company and can ask them questions. It is corporate storytelling and belongs in the communication budget." },
+        { t: "In training", p: "New hires learn the company culture from the source and can come back with questions whenever they need." },
+        { t: "In customer support", p: "The avatar tells customers whom to call and, with the technical module, also answers questions about products citing company documentation; on safety matters it refers them straight to support." },
       ],
     },
     how: {
@@ -130,25 +161,9 @@ export const imprese: Record<Lang, ImpreseContent> = {
         { t: "Voice and face", p: "An avatar you can talk to in writing or by voice. The technology is updated over time; the story stays with the company." },
       ],
     },
-    uses: {
-      k: "Where it works",
-      t: "Wherever someone talks about your company.",
-      items: [
-        { t: "Beside your sales team", p: "At a trade fair, in the showroom or during a negotiation, the salesperson has the entrepreneur's voice at hand, and customers can ask them directly why things are done this way." },
-        { t: "On the website", p: "Next to the \"About us\" page, visitors meet the person who built the company and can ask them questions. It is corporate storytelling and belongs in the communication budget." },
-        { t: "In training", p: "New hires learn the company culture from the source and can come back with questions whenever they need." },
-        { t: "In customer support", p: "The avatar tells customers whom to call and, with the technical module, also answers questions about products citing company documentation; on safety matters it refers them straight to support." },
-      ],
-    },
-    self: {
-      k: "We use it ourselves",
-      t: "The first entrepreneur to use it was the one who conceived it.",
-      p: "Alberto Augusti, who conceived UltraRem, also hears that when he sells it himself it is a different thing. That is why on our website it is his avatar that explains what UltraRem is: try it and ask the questions you would ask him.",
-      cta: "Talk to the avatar",
-    },
     offer: {
       t: "A tailored proposal.",
-      p: "Every company has its own story, and the proposal is built after a first, no-obligation meeting, based on three things: how many voices to tell (the entrepreneur, a partner, a successor), where the story needs to work and how much material there is to preserve.",
+      p: "Every company has its own story; that is why the proposal is built after a first, no-obligation meeting, based on three things: how many voices to tell (the entrepreneur, a partner, a successor), where the story needs to work and how much material there is to preserve.",
       cta: "Request a meeting",
       cta2: "Write to us",
       credits: "Interview protocol developed with the University of Padua · Technology by QBT Sagl, Switzerland",
@@ -170,22 +185,45 @@ export const imprese: Record<Lang, ImpreseContent> = {
       cta: "Demander un rendez-vous",
       cta2: "Comment ça marche",
     },
-    story: {
-      k: "L'histoire",
-      t: "Le client achète une histoire, pas seulement un produit.",
+    soul: {
+      k: "L'âme de ce que vous faites",
+      t: "Tout le monde vous vend de la technologie. Personne ne cherche l'âme de ce que vous faites.",
       p: [
-        "Un plat se mange d'abord avec les yeux, et un produit se choisit aussi pour l'histoire qu'il porte. L'entreprise italienne vit de qualité et de confiance ; les informations sur le produit sont partout (fiches techniques, catalogues, comparateurs en ligne), tandis que la confiance naît du récit de celui qui a voulu, conçu et défendu ce produit.",
-        "Un poêle à granulés peut être comparé ligne par ligne à ceux des concurrents, jusqu'à ce que le prix décide. Pourquoi ces matériaux, quelles erreurs ont été corrigées et ce que l'entreprise ne changerait jamais pour le vendre moins cher, seul peut le raconter celui qui a consacré des années à ce poêle (per aspera ad astra, justement).",
-        "Le marché est plein d'histoires préfabriquées, écrites par une agence après une demi-heure de rendez-vous, et les clients ont appris à s'en méfier. C'est pourquoi chaque entrepreneur s'entend dire la même chose : « quand c'est toi qui le vends, c'est autre chose ». Celui qui a bâti l'entreprise en porte le cœur et le client le sent, même sans savoir l'expliquer ; mais l'entrepreneur ne peut pas être partout. UltraRem le place aux côtés de tous ceux qui vendent pour lui.",
+        "La technologie, nous l'avons aussi (et tôt ou tard tout le monde l'aura). Ce que personne ne vous offre, c'est le sens qui vous guide, les raisons qui transforment une idée en objet : une pulsion que chaque entrepreneur porte en lui et qui trouve rarement les mots pour sortir. Nous la faisons émerger.",
+        "C'est important, car le client achète une histoire autant qu'un produit. Un plat se mange d'abord avec les yeux, et l'entreprise italienne vit de qualité et de confiance, une confiance qui naît du récit de celui qui a voulu, conçu et défendu ce produit.",
+        "Un poêle à granulés se compare ligne par ligne à ceux des concurrents, jusqu'à ce que le prix décide ; pourquoi ces matériaux et ce que l'entreprise ne changerait jamais pour le vendre moins cher, seul peut le raconter celui qui a consacré des années à ce poêle (per aspera ad astra, justement).",
       ],
+    },
+    me: {
+      k: "Je l'ai vécu",
+      t: "Quand c'est moi qui raconte UltraRem, le produit change.",
+      p: "On me le dit souvent : « quand c'est toi qui le vends, c'est une chose, parce que tu le connais par cœur et que tu en as l'âme ; quand c'est un autre, ce n'est pas pareil ». C'est vrai, et c'est vrai pour chaque entrepreneur, qui est presque toujours le meilleur commercial de sa propre entreprise. C'est pourquoi, sur notre site, c'est moi qui présente UltraRem à travers mon avatar : chacun peut me poser les questions qu'il me poserait en personne, même quand je suis ailleurs.",
+      sign: "Alberto Augusti, créateur d'UltraRem",
+      cta: "Parler avec mon avatar",
     },
     psy: {
       k: "Pourquoi un psychologue",
-      t: "L'histoire qui compte est sous l'histoire officielle.",
+      t: "Un produit ressemble à celui qui l'a fait.",
       p: [
         "L'histoire qu'un entrepreneur sait raconter de lui-même est presque toujours l'histoire officielle, répétée mille fois aux banques, aux clients et aux journalistes, devenue avec le temps lisse comme un galet. Elle est vraie, mais elle ressemble à celle de tous.",
-        "La confiance naît de ce qui est dessous : la première tentative ratée, le client perdu pour ne pas baisser la qualité, le choix fait quand il n'était pas rentable. Pour y arriver, il faut quelqu'un qui sache écouter sans avoir de produit à emballer. Le journaliste cherche l'information et le rédacteur le slogan ; le psychologue cherche la personne, et c'est le seul devant qui l'entrepreneur baisse la garde.",
-        "C'est toujours avec le psychologue que l'entrepreneur décide de ce qui reste entre les murs de l'entreprise et de ce qui peut parler au client.",
+        "Le psychologue ne cherche pas un personnage à vendre ; il cherche la personne dont le produit est le reflet, avec son soin, son obstination, ses goûts et les choix faits quand ils n'étaient pas rentables. Quand celui qui parle et ce qui se vend sont cohérents, le client le sent, et c'est là que naît la confiance.",
+        "Le journaliste cherche l'information et le rédacteur le slogan ; le psychologue cherche la personne, et c'est le seul devant qui l'entrepreneur baisse la garde. Avec lui, il décide aussi de ce qui reste entre les murs de l'entreprise et de ce qui peut parler au client.",
+      ],
+    },
+    success: {
+      k: "Une célébration",
+      t: "Raconter comment on y est arrivé, c'est célébrer un succès.",
+      p: "Chaque entreprise qui dure est un succès, construit entre doutes, chutes et nouveaux départs. Raconté par une agence, il risque de sembler de l'autocélébration ; raconté par la voix de celui qui l'a bâti, avec ses mots, il devient un exemple qui change (et pas qu'un peu) la façon dont clients, collaborateurs et nouvelles recrues regardent l'entreprise.",
+    },
+    scale: {
+      k: "Évolutif par nature",
+      t: "Vous vous racontez une fois, votre voix répond partout.",
+      p: "L'entrepreneur se raconte une seule fois ; sa voix répond au même moment au client sur le site, au commercial sur un salon et à la nouvelle recrue en formation, toujours cohérente et sans se lasser. Elle grandit avec l'entreprise, car on peut ajouter avec le temps des voix, des documents et des canaux.",
+      items: [
+        { t: "Aux côtés des commerciaux", p: "Sur un salon, en showroom ou pendant une négociation, le commercial a avec lui la voix de l'entrepreneur et le client peut lui demander directement pourquoi les choses se font ainsi." },
+        { t: "Sur le site", p: "À côté de la page « Qui sommes-nous », les visiteurs rencontrent celui qui a bâti l'entreprise et peuvent lui poser des questions. C'est du récit d'entreprise, qui trouve sa place dans le budget de communication." },
+        { t: "Dans la formation", p: "Les nouvelles recrues apprennent la culture de l'entreprise à la source et peuvent revenir poser des questions chaque fois que nécessaire." },
+        { t: "Au service client", p: "L'avatar indique au client qui appeler et, avec le module technique, répond aussi sur les produits en citant la documentation de l'entreprise ; sur les questions de sécurité, il renvoie immédiatement au service d'assistance." },
       ],
     },
     how: {
@@ -198,25 +236,9 @@ export const imprese: Record<Lang, ImpreseContent> = {
         { t: "La voix et le visage", p: "Un avatar avec lequel on dialogue par écrit ou à voix haute. La technologie évolue ; le récit reste à l'entreprise." },
       ],
     },
-    uses: {
-      k: "Où il travaille",
-      t: "Partout où l'on parle de votre entreprise.",
-      items: [
-        { t: "Aux côtés des commerciaux", p: "Sur un salon, en showroom ou pendant une négociation, le commercial a avec lui la voix de l'entrepreneur, et le client peut lui demander directement pourquoi les choses se font ainsi." },
-        { t: "Sur le site", p: "À côté de la page « Qui sommes-nous », les visiteurs rencontrent celui qui a bâti l'entreprise et peuvent lui poser des questions. C'est du récit d'entreprise, qui trouve sa place dans le budget de communication." },
-        { t: "Dans la formation", p: "Les nouvelles recrues apprennent la culture de l'entreprise à la source et peuvent revenir poser des questions chaque fois que nécessaire." },
-        { t: "Au service client", p: "L'avatar indique au client qui appeler et, avec le module technique, répond aussi sur les produits en citant la documentation de l'entreprise ; sur les questions de sécurité, il renvoie immédiatement au service d'assistance." },
-      ],
-    },
-    self: {
-      k: "Nous l'utilisons aussi",
-      t: "Le premier entrepreneur à l'utiliser est celui qui l'a imaginé.",
-      p: "Alberto Augusti, qui a imaginé UltraRem, s'entend lui aussi dire que lorsqu'il la vend lui-même, c'est autre chose. C'est pourquoi, sur notre site, c'est son avatar qui explique ce qu'est UltraRem : essayez-le et posez-lui les questions que vous lui poseriez.",
-      cta: "Parler avec l'avatar",
-    },
     offer: {
       t: "Une proposition sur mesure.",
-      p: "Chaque entreprise a son histoire, et la proposition se construit après un premier rendez-vous sans engagement, selon trois choses : combien de voix raconter (l'entrepreneur, un associé, celui qui reprend le flambeau), où le récit doit travailler et combien de matériel il faut conserver.",
+      p: "Chaque entreprise a son histoire ; c'est pourquoi la proposition se construit après un premier rendez-vous sans engagement, selon trois choses : combien de voix raconter (l'entrepreneur, un associé, celui qui reprend le flambeau), où le récit doit travailler et combien de matériel il faut conserver.",
       cta: "Demander un rendez-vous",
       cta2: "Nous écrire",
       credits: "Protocole d'entretien élaboré avec l'Université de Padoue · Technologie QBT Sagl, Suisse",
@@ -238,22 +260,45 @@ export const imprese: Record<Lang, ImpreseContent> = {
       cta: "Termin anfragen",
       cta2: "So funktioniert es",
     },
-    story: {
-      k: "Die Geschichte",
-      t: "Kunden kaufen eine Geschichte, nicht nur ein Produkt.",
+    soul: {
+      k: "Die Seele dessen, was Sie tun",
+      t: "Alle verkaufen Ihnen Technologie. Niemand sucht die Seele dessen, was Sie tun.",
       p: [
-        "Das Auge isst mit, und ein Produkt wählt man auch wegen der Geschichte, die es mitbringt. Das italienische Unternehmertum lebt von Qualität und Vertrauen; Produktinformationen gibt es überall (Datenblätter, Kataloge, Vergleiche im Netz), Vertrauen aber entsteht durch die Erzählung dessen, der dieses Produkt gewollt, entwickelt und verteidigt hat.",
-        "Einen Pelletofen kann man Zeile für Zeile mit der Konkurrenz vergleichen, bis der Preis entscheidet. Warum gerade diese Materialien, welche Fehler korrigiert wurden und was das Unternehmen nie ändern würde, nur um ihn billiger zu verkaufen, kann nur erzählen, wer diesem Ofen Jahre gewidmet hat (per aspera ad astra, eben).",
-        "Der Markt ist voller fertig verpackter Geschichten, die eine Agentur nach einer halben Stunde Gespräch geschrieben hat, und Kunden haben gelernt, ihnen zu misstrauen. Deshalb hört jeder Unternehmer denselben Satz: „Wenn du es verkaufst, ist es etwas anderes.“ Wer das Unternehmen aufgebaut hat, trägt sein Herz in sich, und der Kunde spürt es, auch wenn er es nicht erklären könnte; doch der Unternehmer kann nicht überall sein. UltraRem stellt ihn jedem zur Seite, der für ihn verkauft.",
+        "Die Technologie haben auch wir (und früher oder später werden alle sie haben). Was Ihnen niemand bietet, ist der Sinn, der Sie leitet, die Gründe, die eine Idee in ein Produkt verwandeln: ein Antrieb, den jeder Unternehmer in sich trägt und der selten die Worte findet, um hinauszugelangen. Wir bringen ihn zum Vorschein.",
+        "Das zählt, denn Kunden kaufen eine Geschichte ebenso wie ein Produkt. Das Auge isst mit, und das italienische Unternehmertum lebt von Qualität und Vertrauen, einem Vertrauen, das aus der Erzählung dessen entsteht, der dieses Produkt gewollt, entwickelt und verteidigt hat.",
+        "Einen Pelletofen vergleicht man Zeile für Zeile mit der Konkurrenz, bis der Preis entscheidet; warum gerade diese Materialien und was das Unternehmen nie ändern würde, nur um ihn billiger zu verkaufen, kann nur erzählen, wer diesem Ofen Jahre gewidmet hat (per aspera ad astra, eben).",
       ],
+    },
+    me: {
+      k: "Ich habe es selbst erlebt",
+      t: "Wenn ich UltraRem selbst erzähle, verändert sich das Produkt.",
+      p: "Ich höre es oft: „Wenn du es verkaufst, ist es etwas anderes, weil du es in- und auswendig kennst und sein Herz hast; verkauft es ein anderer, ist es nicht dasselbe.“ Das stimmt, und es gilt für jeden Unternehmer, der fast immer der beste Verkäufer seines eigenen Unternehmens ist. Deshalb stelle ich UltraRem auf unserer Website selbst vor, mit meinem Avatar: Wer kommt, kann mir die Fragen stellen, die er mir persönlich stellen würde, auch wenn ich woanders bin.",
+      sign: "Alberto Augusti, Erfinder von UltraRem",
+      cta: "Mit meinem Avatar sprechen",
     },
     psy: {
       k: "Warum Psychologie",
-      t: "Die Geschichte, die zählt, liegt unter der offiziellen.",
+      t: "Ein Produkt ähnelt dem, der es gemacht hat.",
       p: [
         "Die Geschichte, die ein Unternehmer über sich erzählen kann, ist fast immer die offizielle, tausendmal wiederholt vor Banken, Kunden und Journalisten und mit der Zeit glatt geworden wie ein Flusskiesel. Sie ist wahr, aber sie klingt wie die aller anderen.",
-        "Vertrauen entsteht aus dem, was darunter liegt: der erste gescheiterte Versuch, der Kunde, den man verlor, statt die Qualität zu senken, die Entscheidung, die sich nicht lohnte. Dorthin gelangt nur, wer zuhören kann, ohne ein Produkt verpacken zu müssen. Der Journalist sucht die Nachricht und der Texter den Slogan; die Psychologin oder der Psychologe sucht den Menschen, und nur vor ihnen lässt der Unternehmer die Deckung fallen.",
-        "Gemeinsam mit der Psychologin oder dem Psychologen entscheidet der Unternehmer auch, was im Unternehmen bleibt und was zum Kunden sprechen darf.",
+        "Die Psychologin oder der Psychologe sucht keine Figur, die sich verkaufen lässt; sie suchen den Menschen, dessen Spiegel das Produkt ist, mit seiner Sorgfalt, seiner Beharrlichkeit, seinem Geschmack und den Entscheidungen, die sich nicht lohnten. Wenn der, der spricht, und das, was verkauft wird, zusammenpassen, spürt der Kunde es, und dort entsteht Vertrauen.",
+        "Der Journalist sucht die Nachricht und der Texter den Slogan; die Psychologie sucht den Menschen, und nur vor ihr lässt der Unternehmer die Deckung fallen. Gemeinsam wird auch entschieden, was im Unternehmen bleibt und was zum Kunden sprechen darf.",
+      ],
+    },
+    success: {
+      k: "Eine Würdigung",
+      t: "Zu erzählen, wie man hierher kam, heißt einen Erfolg zu feiern.",
+      p: "Jedes Unternehmen, das Bestand hat, ist ein Erfolg, gebaut aus Zweifeln, Rückschlägen und Neuanfängen. Von einer Agentur erzählt, wirkt es leicht wie Eigenlob; mit der Stimme und den Worten dessen erzählt, der es aufgebaut hat, wird es zu einem Vorbild, das (und nicht wenig) verändert, wie Kunden, Mitarbeitende und neue Kollegen das Unternehmen sehen.",
+    },
+    scale: {
+      k: "Von Natur aus skalierbar",
+      t: "Sie erzählen einmal, Ihre Stimme antwortet überall.",
+      p: "Der Unternehmer erzählt nur einmal; seine Stimme antwortet im selben Moment dem Kunden auf der Website, dem Verkäufer auf der Messe und dem neuen Kollegen in der Schulung, immer stimmig und ohne zu ermüden. Sie wächst mit dem Unternehmen, denn mit der Zeit lassen sich Stimmen, Material und Kanäle ergänzen.",
+      items: [
+        { t: "Neben dem Vertrieb", p: "Auf der Messe, im Showroom oder in einer Verhandlung hat der Verkäufer die Stimme des Unternehmers dabei, und der Kunde kann ihn direkt fragen, warum die Dinge so gemacht werden." },
+        { t: "Auf der Website", p: "Neben der Seite „Über uns“ begegnen Besucher dem Menschen, der das Unternehmen aufgebaut hat, und können ihm Fragen stellen. Das ist Unternehmenserzählung und gehört ins Kommunikationsbudget." },
+        { t: "In der Schulung", p: "Neue Mitarbeitende lernen die Unternehmenskultur aus erster Hand und können jederzeit erneut fragen." },
+        { t: "Im Kundenservice", p: "Der Avatar sagt dem Kunden, wen er anrufen soll, und beantwortet mit dem technischen Modul auch Fragen zu den Produkten, mit Verweis auf die Unterlagen des Unternehmens; bei Sicherheitsfragen verweist er sofort an den Kundendienst." },
       ],
     },
     how: {
@@ -266,25 +311,9 @@ export const imprese: Record<Lang, ImpreseContent> = {
         { t: "Stimme und Gesicht", p: "Ein Avatar, mit dem man schriftlich oder mündlich spricht. Die Technik wird mit der Zeit erneuert; die Erzählung bleibt beim Unternehmen." },
       ],
     },
-    uses: {
-      k: "Wo es wirkt",
-      t: "Überall, wo jemand von Ihrem Unternehmen spricht.",
-      items: [
-        { t: "Neben dem Vertrieb", p: "Auf der Messe, im Showroom oder in einer Verhandlung hat der Verkäufer die Stimme des Unternehmers dabei, und der Kunde kann ihn direkt fragen, warum die Dinge so gemacht werden." },
-        { t: "Auf der Website", p: "Neben der Seite „Über uns“ begegnen Besucher dem Menschen, der das Unternehmen aufgebaut hat, und können ihm Fragen stellen. Das ist Unternehmenserzählung und gehört ins Kommunikationsbudget." },
-        { t: "In der Schulung", p: "Neue Mitarbeitende lernen die Unternehmenskultur aus erster Hand und können jederzeit erneut fragen." },
-        { t: "Im Kundenservice", p: "Der Avatar sagt dem Kunden, wen er anrufen soll, und beantwortet mit dem technischen Modul auch Fragen zu den Produkten, mit Verweis auf die Unterlagen des Unternehmens; bei Sicherheitsfragen verweist er sofort an den Kundendienst." },
-      ],
-    },
-    self: {
-      k: "Wir nutzen es selbst",
-      t: "Der erste Unternehmer, der es nutzte, war sein Erfinder.",
-      p: "Auch Alberto Augusti, der UltraRem erdacht hat, hört oft, dass es etwas anderes ist, wenn er es selbst verkauft. Deshalb erklärt auf unserer Website sein Avatar, was UltraRem ist: Probieren Sie es aus und stellen Sie ihm die Fragen, die Sie ihm stellen würden.",
-      cta: "Mit dem Avatar sprechen",
-    },
     offer: {
       t: "Ein individuelles Angebot.",
-      p: "Jedes Unternehmen hat seine eigene Geschichte, und das Angebot entsteht nach einem ersten, unverbindlichen Gespräch auf Grundlage von drei Dingen: wie viele Stimmen erzählt werden (der Unternehmer, ein Gesellschafter, ein Nachfolger), wo die Erzählung wirken soll und wie viel Material aufzubewahren ist.",
+      p: "Jedes Unternehmen hat seine eigene Geschichte; deshalb entsteht das Angebot nach einem ersten, unverbindlichen Gespräch auf Grundlage von drei Dingen: wie viele Stimmen erzählt werden (der Unternehmer, ein Gesellschafter, ein Nachfolger), wo die Erzählung wirken soll und wie viel Material aufzubewahren ist.",
       cta: "Termin anfragen",
       cta2: "Schreiben Sie uns",
       credits: "Interviewprotokoll entwickelt mit der Universität Padua · Technologie von QBT Sagl, Schweiz",
