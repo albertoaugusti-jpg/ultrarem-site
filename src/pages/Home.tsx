@@ -322,34 +322,23 @@ export default function Home() {
 
   return (
     <Page>
-      {/* Due porte: area privata e area imprese */}
-      <section style={{ borderBottom: `3px solid ${INK}`, padding: "clamp(24px,4vw,40px) 0" }}>
+      {/* Area imprese in evidenza: fascia sotto il menu */}
+      <section style={{ background: INK, color: "#fff", borderBottom: `3px solid ${INK}` }}>
         <Wrap>
-          <div style={grid(340, 24)}>
-            {[
-              { k: door.privK, t: door.privT, p: door.privP, img: "nave-capitani", alt: "Un capitano sulla tolda di un veliero", href: "#privati", dark: false },
-              { k: door.bizK, t: door.bizT, p: door.bizP, img: "imprese-imprenditori", alt: "Due imprenditori nel loro stabilimento metalmeccanico", href: "/imprese", dark: true },
-            ].map(x => (
-              <div key={x.href} style={{ border: `2px solid ${INK}`, background: x.dark ? INK : "#fff", color: x.dark ? "#fff" : INK, display: "flex", flexDirection: "column" }}>
-                <Photo name={x.img} ar="16 / 9" alt={x.alt} />
-                <div style={{ padding: "18px 22px 22px", display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
-                  <div style={kicker(x.dark ? "#ff3b52" : RED)}>{x.k}</div>
-                  <div style={{ fontFamily: BODONI, fontWeight: 900, fontSize: "clamp(26px,3vw,34px)", lineHeight: 1.08 }}>{x.t}</div>
-                  <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: x.dark ? "rgba(255,255,255,0.85)" : GREY }}>{x.p}</p>
-                  <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                    {x.href.startsWith("#")
-                      ? <a href={x.href} style={{ textDecoration: "none" }}><span style={btn(INK, "#fff")}>{door.enter} →</span></a>
-                      : <Link href={x.href}><span style={btn(RED, "#fff")}>{door.enter} →</span></Link>}
-                  </div>
-                </div>
+          <Link href="/imprese">
+            <div style={{ cursor: "pointer", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 28px", padding: "18px 0" }}>
+              <div style={kicker("#ff3b52")}>{door.bizK}</div>
+              <div style={{ flex: "1 1 420px", display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 14px" }}>
+                <span style={{ fontFamily: BODONI, fontWeight: 900, fontSize: "clamp(22px,2.4vw,28px)", lineHeight: 1.1 }}>{door.bizT}</span>
+                <span style={{ fontSize: 16, lineHeight: 1.5, color: "rgba(255,255,255,0.8)" }}>{door.bizP}</span>
               </div>
-            ))}
-          </div>
+              <span style={btn("transparent", "#fff", "2px solid #fff")}>{door.enter} →</span>
+            </div>
+          </Link>
         </Wrap>
       </section>
 
       <section
-        id="privati"
         style={{
           borderBottom: `3px solid ${INK}`,
           padding: "clamp(32px,5vw,56px) 0",
