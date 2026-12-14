@@ -328,7 +328,7 @@ export default function Home() {
           <div style={grid(340, 24)}>
             {[
               { k: door.privK, t: door.privT, p: door.privP, img: "nave-capitani", alt: "Un capitano sulla tolda di un veliero", href: "#privati", dark: false },
-              { k: door.bizK, t: door.bizT, p: door.bizP, img: "imprese-fondatore", alt: "Il fondatore di un'azienda metalmeccanica nel suo stabilimento", href: "/imprese", dark: true },
+              { k: door.bizK, t: door.bizT, p: door.bizP, img: "imprese-imprenditori", alt: "Due imprenditori nel loro stabilimento metalmeccanico", href: "/imprese", dark: true },
             ].map(x => (
               <div key={x.href} style={{ border: `2px solid ${INK}`, background: x.dark ? INK : "#fff", color: x.dark ? "#fff" : INK, display: "flex", flexDirection: "column" }}>
                 <Photo name={x.img} ar="16 / 9" alt={x.alt} />
