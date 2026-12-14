@@ -1,23 +1,19 @@
 import type { Lang } from "@/lib/i18n";
 
-// Area imprese: testi della pagina /imprese e delle due porte in Home, in tutte le lingue del sito.
-// I nomi dei livelli (Essential, Professional, Enterprise) restano uguali in ogni lingua.
+// Area imprese: testi della pagina /imprese e della fascia in Home, in tutte le lingue del sito.
 
 type Item = { t: string; p: string };
-type Tier = { name: string; sub: string; list: string[] };
 
 export type ImpreseContent = {
   nav: string;
-  door: { privK: string; privT: string; privP: string; bizK: string; bizT: string; bizP: string; enter: string };
+  door: { bizK: string; bizT: string; bizP: string; enter: string };
   hero: { k: string; t: string; lead: string; cta: string; cta2: string };
-  why: { k: string; t: string; p: string[] };
-  steps: { k: string; t: string; items: Item[] };
+  story: { k: string; t: string; p: string[] };
+  psy: { k: string; t: string; p: string[] };
+  how: { k: string; t: string; items: Item[] };
   uses: { k: string; t: string; items: Item[] };
-  method: { k: string; t: string; items: Item[] };
-  tiers: { k: string; t: string; intro: string; items: Tier[]; techT: string; techP: string; techRule: string };
-  rules: { k: string; t: string; items: Item[] };
-  team: { k: string; items: string[] };
-  offer: { t: string; p: string; cta: string; cta2: string };
+  self: { k: string; t: string; p: string; cta: string };
+  offer: { t: string; p: string; cta: string; cta2: string; credits: string };
 };
 
 export const MAIL_IMPRESE = "mailto:contatti@ultrarem.eu?subject=UltraRem%20per%20le%20imprese";
@@ -26,356 +22,272 @@ export const imprese: Record<Lang, ImpreseContent> = {
   it: {
     nav: "Per le imprese",
     door: {
-      privK: "Area privata",
-      privT: "La tua storia",
-      privP: "Racconta la tua vita con uno psicologo e lasciala a chi vuoi, con le tue parole.",
       bizK: "Area imprese",
       bizT: "La voce degli imprenditori",
-      bizP: "Il racconto di chi guida l'azienda, in un avatar che lavora sul sito, nella formazione e nell'assistenza ai clienti.",
+      bizP: "Nessuno vende la tua impresa come te. UltraRem porta la tua voce accanto a chiunque la racconti.",
       enter: "Entra",
     },
     hero: {
-      k: "UltraRem per le imprese",
-      t: "La voce degli imprenditori, al servizio delle loro aziende.",
-      lead: "Intervistiamo l'imprenditore insieme a uno psicologo, ne raccogliamo la storia, le scelte e i valori; poi li rendiamo consultabili attraverso un avatar che risponde a clienti, collaboratori e nuovi assunti.",
+      k: "La voce degli imprenditori",
+      t: "Nessuno vende la tua impresa come te.",
+      lead: "UltraRem porta la tua voce accanto a chiunque la racconti: sul sito, ai commerciali, ai nuovi assunti e ai clienti, anche quando tu non sei nella stanza.",
       cta: "Richiedi un incontro",
-      cta2: "Vedi le soluzioni",
+      cta2: "Come funziona",
     },
-    why: {
-      k: "Il racconto d'impresa",
-      t: "Le persone comprano anche le ragioni di un prodotto.",
+    story: {
+      k: "La storia",
+      t: "Il cliente compra una storia, oltre a un prodotto.",
       p: [
-        "Una stufa a pellet si può descrivere con la sua scheda tecnica (potenza, consumi, rendimento), che il cliente confronta con quelle dei concorrenti. Oppure la si può far raccontare a chi l'ha progettata: perché ha scelto quei materiali, quali errori ha corretto, che cosa non è disposto a cambiare per venderla a meno.",
-        "Il secondo racconto è quello che crea fiducia e può farlo soltanto chi al prodotto ha dedicato anni di lavoro (per aspera ad astra, appunto). UltraRem lo raccoglie e lo mette a disposizione dell'azienda, perché chiunque possa chiederlo direttamente all'imprenditore, sul sito o in azienda.",
+        "Un piatto si mangia prima con gli occhi che con la bocca; allo stesso modo un prodotto si sceglie anche per la storia che si porta dietro. L'impresa italiana vive di qualità e di fiducia; le informazioni sul prodotto sono ovunque (schede tecniche, cataloghi, confronti in rete), mentre la fiducia la costruisce il racconto di chi quel prodotto lo ha voluto, pensato e difeso.",
+        "Una stufa a pellet si può confrontare riga per riga con quelle dei concorrenti, finché a decidere resta il prezzo. Perché siano stati scelti quei materiali, quali errori siano stati corretti e che cosa l'azienda non cambierebbe mai per venderla a meno, invece, può raccontarlo soltanto chi a quella stufa ha dedicato anni di lavoro (per aspera ad astra, appunto).",
+        "Di storie confezionate, scritte da un'agenzia dopo mezz'ora di incontro, il mercato è pieno e il cliente ha imparato a diffidarne. Per questo ogni imprenditore si sente dire la stessa cosa: «se lo vendi tu è un'altra storia». Chi ha costruito l'azienda ne porta il cuore e il cliente lo sente, anche quando non saprebbe spiegarselo; l'imprenditore però non può essere dappertutto. UltraRem lo mette accanto a chiunque venda per lui.",
       ],
     },
-    steps: {
-      k: "Come lavoriamo",
-      t: "Quattro passaggi, dall'intervista all'avatar.",
+    psy: {
+      k: "Perché uno psicologo",
+      t: "La storia che conta sta sotto quella ufficiale.",
+      p: [
+        "La storia che un imprenditore sa raccontare di sé è quasi sempre quella ufficiale, ripetuta mille volte a banche, clienti e giornalisti e col tempo diventata liscia come un sasso di fiume. È vera, ma somiglia a quella di tutti.",
+        "La fiducia nasce da ciò che sta sotto: il primo tentativo andato male, il cliente perso per non abbassare la qualità, la scelta fatta quando non conveniva. Per arrivarci serve qualcuno che sappia ascoltare senza avere un prodotto da confezionare. Il giornalista cerca la notizia e il copywriter lo slogan; lo psicologo cerca la persona ed è l'unico davanti al quale l'imprenditore abbassa la guardia.",
+        "È sempre con lo psicologo che l'imprenditore decide che cosa resta tra le mura dell'azienda e che cosa può parlare al cliente.",
+      ],
+    },
+    how: {
+      k: "Come funziona",
+      t: "Dall'intervista alla voce che risponde.",
       items: [
-        { t: "Intervista", p: "Uno psicologo della rete UltraRem, con un protocollo costruito insieme all'Università di Padova, intervista l'imprenditore sull'origine dell'impresa, sulle scelte decisive, sui valori e sul modo di lavorare. Gli incontri vengono registrati anche in video." },
-        { t: "Corpus", p: "Dalle interviste nasce il corpus, il racconto ordinato dell'impresa attraverso chi la guida. L'imprenditore lo rilegge, lo corregge e lo approva prima che venga pubblicato." },
-        { t: "IA dedicata", p: "Configuriamo un'intelligenza artificiale soltanto su quel corpus; risponde con ciò che l'imprenditore ha detto, segue i temi approfonditi nell'intervista e, quando un argomento non è stato trattato, lo dichiara." },
-        { t: "Avatar", p: "Il racconto prende la voce e il volto dell'imprenditore in un avatar con cui si dialoga per iscritto o a voce, sul sito aziendale o in un ambiente riservato." },
+        { t: "L'intervista", p: "Una serie di incontri con uno psicologo della rete UltraRem, registrati anche in video, sulle scelte, sui valori e sul modo di lavorare." },
+        { t: "Il racconto approvato", p: "Dalle interviste nasce il racconto dell'impresa, che l'imprenditore rilegge, corregge e approva." },
+        { t: "Un'IA che non inventa", p: "È configurata soltanto su quel racconto. Risponde con le parole dell'imprenditore e, quando una cosa non è stata detta, lo dichiara invece di riempire il vuoto, perché una frase inventata a nome dell'impresa peserebbe quanto una vera." },
+        { t: "La voce e il volto", p: "Un avatar con cui si dialoga per iscritto o a voce. La tecnologia si aggiorna nel tempo; il racconto resta all'impresa." },
       ],
     },
     uses: {
-      k: "A che cosa serve",
-      t: "Tre impieghi per lo stesso racconto.",
+      k: "Dove lavora",
+      t: "Ovunque qualcuno parli della tua impresa.",
       items: [
-        { t: "Sito aziendale", p: "Accanto alla pagina «Chi siamo», i visitatori possono chiedere all'imprenditore perché l'azienda lavori in un certo modo e ricevere risposte coerenti con la sua storia. È racconto d'impresa e rientra nel budget di comunicazione, insieme al video istituzionale e al catalogo." },
-        { t: "Formazione", p: "Commerciali e nuovi assunti imparano la cultura aziendale dalla fonte e possono tornare a fare domande ogni volta che serva: come si scelgono i fornitori, che cosa distingue il prodotto, che cosa l'azienda non fa per principio." },
-        { t: "Assistenza", p: "L'avatar orienta il cliente che ha un problema e gli indica chi chiamare. Con il modulo tecnico risponde anche sulle caratteristiche dei prodotti, citando la documentazione aziendale." },
+        { t: "Accanto ai commerciali", p: "In fiera, in showroom o durante una trattativa il commerciale ha con sé la voce dell'imprenditore e il cliente può chiedere direttamente a lui perché le cose si fanno così." },
+        { t: "Sul sito", p: "Accanto alla pagina «Chi siamo» i visitatori incontrano chi ha costruito l'azienda e possono fargli domande. È racconto d'impresa e trova posto nel budget di comunicazione." },
+        { t: "Nella formazione", p: "I nuovi assunti imparano la cultura dell'azienda dalla fonte e possono tornare a chiedere ogni volta che serva." },
+        { t: "Nell'assistenza", p: "L'avatar indica al cliente chi chiamare e, con il modulo tecnico, risponde anche sui prodotti citando la documentazione aziendale; sui temi di sicurezza rimanda subito all'assistenza." },
       ],
     },
-    method: {
-      k: "Il metodo",
-      t: "Perché uno psicologo e perché un'IA dedicata.",
-      items: [
-        { t: "Lo psicologo", p: "Serve a far emergere la mentalità e i valori che hanno guidato l'impresa, che spesso sono scelte di vita prima ancora che commerciali. Un professionista dell'ascolto porta l'imprenditore oltre le frasi già pronte delle presentazioni aziendali." },
-        { t: "L'IA dedicata", p: "Non è un assistente generico; non cerca di trattenere l'utente né di compiacerlo, dà informazioni seguendo i percorsi dell'intervista e resta fedele al corpus approvato." },
-        { t: "L'avatar", p: "È lo strumento con cui il racconto si presenta. Il valore sta nell'intervista e nella configurazione dell'IA, per cui l'avatar si può aggiornare quando la tecnologia migliora senza rifare il lavoro." },
-      ],
-    },
-    tiers: {
-      k: "Le soluzioni",
-      t: "Tre livelli, una proposta su misura.",
-      intro: "I livelli descrivono che cosa comprende il servizio. Il preventivo dipende dal materiale da raccogliere e custodire; lo costruiamo insieme all'azienda dopo un primo incontro.",
-      items: [
-        { name: "Essential", sub: "Il racconto dell'imprenditore sul sito", list: ["Intervista all'imprenditore con lo psicologo", "Corpus approvato dall'imprenditore", "IA dedicata e avatar dialogante", "Integrazione nel sito aziendale", "Licenza d'uso e custodia annuale"] },
-        { name: "Professional", sub: "Sito e formazione interna", list: ["Tutto ciò che comprende Essential", "Intervista estesa con riprese in studio", "Ambiente riservato per la formazione di commerciali e nuovi assunti", "Materiali d'archivio dell'impresa (documenti, fotografie, video)", "Modulo tecnico disponibile su richiesta"] },
-        { name: "Enterprise", sub: "Più voci, tutti i canali", list: ["Tutto ciò che comprende Professional", "Più protagonisti (soci, eredi, figure chiave)", "Archivio multimediale dell'impresa custodito da UltraRem", "Modulo tecnico per l'assistenza clienti incluso", "Aggiornamenti periodici del racconto"] },
-      ],
-      techT: "Il modulo tecnico",
-      techP: "L'azienda fornisce e mantiene aggiornate schede tecniche, manuali e procedure di assistenza; l'avatar li usa per rispondere e cita sempre il documento da cui prende l'informazione.",
-      techRule: "Sui temi di sicurezza l'avatar non fa diagnosi e rimanda subito all'assistenza dell'azienda.",
-    },
-    rules: {
-      k: "Regole chiare",
-      t: "Licenza, diritti e dati.",
-      items: [
-        { t: "Licenza d'uso", p: "L'azienda paga per usare l'avatar nei canali concordati; il canone annuale comprende la custodia del corpus e la manutenzione del servizio." },
-        { t: "Diritti sull'intervista", p: "Come per un'intervista giornalistica, i diritti restano a UltraRem sulla base della liberatoria dell'imprenditore, al quale restano comunque i diritti sui propri dati personali." },
-        { t: "Dati personali", p: "Trattiamo i dati secondo il GDPR, con informative e consensi dedicati per l'imprenditore e per chi dialoga con l'avatar." },
-        { t: "Trasparenza", p: "In linea con l'AI Act europeo, chi parla con l'avatar sa sempre di dialogare con un'intelligenza artificiale." },
-      ],
-    },
-    team: {
-      k: "Chi c'è dietro",
-      items: ["Protocollo d'intervista costruito con l'Università di Padova (Prof.ssa Ines Testoni)", "Rete di venti psicologi coordinata dal Dott. Michele Galgani", "Tecnologia sviluppata con QBT Sagl, Svizzera", "Primo percorso completato, con avatar consegnato"],
+    self: {
+      k: "Lo usiamo anche noi",
+      t: "Il primo imprenditore a usarlo è stato chi l'ha ideato.",
+      p: "Anche ad Alberto Augusti, che ha ideato UltraRem, capita di sentirsi dire che se a venderla è lui è un'altra cosa. Per questo sul nostro sito è il suo avatar a spiegare che cos'è UltraRem a chi arriva: provalo e fagli le domande che faresti a lui.",
+      cta: "Parla con l'avatar",
     },
     offer: {
-      t: "Parliamone.",
-      p: "Un primo incontro senza impegno, per capire quale materiale raccogliere, in quali canali usare l'avatar e quale livello sia più adatto alla vostra azienda.",
+      t: "Una proposta su misura.",
+      p: "Ogni impresa ha la sua storia; per questo la proposta si costruisce dopo un primo incontro senza impegno in base a tre cose: quante voci raccontare (l'imprenditore, un socio, chi raccoglie il testimone), dove deve lavorare il racconto e quanto materiale c'è da custodire.",
       cta: "Richiedi un incontro",
       cta2: "Scrivici",
+      credits: "Protocollo d'intervista sviluppato con l'Università di Padova · Tecnologia QBT Sagl, Svizzera",
     },
   },
 
   en: {
     nav: "For business",
     door: {
-      privK: "Personal",
-      privT: "Your story",
-      privP: "Tell your life with a psychologist and leave it to whoever you choose, in your own words.",
       bizK: "Business",
       bizT: "The voice of entrepreneurs",
-      bizP: "The story of the person who leads the company, in an avatar that works on your website, in training and in customer support.",
+      bizP: "Nobody sells your company like you do. UltraRem puts your voice beside anyone who talks about it.",
       enter: "Enter",
     },
     hero: {
-      k: "UltraRem for business",
-      t: "The voice of entrepreneurs, working for their companies.",
-      lead: "We interview the entrepreneur together with a psychologist, gather their story, choices and values, and make them available through an avatar that answers customers, staff and new hires.",
+      k: "The voice of entrepreneurs",
+      t: "Nobody sells your company like you do.",
+      lead: "UltraRem puts your voice beside anyone who talks about your company: on the website, with your sales team, with new hires and with customers, even when you are not in the room.",
       cta: "Request a meeting",
-      cta2: "See the solutions",
+      cta2: "How it works",
     },
-    why: {
-      k: "The company story",
-      t: "People also buy the reasons behind a product.",
+    story: {
+      k: "The story",
+      t: "Customers buy a story, not just a product.",
       p: [
-        "A pellet stove can be described by its data sheet (output, consumption, efficiency), which customers compare with those of competitors. Or it can be explained by the person who designed it: why those materials were chosen, which mistakes were corrected, what they would never change just to sell it cheaper.",
-        "The second account is the one that builds trust, and only someone who has devoted years to the product can give it (per aspera ad astra, as it were). UltraRem gathers it and makes it available to the company, so that anyone can ask the entrepreneur directly, on the website or inside the company.",
+        "We eat with our eyes before our mouths, and we choose a product for the story it carries too. Italian business lives on quality and trust; product information is everywhere (data sheets, catalogues, online comparisons), while trust is built by the account of whoever wanted, designed and defended that product.",
+        "A pellet stove can be compared line by line with its competitors until price decides. Why those materials were chosen, which mistakes were corrected and what the company would never change just to sell it cheaper can only be told by someone who has devoted years to that stove (per aspera ad astra, as it were).",
+        "The market is full of packaged stories written by an agency after a half-hour meeting, and customers have learned to distrust them. That is why every entrepreneur hears the same thing: \"when you sell it, it's a different story\". Whoever built the company carries its heart and customers feel it, even when they couldn't explain why; but the entrepreneur cannot be everywhere. UltraRem puts them beside anyone who sells for them.",
       ],
     },
-    steps: {
-      k: "How we work",
-      t: "Four steps, from interview to avatar.",
+    psy: {
+      k: "Why a psychologist",
+      t: "The story that matters lies beneath the official one.",
+      p: [
+        "The story an entrepreneur can tell about themselves is almost always the official one, repeated a thousand times to banks, customers and journalists until it has become as smooth as a river stone. It is true, but it sounds like everyone else's.",
+        "Trust comes from what lies beneath: the first attempt that failed, the customer lost rather than lowering quality, the choice made when it did not pay. Getting there takes someone who can listen without a product to package. The journalist looks for the news and the copywriter for the slogan; the psychologist looks for the person, and is the only one in front of whom the entrepreneur lowers their guard.",
+        "It is always with the psychologist that the entrepreneur decides what stays within the company walls and what can speak to customers.",
+      ],
+    },
+    how: {
+      k: "How it works",
+      t: "From the interview to a voice that answers.",
       items: [
-        { t: "Interview", p: "A psychologist from the UltraRem network, using a protocol developed with the University of Padua, interviews the entrepreneur about the origins of the company, the key decisions, its values and its way of working. Sessions are also recorded on video." },
-        { t: "Corpus", p: "The interviews become the corpus, an organised account of the company through the person who leads it. The entrepreneur reads, corrects and approves it before it is published." },
-        { t: "Dedicated AI", p: "We configure an artificial intelligence on that corpus alone; it answers with what the entrepreneur actually said, follows the themes explored in the interview and states clearly when a topic was not covered." },
-        { t: "Avatar", p: "The story takes on the entrepreneur's voice and face in an avatar you can talk to in writing or by voice, on the company website or in a private environment." },
+        { t: "The interview", p: "A series of meetings with a psychologist from the UltraRem network, also recorded on video, about choices, values and ways of working." },
+        { t: "The approved account", p: "The interviews become the company's account, which the entrepreneur reads, corrects and approves." },
+        { t: "An AI that doesn't invent", p: "It is configured on that account alone. It answers in the entrepreneur's words and, when something was not said, says so instead of filling the gap, because an invented sentence spoken on the company's behalf would weigh as much as a true one." },
+        { t: "Voice and face", p: "An avatar you can talk to in writing or by voice. The technology is updated over time; the story stays with the company." },
       ],
     },
     uses: {
-      k: "What it is for",
-      t: "Three uses for the same story.",
+      k: "Where it works",
+      t: "Wherever someone talks about your company.",
       items: [
-        { t: "Company website", p: "Alongside the \"About us\" page, visitors can ask the entrepreneur why the company works the way it does and receive answers consistent with its history. It is corporate storytelling and belongs in the communication budget, next to the corporate video and the catalogue." },
-        { t: "Training", p: "Sales staff and new hires learn the company culture from the source and can come back with questions whenever they need: how suppliers are chosen, what sets the product apart, what the company will not do on principle." },
-        { t: "Customer support", p: "The avatar guides customers with a problem and tells them whom to call. With the technical module it also answers questions on product features, citing the company's documentation." },
+        { t: "Beside your sales team", p: "At a trade fair, in the showroom or during a negotiation, the salesperson has the entrepreneur's voice at hand, and customers can ask them directly why things are done this way." },
+        { t: "On the website", p: "Next to the \"About us\" page, visitors meet the person who built the company and can ask them questions. It is corporate storytelling and belongs in the communication budget." },
+        { t: "In training", p: "New hires learn the company culture from the source and can come back with questions whenever they need." },
+        { t: "In customer support", p: "The avatar tells customers whom to call and, with the technical module, also answers questions about products citing company documentation; on safety matters it refers them straight to support." },
       ],
     },
-    method: {
-      k: "The method",
-      t: "Why a psychologist, and why a dedicated AI.",
-      items: [
-        { t: "The psychologist", p: "Brings out the mindset and values that have guided the company, which are often life choices before they are business ones. A professional listener takes the entrepreneur beyond the ready-made phrases of corporate presentations." },
-        { t: "The dedicated AI", p: "It is not a generic assistant; it does not try to keep users hooked or to please them, it gives information along the lines explored in the interview and stays faithful to the approved corpus." },
-        { t: "The avatar", p: "It is the tool through which the story is presented. The value lies in the interview and in the AI configuration, so the avatar can be upgraded as technology improves without redoing the work." },
-      ],
-    },
-    tiers: {
-      k: "Solutions",
-      t: "Three levels, one tailored proposal.",
-      intro: "The levels describe what the service includes. The quote depends on the material to be gathered and preserved, and we build it together with the company after a first meeting.",
-      items: [
-        { name: "Essential", sub: "The entrepreneur's story on your website", list: ["Interview with the entrepreneur, led by a psychologist", "Corpus approved by the entrepreneur", "Dedicated AI and conversational avatar", "Integration into the company website", "Annual licence and custody"] },
-        { name: "Professional", sub: "Website and internal training", list: ["Everything in Essential", "Extended interview with studio filming", "Private environment for training sales staff and new hires", "Company archive material (documents, photos, video)", "Technical module available on request"] },
-        { name: "Enterprise", sub: "More voices, every channel", list: ["Everything in Professional", "Several protagonists (partners, successors, key figures)", "Company multimedia archive held in custody by UltraRem", "Technical module for customer support included", "Periodic updates of the story"] },
-      ],
-      techT: "The technical module",
-      techP: "The company provides and keeps up to date data sheets, manuals and support procedures; the avatar uses them to answer and always cites the document the information comes from.",
-      techRule: "On any safety matter the avatar makes no diagnosis and immediately refers the customer to the company's support service.",
-    },
-    rules: {
-      k: "Clear rules",
-      t: "Licence, rights and data.",
-      items: [
-        { t: "Licence", p: "The company pays to use the avatar in the agreed channels; the annual fee covers custody of the corpus and maintenance of the service." },
-        { t: "Interview rights", p: "As with a journalistic interview, the rights remain with UltraRem on the basis of the entrepreneur's release, while the entrepreneur always keeps the rights to their personal data." },
-        { t: "Personal data", p: "We process data under the GDPR, with dedicated notices and consents for the entrepreneur and for anyone talking to the avatar." },
-        { t: "Transparency", p: "In line with the European AI Act, anyone talking to the avatar always knows they are dealing with an artificial intelligence." },
-      ],
-    },
-    team: {
-      k: "Who is behind it",
-      items: ["Interview protocol developed with the University of Padua (Prof. Ines Testoni)", "Network of twenty psychologists coordinated by Dr Michele Galgani", "Technology developed with QBT Sagl, Switzerland", "First journey completed, avatar delivered"],
+    self: {
+      k: "We use it ourselves",
+      t: "The first entrepreneur to use it was the one who conceived it.",
+      p: "Alberto Augusti, who conceived UltraRem, also hears that when he sells it himself it is a different thing. That is why on our website it is his avatar that explains what UltraRem is: try it and ask the questions you would ask him.",
+      cta: "Talk to the avatar",
     },
     offer: {
-      t: "Let's talk.",
-      p: "A first meeting with no obligation, to understand what material to gather, in which channels to use the avatar and which level best suits your company.",
+      t: "A tailored proposal.",
+      p: "Every company has its own story, and the proposal is built after a first, no-obligation meeting, based on three things: how many voices to tell (the entrepreneur, a partner, a successor), where the story needs to work and how much material there is to preserve.",
       cta: "Request a meeting",
       cta2: "Write to us",
+      credits: "Interview protocol developed with the University of Padua · Technology by QBT Sagl, Switzerland",
     },
   },
 
   fr: {
     nav: "Entreprises",
     door: {
-      privK: "Espace privé",
-      privT: "Votre histoire",
-      privP: "Racontez votre vie avec un psychologue et laissez-la à qui vous voulez, avec vos propres mots.",
       bizK: "Espace entreprises",
       bizT: "La voix des entrepreneurs",
-      bizP: "Le récit de celui qui dirige l'entreprise, dans un avatar qui travaille sur le site, dans la formation et au service client.",
+      bizP: "Personne ne vend votre entreprise comme vous. UltraRem met votre voix aux côtés de tous ceux qui la racontent.",
       enter: "Entrer",
     },
     hero: {
-      k: "UltraRem pour les entreprises",
-      t: "La voix des entrepreneurs, au service de leurs entreprises.",
-      lead: "Nous interviewons l'entrepreneur avec un psychologue, nous recueillons son histoire, ses choix et ses valeurs, et nous les rendons accessibles grâce à un avatar qui répond aux clients, aux collaborateurs et aux nouvelles recrues.",
+      k: "La voix des entrepreneurs",
+      t: "Personne ne vend votre entreprise comme vous.",
+      lead: "UltraRem met votre voix aux côtés de tous ceux qui racontent votre entreprise : sur le site, auprès des commerciaux, des nouvelles recrues et des clients, même quand vous n'êtes pas dans la pièce.",
       cta: "Demander un rendez-vous",
-      cta2: "Voir les solutions",
+      cta2: "Comment ça marche",
     },
-    why: {
-      k: "Le récit d'entreprise",
-      t: "On achète aussi les raisons d'un produit.",
+    story: {
+      k: "L'histoire",
+      t: "Le client achète une histoire, pas seulement un produit.",
       p: [
-        "Un poêle à granulés peut se décrire par sa fiche technique (puissance, consommation, rendement), que le client compare avec celles des concurrents. Ou bien on peut le faire raconter par celui qui l'a conçu : pourquoi ces matériaux, quelles erreurs ont été corrigées, ce qu'il refuse de changer pour le vendre moins cher.",
-        "Le second récit est celui qui crée la confiance, et seul peut le faire celui qui a consacré des années au produit (per aspera ad astra, justement). UltraRem le recueille et le met à la disposition de l'entreprise, pour que chacun puisse le demander directement à l'entrepreneur, sur le site ou en interne.",
+        "Un plat se mange d'abord avec les yeux, et un produit se choisit aussi pour l'histoire qu'il porte. L'entreprise italienne vit de qualité et de confiance ; les informations sur le produit sont partout (fiches techniques, catalogues, comparateurs en ligne), tandis que la confiance naît du récit de celui qui a voulu, conçu et défendu ce produit.",
+        "Un poêle à granulés peut être comparé ligne par ligne à ceux des concurrents, jusqu'à ce que le prix décide. Pourquoi ces matériaux, quelles erreurs ont été corrigées et ce que l'entreprise ne changerait jamais pour le vendre moins cher, seul peut le raconter celui qui a consacré des années à ce poêle (per aspera ad astra, justement).",
+        "Le marché est plein d'histoires préfabriquées, écrites par une agence après une demi-heure de rendez-vous, et les clients ont appris à s'en méfier. C'est pourquoi chaque entrepreneur s'entend dire la même chose : « quand c'est toi qui le vends, c'est autre chose ». Celui qui a bâti l'entreprise en porte le cœur et le client le sent, même sans savoir l'expliquer ; mais l'entrepreneur ne peut pas être partout. UltraRem le place aux côtés de tous ceux qui vendent pour lui.",
       ],
     },
-    steps: {
-      k: "Notre méthode de travail",
-      t: "Quatre étapes, de l'entretien à l'avatar.",
+    psy: {
+      k: "Pourquoi un psychologue",
+      t: "L'histoire qui compte est sous l'histoire officielle.",
+      p: [
+        "L'histoire qu'un entrepreneur sait raconter de lui-même est presque toujours l'histoire officielle, répétée mille fois aux banques, aux clients et aux journalistes, devenue avec le temps lisse comme un galet. Elle est vraie, mais elle ressemble à celle de tous.",
+        "La confiance naît de ce qui est dessous : la première tentative ratée, le client perdu pour ne pas baisser la qualité, le choix fait quand il n'était pas rentable. Pour y arriver, il faut quelqu'un qui sache écouter sans avoir de produit à emballer. Le journaliste cherche l'information et le rédacteur le slogan ; le psychologue cherche la personne, et c'est le seul devant qui l'entrepreneur baisse la garde.",
+        "C'est toujours avec le psychologue que l'entrepreneur décide de ce qui reste entre les murs de l'entreprise et de ce qui peut parler au client.",
+      ],
+    },
+    how: {
+      k: "Comment ça marche",
+      t: "De l'entretien à une voix qui répond.",
       items: [
-        { t: "Entretien", p: "Un psychologue du réseau UltraRem, avec un protocole élaboré avec l'Université de Padoue, interroge l'entrepreneur sur l'origine de l'entreprise, les choix décisifs, les valeurs et la façon de travailler. Les rencontres sont aussi filmées." },
-        { t: "Corpus", p: "Des entretiens naît le corpus, le récit ordonné de l'entreprise à travers celui qui la dirige. L'entrepreneur le relit, le corrige et l'approuve avant sa publication." },
-        { t: "IA dédiée", p: "Nous configurons une intelligence artificielle uniquement sur ce corpus ; elle répond avec ce que l'entrepreneur a dit, suit les thèmes approfondis pendant l'entretien et signale quand un sujet n'a pas été abordé." },
-        { t: "Avatar", p: "Le récit prend la voix et le visage de l'entrepreneur dans un avatar avec lequel on dialogue par écrit ou à voix haute, sur le site de l'entreprise ou dans un espace réservé." },
+        { t: "L'entretien", p: "Une série de rencontres avec un psychologue du réseau UltraRem, également filmées, sur les choix, les valeurs et la façon de travailler." },
+        { t: "Le récit approuvé", p: "Des entretiens naît le récit de l'entreprise, que l'entrepreneur relit, corrige et approuve." },
+        { t: "Une IA qui n'invente pas", p: "Elle est configurée uniquement sur ce récit. Elle répond avec les mots de l'entrepreneur et, quand une chose n'a pas été dite, elle le signale au lieu de combler le vide, car une phrase inventée au nom de l'entreprise pèserait autant qu'une vraie." },
+        { t: "La voix et le visage", p: "Un avatar avec lequel on dialogue par écrit ou à voix haute. La technologie évolue ; le récit reste à l'entreprise." },
       ],
     },
     uses: {
-      k: "À quoi ça sert",
-      t: "Trois usages pour un même récit.",
+      k: "Où il travaille",
+      t: "Partout où l'on parle de votre entreprise.",
       items: [
-        { t: "Site de l'entreprise", p: "À côté de la page « Qui sommes-nous », les visiteurs peuvent demander à l'entrepreneur pourquoi l'entreprise travaille d'une certaine manière et recevoir des réponses cohérentes avec son histoire. C'est du récit d'entreprise, qui trouve sa place dans le budget de communication, avec la vidéo institutionnelle et le catalogue." },
-        { t: "Formation", p: "Les commerciaux et les nouvelles recrues apprennent la culture de l'entreprise à la source et peuvent revenir poser des questions chaque fois que nécessaire : comment on choisit les fournisseurs, ce qui distingue le produit, ce que l'entreprise ne fait pas par principe." },
-        { t: "Service client", p: "L'avatar oriente le client qui rencontre un problème et lui indique qui appeler. Avec le module technique, il répond aussi sur les caractéristiques des produits, en citant la documentation de l'entreprise." },
+        { t: "Aux côtés des commerciaux", p: "Sur un salon, en showroom ou pendant une négociation, le commercial a avec lui la voix de l'entrepreneur, et le client peut lui demander directement pourquoi les choses se font ainsi." },
+        { t: "Sur le site", p: "À côté de la page « Qui sommes-nous », les visiteurs rencontrent celui qui a bâti l'entreprise et peuvent lui poser des questions. C'est du récit d'entreprise, qui trouve sa place dans le budget de communication." },
+        { t: "Dans la formation", p: "Les nouvelles recrues apprennent la culture de l'entreprise à la source et peuvent revenir poser des questions chaque fois que nécessaire." },
+        { t: "Au service client", p: "L'avatar indique au client qui appeler et, avec le module technique, répond aussi sur les produits en citant la documentation de l'entreprise ; sur les questions de sécurité, il renvoie immédiatement au service d'assistance." },
       ],
     },
-    method: {
-      k: "La méthode",
-      t: "Pourquoi un psychologue et pourquoi une IA dédiée.",
-      items: [
-        { t: "Le psychologue", p: "Il fait émerger la mentalité et les valeurs qui ont guidé l'entreprise, souvent des choix de vie avant d'être des choix commerciaux. Un professionnel de l'écoute amène l'entrepreneur au-delà des formules toutes faites des présentations." },
-        { t: "L'IA dédiée", p: "Ce n'est pas un assistant générique ; elle ne cherche ni à retenir l'utilisateur ni à lui plaire, elle donne des informations selon les parcours de l'entretien et reste fidèle au corpus approuvé." },
-        { t: "L'avatar", p: "C'est l'outil par lequel le récit se présente. La valeur réside dans l'entretien et dans la configuration de l'IA : l'avatar peut donc être mis à jour quand la technologie progresse, sans refaire le travail." },
-      ],
-    },
-    tiers: {
-      k: "Les solutions",
-      t: "Trois niveaux, une proposition sur mesure.",
-      intro: "Les niveaux décrivent ce que comprend le service. Le devis dépend du matériel à recueillir et à conserver, et nous le construisons avec l'entreprise après un premier rendez-vous.",
-      items: [
-        { name: "Essential", sub: "Le récit de l'entrepreneur sur le site", list: ["Entretien de l'entrepreneur avec le psychologue", "Corpus approuvé par l'entrepreneur", "IA dédiée et avatar conversationnel", "Intégration au site de l'entreprise", "Licence d'utilisation et conservation annuelles"] },
-        { name: "Professional", sub: "Site et formation interne", list: ["Tout ce que comprend Essential", "Entretien approfondi avec tournage en studio", "Espace réservé pour la formation des commerciaux et des nouvelles recrues", "Archives de l'entreprise (documents, photos, vidéos)", "Module technique disponible sur demande"] },
-        { name: "Enterprise", sub: "Plusieurs voix, tous les canaux", list: ["Tout ce que comprend Professional", "Plusieurs protagonistes (associés, successeurs, figures clés)", "Archive multimédia de l'entreprise conservée par UltraRem", "Module technique pour le service client inclus", "Mises à jour périodiques du récit"] },
-      ],
-      techT: "Le module technique",
-      techP: "L'entreprise fournit et tient à jour fiches techniques, manuels et procédures d'assistance ; l'avatar s'en sert pour répondre et cite toujours le document d'où provient l'information.",
-      techRule: "Sur toute question de sécurité, l'avatar ne pose aucun diagnostic et renvoie immédiatement au service d'assistance de l'entreprise.",
-    },
-    rules: {
-      k: "Des règles claires",
-      t: "Licence, droits et données.",
-      items: [
-        { t: "Licence d'utilisation", p: "L'entreprise paie pour utiliser l'avatar sur les canaux convenus ; la redevance annuelle comprend la conservation du corpus et la maintenance du service." },
-        { t: "Droits sur l'entretien", p: "Comme pour une interview journalistique, les droits restent à UltraRem sur la base de l'autorisation signée par l'entrepreneur, qui conserve dans tous les cas les droits sur ses données personnelles." },
-        { t: "Données personnelles", p: "Nous traitons les données conformément au RGPD, avec des informations et des consentements dédiés pour l'entrepreneur et pour ceux qui dialoguent avec l'avatar." },
-        { t: "Transparence", p: "Conformément à l'AI Act européen, celui qui parle avec l'avatar sait toujours qu'il dialogue avec une intelligence artificielle." },
-      ],
-    },
-    team: {
-      k: "Qui est derrière",
-      items: ["Protocole d'entretien élaboré avec l'Université de Padoue (Pr Ines Testoni)", "Réseau de vingt psychologues coordonné par le Dr Michele Galgani", "Technologie développée avec QBT Sagl, Suisse", "Premier parcours achevé, avatar livré"],
+    self: {
+      k: "Nous l'utilisons aussi",
+      t: "Le premier entrepreneur à l'utiliser est celui qui l'a imaginé.",
+      p: "Alberto Augusti, qui a imaginé UltraRem, s'entend lui aussi dire que lorsqu'il la vend lui-même, c'est autre chose. C'est pourquoi, sur notre site, c'est son avatar qui explique ce qu'est UltraRem : essayez-le et posez-lui les questions que vous lui poseriez.",
+      cta: "Parler avec l'avatar",
     },
     offer: {
-      t: "Parlons-en.",
-      p: "Un premier rendez-vous sans engagement, pour comprendre quel matériel recueillir, sur quels canaux utiliser l'avatar et quel niveau convient le mieux à votre entreprise.",
+      t: "Une proposition sur mesure.",
+      p: "Chaque entreprise a son histoire, et la proposition se construit après un premier rendez-vous sans engagement, selon trois choses : combien de voix raconter (l'entrepreneur, un associé, celui qui reprend le flambeau), où le récit doit travailler et combien de matériel il faut conserver.",
       cta: "Demander un rendez-vous",
       cta2: "Nous écrire",
+      credits: "Protocole d'entretien élaboré avec l'Université de Padoue · Technologie QBT Sagl, Suisse",
     },
   },
 
   de: {
     nav: "Für Unternehmen",
     door: {
-      privK: "Privat",
-      privT: "Ihre Geschichte",
-      privP: "Erzählen Sie Ihr Leben mit einer Psychologin oder einem Psychologen und hinterlassen Sie es, wem Sie möchten, in Ihren eigenen Worten.",
       bizK: "Unternehmen",
       bizT: "Die Stimme der Unternehmer",
-      bizP: "Die Geschichte der Person, die das Unternehmen führt, in einem Avatar, der auf der Website, in der Schulung und im Kundenservice arbeitet.",
+      bizP: "Niemand verkauft Ihr Unternehmen so wie Sie. UltraRem stellt Ihre Stimme jedem zur Seite, der davon erzählt.",
       enter: "Eintreten",
     },
     hero: {
-      k: "UltraRem für Unternehmen",
-      t: "Die Stimme der Unternehmer im Dienst ihrer Unternehmen.",
-      lead: "Wir interviewen den Unternehmer gemeinsam mit einer Psychologin oder einem Psychologen, halten seine Geschichte, seine Entscheidungen und Werte fest und machen sie über einen Avatar zugänglich, der Kunden, Mitarbeitenden und neuen Kollegen antwortet.",
+      k: "Die Stimme der Unternehmer",
+      t: "Niemand verkauft Ihr Unternehmen so wie Sie.",
+      lead: "UltraRem stellt Ihre Stimme jedem zur Seite, der von Ihrem Unternehmen erzählt: auf der Website, im Vertrieb, bei neuen Mitarbeitenden und bei Kunden, auch wenn Sie nicht im Raum sind.",
       cta: "Termin anfragen",
-      cta2: "Lösungen ansehen",
+      cta2: "So funktioniert es",
     },
-    why: {
-      k: "Unternehmensgeschichte",
-      t: "Menschen kaufen auch die Gründe hinter einem Produkt.",
+    story: {
+      k: "Die Geschichte",
+      t: "Kunden kaufen eine Geschichte, nicht nur ein Produkt.",
       p: [
-        "Einen Pelletofen kann man mit seinem Datenblatt beschreiben (Leistung, Verbrauch, Wirkungsgrad), das der Kunde mit denen der Konkurrenz vergleicht. Oder man lässt ihn von dem erklären, der ihn entwickelt hat: warum gerade diese Materialien, welche Fehler korrigiert wurden, was er nie ändern würde, nur um ihn billiger zu verkaufen.",
-        "Die zweite Erzählung schafft Vertrauen, und nur wer dem Produkt Jahre gewidmet hat, kann sie geben (per aspera ad astra, eben). UltraRem hält sie fest und stellt sie dem Unternehmen zur Verfügung, damit jeder den Unternehmer direkt fragen kann, auf der Website oder im Unternehmen.",
+        "Das Auge isst mit, und ein Produkt wählt man auch wegen der Geschichte, die es mitbringt. Das italienische Unternehmertum lebt von Qualität und Vertrauen; Produktinformationen gibt es überall (Datenblätter, Kataloge, Vergleiche im Netz), Vertrauen aber entsteht durch die Erzählung dessen, der dieses Produkt gewollt, entwickelt und verteidigt hat.",
+        "Einen Pelletofen kann man Zeile für Zeile mit der Konkurrenz vergleichen, bis der Preis entscheidet. Warum gerade diese Materialien, welche Fehler korrigiert wurden und was das Unternehmen nie ändern würde, nur um ihn billiger zu verkaufen, kann nur erzählen, wer diesem Ofen Jahre gewidmet hat (per aspera ad astra, eben).",
+        "Der Markt ist voller fertig verpackter Geschichten, die eine Agentur nach einer halben Stunde Gespräch geschrieben hat, und Kunden haben gelernt, ihnen zu misstrauen. Deshalb hört jeder Unternehmer denselben Satz: „Wenn du es verkaufst, ist es etwas anderes.“ Wer das Unternehmen aufgebaut hat, trägt sein Herz in sich, und der Kunde spürt es, auch wenn er es nicht erklären könnte; doch der Unternehmer kann nicht überall sein. UltraRem stellt ihn jedem zur Seite, der für ihn verkauft.",
       ],
     },
-    steps: {
-      k: "So arbeiten wir",
-      t: "Vier Schritte, vom Interview zum Avatar.",
+    psy: {
+      k: "Warum Psychologie",
+      t: "Die Geschichte, die zählt, liegt unter der offiziellen.",
+      p: [
+        "Die Geschichte, die ein Unternehmer über sich erzählen kann, ist fast immer die offizielle, tausendmal wiederholt vor Banken, Kunden und Journalisten und mit der Zeit glatt geworden wie ein Flusskiesel. Sie ist wahr, aber sie klingt wie die aller anderen.",
+        "Vertrauen entsteht aus dem, was darunter liegt: der erste gescheiterte Versuch, der Kunde, den man verlor, statt die Qualität zu senken, die Entscheidung, die sich nicht lohnte. Dorthin gelangt nur, wer zuhören kann, ohne ein Produkt verpacken zu müssen. Der Journalist sucht die Nachricht und der Texter den Slogan; die Psychologin oder der Psychologe sucht den Menschen, und nur vor ihnen lässt der Unternehmer die Deckung fallen.",
+        "Gemeinsam mit der Psychologin oder dem Psychologen entscheidet der Unternehmer auch, was im Unternehmen bleibt und was zum Kunden sprechen darf.",
+      ],
+    },
+    how: {
+      k: "So funktioniert es",
+      t: "Vom Interview zur Stimme, die antwortet.",
       items: [
-        { t: "Interview", p: "Eine Psychologin oder ein Psychologe aus dem UltraRem-Netzwerk interviewt den Unternehmer nach einem mit der Universität Padua entwickelten Protokoll: über die Anfänge des Unternehmens, die entscheidenden Weichenstellungen, die Werte und die Arbeitsweise. Die Gespräche werden auch auf Video aufgezeichnet." },
-        { t: "Corpus", p: "Aus den Interviews entsteht der Corpus, die geordnete Geschichte des Unternehmens aus Sicht der Person, die es führt. Der Unternehmer liest ihn, korrigiert ihn und gibt ihn frei, bevor er veröffentlicht wird." },
-        { t: "Eigene KI", p: "Wir konfigurieren eine künstliche Intelligenz ausschließlich auf diesen Corpus; sie antwortet mit dem, was der Unternehmer gesagt hat, folgt den im Interview vertieften Themen und sagt offen, wenn ein Thema nicht behandelt wurde." },
-        { t: "Avatar", p: "Die Geschichte erhält Stimme und Gesicht des Unternehmers in einem Avatar, mit dem man schriftlich oder mündlich spricht, auf der Unternehmenswebsite oder in einem geschützten Bereich." },
+        { t: "Das Interview", p: "Eine Reihe von Gesprächen mit einer Psychologin oder einem Psychologen aus dem UltraRem-Netzwerk, auch auf Video aufgezeichnet, über Entscheidungen, Werte und Arbeitsweise." },
+        { t: "Die freigegebene Erzählung", p: "Aus den Interviews entsteht die Erzählung des Unternehmens, die der Unternehmer liest, korrigiert und freigibt." },
+        { t: "Eine KI, die nichts erfindet", p: "Sie ist ausschließlich auf diese Erzählung konfiguriert. Sie antwortet mit den Worten des Unternehmers und sagt offen, wenn etwas nicht erzählt wurde, statt die Lücke zu füllen, denn ein im Namen des Unternehmens erfundener Satz wöge so schwer wie ein wahrer." },
+        { t: "Stimme und Gesicht", p: "Ein Avatar, mit dem man schriftlich oder mündlich spricht. Die Technik wird mit der Zeit erneuert; die Erzählung bleibt beim Unternehmen." },
       ],
     },
     uses: {
-      k: "Wofür es dient",
-      t: "Drei Einsatzbereiche für dieselbe Geschichte.",
+      k: "Wo es wirkt",
+      t: "Überall, wo jemand von Ihrem Unternehmen spricht.",
       items: [
-        { t: "Unternehmenswebsite", p: "Neben der Seite „Über uns“ können Besucher den Unternehmer fragen, warum das Unternehmen so arbeitet, wie es arbeitet, und erhalten Antworten, die zu seiner Geschichte passen. Das ist Unternehmenskommunikation und gehört ins Kommunikationsbudget, neben Imagefilm und Katalog." },
-        { t: "Schulung", p: "Vertrieb und neue Mitarbeitende lernen die Unternehmenskultur aus erster Hand und können jederzeit erneut fragen: wie Lieferanten ausgewählt werden, was das Produkt auszeichnet, was das Unternehmen aus Prinzip nicht tut." },
-        { t: "Kundenservice", p: "Der Avatar orientiert Kunden mit einem Problem und sagt ihnen, wen sie anrufen sollen. Mit dem technischen Modul beantwortet er auch Fragen zu den Produkteigenschaften und zitiert dabei die Unterlagen des Unternehmens." },
+        { t: "Neben dem Vertrieb", p: "Auf der Messe, im Showroom oder in einer Verhandlung hat der Verkäufer die Stimme des Unternehmers dabei, und der Kunde kann ihn direkt fragen, warum die Dinge so gemacht werden." },
+        { t: "Auf der Website", p: "Neben der Seite „Über uns“ begegnen Besucher dem Menschen, der das Unternehmen aufgebaut hat, und können ihm Fragen stellen. Das ist Unternehmenserzählung und gehört ins Kommunikationsbudget." },
+        { t: "In der Schulung", p: "Neue Mitarbeitende lernen die Unternehmenskultur aus erster Hand und können jederzeit erneut fragen." },
+        { t: "Im Kundenservice", p: "Der Avatar sagt dem Kunden, wen er anrufen soll, und beantwortet mit dem technischen Modul auch Fragen zu den Produkten, mit Verweis auf die Unterlagen des Unternehmens; bei Sicherheitsfragen verweist er sofort an den Kundendienst." },
       ],
     },
-    method: {
-      k: "Die Methode",
-      t: "Warum Psychologie und warum eine eigene KI.",
-      items: [
-        { t: "Die Psychologin, der Psychologe", p: "Sie bringen die Haltung und die Werte zum Vorschein, die das Unternehmen geprägt haben und oft Lebensentscheidungen sind, bevor sie geschäftliche werden. Ein Profi im Zuhören führt den Unternehmer über die fertigen Sätze der Firmenpräsentationen hinaus." },
-        { t: "Die eigene KI", p: "Sie ist kein allgemeiner Assistent; sie versucht weder, Nutzer festzuhalten, noch ihnen zu gefallen, gibt Auskunft entlang der Themen des Interviews und bleibt dem freigegebenen Corpus treu." },
-        { t: "Der Avatar", p: "Er ist das Werkzeug, mit dem sich die Geschichte zeigt. Der Wert liegt im Interview und in der Konfiguration der KI, daher lässt sich der Avatar mit dem technischen Fortschritt erneuern, ohne die Arbeit zu wiederholen." },
-      ],
-    },
-    tiers: {
-      k: "Die Lösungen",
-      t: "Drei Stufen, ein individuelles Angebot.",
-      intro: "Die Stufen beschreiben, was der Service umfasst. Das Angebot hängt vom Material ab, das gesammelt und aufbewahrt werden soll, und wir erstellen es gemeinsam mit dem Unternehmen nach einem ersten Gespräch.",
-      items: [
-        { name: "Essential", sub: "Die Geschichte des Unternehmers auf der Website", list: ["Interview mit dem Unternehmer, geführt von Psychologin oder Psychologe", "Vom Unternehmer freigegebener Corpus", "Eigene KI und dialogfähiger Avatar", "Einbindung in die Unternehmenswebsite", "Jährliche Nutzungslizenz und Aufbewahrung"] },
-        { name: "Professional", sub: "Website und interne Schulung", list: ["Alles aus Essential", "Ausführliches Interview mit Studioaufnahmen", "Geschützter Bereich für die Schulung von Vertrieb und neuen Mitarbeitenden", "Archivmaterial des Unternehmens (Dokumente, Fotos, Videos)", "Technisches Modul auf Anfrage"] },
-        { name: "Enterprise", sub: "Mehrere Stimmen, alle Kanäle", list: ["Alles aus Professional", "Mehrere Protagonisten (Gesellschafter, Nachfolger, Schlüsselpersonen)", "Multimedia-Archiv des Unternehmens, verwahrt von UltraRem", "Technisches Modul für den Kundenservice inklusive", "Regelmäßige Aktualisierung der Geschichte"] },
-      ],
-      techT: "Das technische Modul",
-      techP: "Das Unternehmen stellt Datenblätter, Handbücher und Serviceabläufe bereit und hält sie aktuell; der Avatar nutzt sie für seine Antworten und nennt immer das Dokument, aus dem die Information stammt.",
-      techRule: "Bei allen Sicherheitsfragen stellt der Avatar keine Diagnose und verweist sofort an den Kundendienst des Unternehmens.",
-    },
-    rules: {
-      k: "Klare Regeln",
-      t: "Lizenz, Rechte und Daten.",
-      items: [
-        { t: "Nutzungslizenz", p: "Das Unternehmen zahlt für die Nutzung des Avatars in den vereinbarten Kanälen; die Jahresgebühr umfasst die Aufbewahrung des Corpus und die Wartung des Dienstes." },
-        { t: "Rechte am Interview", p: "Wie bei einem journalistischen Interview bleiben die Rechte auf Grundlage der Einwilligung des Unternehmers bei UltraRem; dem Unternehmer bleiben in jedem Fall die Rechte an seinen personenbezogenen Daten." },
-        { t: "Personenbezogene Daten", p: "Wir verarbeiten Daten gemäß DSGVO, mit eigenen Hinweisen und Einwilligungen für den Unternehmer und für alle, die mit dem Avatar sprechen." },
-        { t: "Transparenz", p: "Im Einklang mit dem europäischen AI Act weiß jeder, der mit dem Avatar spricht, dass er mit einer künstlichen Intelligenz kommuniziert." },
-      ],
-    },
-    team: {
-      k: "Wer dahintersteht",
-      items: ["Interviewprotokoll, entwickelt mit der Universität Padua (Prof. Ines Testoni)", "Netzwerk von zwanzig Psychologinnen und Psychologen, koordiniert von Dr. Michele Galgani", "Technologie entwickelt mit QBT Sagl, Schweiz", "Erster Weg abgeschlossen, Avatar übergeben"],
+    self: {
+      k: "Wir nutzen es selbst",
+      t: "Der erste Unternehmer, der es nutzte, war sein Erfinder.",
+      p: "Auch Alberto Augusti, der UltraRem erdacht hat, hört oft, dass es etwas anderes ist, wenn er es selbst verkauft. Deshalb erklärt auf unserer Website sein Avatar, was UltraRem ist: Probieren Sie es aus und stellen Sie ihm die Fragen, die Sie ihm stellen würden.",
+      cta: "Mit dem Avatar sprechen",
     },
     offer: {
-      t: "Sprechen wir darüber.",
-      p: "Ein erstes, unverbindliches Gespräch, um zu klären, welches Material gesammelt werden soll, in welchen Kanälen der Avatar eingesetzt wird und welche Stufe am besten zu Ihrem Unternehmen passt.",
+      t: "Ein individuelles Angebot.",
+      p: "Jedes Unternehmen hat seine eigene Geschichte, und das Angebot entsteht nach einem ersten, unverbindlichen Gespräch auf Grundlage von drei Dingen: wie viele Stimmen erzählt werden (der Unternehmer, ein Gesellschafter, ein Nachfolger), wo die Erzählung wirken soll und wie viel Material aufzubewahren ist.",
       cta: "Termin anfragen",
       cta2: "Schreiben Sie uns",
+      credits: "Interviewprotokoll entwickelt mit der Universität Padua · Technologie von QBT Sagl, Schweiz",
     },
   },
 };
