@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { useLang, useDict, LANGS } from "@/lib/i18n";
+import { imprese } from "@/content/imprese";
 
 export const RED = "#c8102e", INK = "#111", GREY = "#6b6b6b", PALE = "#f2f2f2";
 export const STRIPES = ["#3d7a6b", "#c8102e", "#c4522a", "#e8a820"];
@@ -47,7 +48,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [loc]);
   const links = [
-    { href: "/", label: d.nav.home },
+    { href: "/imprese", label: imprese[lang].nav },
     { href: "/il-progetto", label: d.nav.project },
     { href: "/per-chi", label: d.nav.forWho },
     { href: "/come-funziona", label: d.nav.how },
@@ -64,17 +65,22 @@ export function Navbar() {
   );
   const start = <Link href="/prova/diario-di-bordo"><span style={{ ...btn(RED, "#fff"), padding: "8px 18px", minHeight: 38 }}>{x.start}</span></Link>;
   const logo = <Link href="/"><img src="/img/rivista/logo.png" alt="UltraRem, Your memory is you" style={{ height: 54, width: "auto", cursor: "pointer", display: "block" }} /></Link>;
-  const item = (l: { href: string; label: string }) => (
-    <Link key={l.href} href={l.href}>
-      <span style={{ ...ls, color: (loc.replace(/\/+$/, "") || "/") === l.href ? RED : INK, borderBottom: (loc.replace(/\/+$/, "") || "/") === l.href ? `2px solid ${RED}` : "2px solid transparent" }}>{l.label}</span>
-    </Link>
-  );
+  const item = (l: { href: string; label: string }) => {
+    const on = (loc.replace(/\/+$/, "") || "/") === l.href;
+    // L'area imprese ha un riquadro verde per essere riconoscibile nel menu.
+    const biz = l.href === "/imprese" ? { border: `2px solid ${STRIPES[0]}`, padding: "3px 8px", color: on ? "#fff" : STRIPES[0], background: on ? STRIPES[0] : "transparent" } : {};
+    return (
+      <Link key={l.href} href={l.href}>
+        <span style={{ ...ls, color: on ? RED : INK, borderBottom: on ? `2px solid ${RED}` : "2px solid transparent", ...biz }}>{l.label}</span>
+      </Link>
+    );
+  };
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 50, background: "#fff", color: INK, borderBottom: `2px solid ${INK}` }}>
       <style>{NAV_CSS}</style>
       <div className="nv-wide" style={{ alignItems: "center", gap: 24, padding: `8px ${PAD}` }}>
         {logo}
-        <nav style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", flex: 1 }}>{links.map(item)}</nav>
+        <nav style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", flex: 1 }}>{links.map(item)}</nav>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>{sel}{start}</div>
       </div>
       <div className="nv-narrow" style={{ alignItems: "center", justifyContent: "space-between", padding: "8px 16px" }}>
@@ -109,7 +115,7 @@ export function Footer() {
         </div>
         <div style={col}>
           <div style={kicker("#ff3b52")}>{d.footer.navigate}</div>
-          {[["/il-progetto", d.nav.project], ["/per-chi", d.nav.forWho], ["/come-funziona", d.nav.how], ["/ricerca", x.research], ["/storie", x.stories], ["/fondatori", x.founders]].map(([h, l]) => <Link key={h} href={h}><span style={fl}>{l}</span></Link>)}
+          {[["/imprese", imprese[lang].nav], ["/il-progetto", d.nav.project], ["/per-chi", d.nav.forWho], ["/come-funziona", d.nav.how], ["/ricerca", x.research], ["/storie", x.stories], ["/fondatori", x.founders]].map(([h, l]) => <Link key={h} href={h}><span style={fl}>{l}</span></Link>)}
         </div>
         <div style={col}>
           <div style={kicker("#ff3b52")}>{d.footer.contact}</div>

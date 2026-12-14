@@ -17,6 +17,7 @@ import Guida from "@/pages/Guida";
 import Officina from "@/pages/Officina";
 import ProvaDiario from "@/pages/ProvaDiario";
 import ProvaMarinai from "@/pages/ProvaMarinai";
+import Imprese from "@/pages/Imprese";
 
 
 const measurementId = "G-4GETZMJFLT";
@@ -144,6 +145,7 @@ function Router() {
       <Route path="/prova/i-marinai-del-tempo" component={ProvaMarinai} />
       <Route path="/ricerca" component={Ricerca} />
       <Route path="/guide/:slug" component={Guida} />
+      <Route path="/imprese" component={Imprese} />
       <Route path="/storie" component={Storie} />
       <Route path="/fondatori" component={Fondatori} />
       <Route path="/incontra">{() => <Redirect to="/il-progetto" />}</Route>

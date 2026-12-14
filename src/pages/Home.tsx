@@ -18,6 +18,7 @@ import {
 import { useHome, SLUGS } from "@/content/useHome";
 import { useLang } from "@/lib/i18n";
 import { GuideBox } from "@/components/GuideBox";
+import { imprese } from "@/content/imprese";
 
 const grid = (min: number, gap = 24): CSSProperties => ({
   display: "grid",
@@ -244,6 +245,7 @@ function Tile({
 export default function Home() {
   const { cover, ladder, who, ui } = useHome();
   const { lang } = useLang();
+  const door = imprese[lang].door;
   const homeCopy = {
     it: { intro: "Tre modi di raccontarti, con i nomi della navigazione.", cta: "Raccogli i tuoi ricordi, racconta la tua storia e ritrovala attraverso le tue domande." },
     en: { intro: "Three ways to tell your story, inspired by navigation.", cta: "Gather your memories, tell your story and explore it through your questions." },
@@ -320,7 +322,34 @@ export default function Home() {
 
   return (
     <Page>
+      {/* Due porte: area privata e area imprese */}
+      <section style={{ borderBottom: `3px solid ${INK}`, padding: "clamp(24px,4vw,40px) 0" }}>
+        <Wrap>
+          <div style={grid(340, 24)}>
+            {[
+              { k: door.privK, t: door.privT, p: door.privP, img: "nave-capitani", alt: "Un capitano sulla tolda di un veliero", href: "#privati", dark: false },
+              { k: door.bizK, t: door.bizT, p: door.bizP, img: "riempitivo3", alt: "Ufficio con libreria e vista notturna sulla città", href: "/imprese", dark: true },
+            ].map(x => (
+              <div key={x.href} style={{ border: `2px solid ${INK}`, background: x.dark ? INK : "#fff", color: x.dark ? "#fff" : INK, display: "flex", flexDirection: "column" }}>
+                <Photo name={x.img} ar="16 / 9" alt={x.alt} />
+                <div style={{ padding: "18px 22px 22px", display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
+                  <div style={kicker(x.dark ? "#ff3b52" : RED)}>{x.k}</div>
+                  <div style={{ fontFamily: BODONI, fontWeight: 900, fontSize: "clamp(26px,3vw,34px)", lineHeight: 1.08 }}>{x.t}</div>
+                  <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: x.dark ? "rgba(255,255,255,0.85)" : GREY }}>{x.p}</p>
+                  <div style={{ marginTop: "auto", paddingTop: 10 }}>
+                    {x.href.startsWith("#")
+                      ? <a href={x.href} style={{ textDecoration: "none" }}><span style={btn(INK, "#fff")}>{door.enter} →</span></a>
+                      : <Link href={x.href}><span style={btn(RED, "#fff")}>{door.enter} →</span></Link>}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
       <section
+        id="privati"
         style={{
           borderBottom: `3px solid ${INK}`,
           padding: "clamp(32px,5vw,56px) 0",

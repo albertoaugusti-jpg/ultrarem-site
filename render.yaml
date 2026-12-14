@@ -51,6 +51,9 @@ services:
         source: /prova/i-marinai-del-tempo
         destination: /prova/i-marinai-del-tempo/
       - type: redirect
+        source: /imprese
+        destination: /imprese/
+      - type: redirect
         source: /ricerca
         destination: /ricerca/
       - type: redirect
