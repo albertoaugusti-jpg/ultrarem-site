@@ -30,10 +30,10 @@ export function Stripes({ h = 6 }: { h?: number }) {
 }
 
 const NAV_EXTRA: Record<string, { stories: string; founders: string; start: string; research: string; cities: string }> = {
-  it: { stories: "Storie", founders: "Founder", start: "Fai la prova gratis", research: "Università e ricerca", cities: "Milano · Genova" },
-  en: { stories: "Stories", founders: "Founders", start: "Try it for free", research: "University and research", cities: "Milan · Genoa" },
-  fr: { stories: "Histoires", founders: "Founders", start: "Essayez gratuitement", research: "Université et recherche", cities: "Milan · Gênes" },
-  de: { stories: "Geschichten", founders: "Founder", start: "Kostenlos testen", research: "Universität und Forschung", cities: "Mailand · Genua" },
+  it: { stories: "Storie", founders: "Founder", start: "Scrivici", research: "Università e ricerca", cities: "Milano · Genova" },
+  en: { stories: "Stories", founders: "Founders", start: "Write to us", research: "University and research", cities: "Milan · Genoa" },
+  fr: { stories: "Histoires", founders: "Founders", start: "Écrivez-nous", research: "Université et recherche", cities: "Milan · Gênes" },
+  de: { stories: "Geschichten", founders: "Founder", start: "Schreib uns", research: "Universität und Forschung", cities: "Mailand · Genua" },
 };
 
 // Sotto i 1240 px il menu diventa un hamburger.
@@ -63,7 +63,7 @@ export function Navbar() {
       {LANGS.map(l => <option key={l} value={l}>{l.toUpperCase()}</option>)}
     </select>
   );
-  const start = <Link href="/prova/diario-di-bordo"><span style={{ ...btn(RED, "#fff"), padding: "8px 18px", minHeight: 38 }}>{x.start}</span></Link>;
+  const start = <Link href="/contatti"><span style={{ ...btn(RED, "#fff"), padding: "8px 18px", minHeight: 38 }}>{x.start}</span></Link>;
   const logo = <Link href="/"><img src="/img/rivista/logo.png" alt="UltraRem, Your memory is you" style={{ height: 54, width: "auto", cursor: "pointer", display: "block" }} /></Link>;
   const item = (l: { href: string; label: string }) => {
     const on = (loc.replace(/\/+$/, "") || "/") === l.href;
@@ -120,8 +120,6 @@ export function Footer() {
         <div style={col}>
           <div style={kicker("#ff3b52")}>{d.footer.contact}</div>
           <Link href="/contatti"><span style={fl}>{d.footer.getInTouch}</span></Link>
-          <Link href="/prova/diario-di-bordo"><span style={fl}>Prova gratis: Diario di bordo</span></Link>
-          <Link href="/prova/i-marinai-del-tempo"><span style={fl}>Prova gratis: I marinai del tempo</span></Link>
           <a href="mailto:contatti@ultrarem.eu" style={fl}>contatti@ultrarem.eu</a>
           <a href="tel:+390107776530" style={fl}>010 7776530</a>
           <span style={{ fontSize: 15, color: "rgba(255,255,255,0.65)" }}>Viale Cassala 30, 20143 Milano</span>

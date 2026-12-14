@@ -15,8 +15,6 @@ import { pageHref } from "@/content/seo";
 import Seo from "@/components/Seo";
 import Guida from "@/pages/Guida";
 import Officina from "@/pages/Officina";
-import ProvaDiario from "@/pages/ProvaDiario";
-import ProvaMarinai from "@/pages/ProvaMarinai";
 import Imprese from "@/pages/Imprese";
 
 
@@ -37,7 +35,6 @@ function Analytics() {
   const lastPage = useRef<string | undefined>(undefined);
   const { lang } = useLang();
   const isItalian = lang === "it";
-  const isTrial = /^\/(?:en\/)?prova(?:\/|$)/.test(path);
 
   useEffect(() => {
     try {
@@ -51,7 +48,7 @@ function Analytics() {
 
   useEffect(() => {
     const analyticsWindow = window as AnalyticsWindow;
-    analyticsWindow[disableKey] = preference !== "accepted" || isTrial;
+    analyticsWindow[disableKey] = preference !== "accepted";
     if (analyticsWindow[disableKey]) {
       lastPage.current = undefined;
       return;
@@ -85,7 +82,7 @@ function Analytics() {
       page_title: document.title,
     });
     lastPage.current = pageLocation;
-  }, [path, preference, isTrial]);
+  }, [path, preference]);
 
   function choose(choice: AnalyticsPreference) {
     if (choice === "declined") {
@@ -105,7 +102,7 @@ function Analytics() {
     setOpen(false);
   }
 
-  if (!ready || isTrial) return null;
+  if (!ready) return null;
 
   if (preference && !open) {
     return (
@@ -141,8 +138,6 @@ function Router() {
       <Route path="/come-funziona" component={ComeFunziona} />
       <Route path="/percorsi" component={ComeFunziona} />
       <Route path="/percorsi/:slug" component={Percorso} />
-      <Route path="/prova/diario-di-bordo" component={ProvaDiario} />
-      <Route path="/prova/i-marinai-del-tempo" component={ProvaMarinai} />
       <Route path="/ricerca" component={Ricerca} />
       <Route path="/guide/:slug" component={Guida} />
       <Route path="/imprese" component={Imprese} />

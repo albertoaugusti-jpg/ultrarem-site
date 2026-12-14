@@ -23,13 +23,7 @@ export const percorso = {
     "ctaT": "Hai ancora domande?",
     "ctaX": "Scrivici o parla con l'avatar: ti spieghiamo tutto, senza fretta.",
     "ctaL": "Scrivici",
-    "ctaL2": "Parla con l'avatar",
-    "startT": "Prova gratis un'ora del Diario di bordo.",
-    "startX": "Un'ora gratuita con il companion, senza impegno: capisci come funziona prima di decidere. Se poi acquisti, quanto hai raccontato non va perso.",
-    "startL": "Prova gratis un'ora",
-    "ctaMarinaiT": "Prenota il colloquio gratuito con lo psicologo.",
-    "ctaMarinaiX": "Un'ora gratuita di conoscenza, per decidere con calma se continuare: non è una seduta di supporto psicologico.",
-    "ctaMarinaiL": "Prenota il colloquio gratuito"
+    "ctaL2": "Parla con l'avatar"
   },
   "en": {
     "whyK": "What it is for",
@@ -53,13 +47,7 @@ export const percorso = {
     "ctaT": "Still have questions?",
     "ctaX": "Write to us or talk to the avatar: we will explain everything, without rushing.",
     "ctaL": "Write to us",
-    "ctaL2": "Talk to the avatar",
-    "startT": "Try a free hour of the Diario di bordo.",
-    "startX": "A free hour with the companion, no commitment: see how it works before deciding. If you then purchase, what you recounted is not lost.",
-    "startL": "Try a free hour",
-    "ctaMarinaiT": "Book the free consultation with the psychologist.",
-    "ctaMarinaiX": "A free get-to-know hour, so you can decide calmly whether to continue: it is not a psychological support session.",
-    "ctaMarinaiL": "Book the free consultation"
+    "ctaL2": "Talk to the avatar"
   },
   "fr": {
     "whyK": "À quoi cela sert",
@@ -83,13 +71,7 @@ export const percorso = {
     "ctaT": "Vous avez encore des questions ?",
     "ctaX": "Écrivez-nous ou parlez à l'avatar : nous vous expliquons tout, sans hâte.",
     "ctaL": "Écrivez-nous",
-    "ctaL2": "Parler à l'avatar",
-    "startT": "Essayez gratuitement une heure du Diario di bordo.",
-    "startX": "Une heure gratuite avec le companion, sans engagement : voyez comment ça fonctionne avant de décider. Si vous achetez ensuite, ce que vous avez raconté n'est pas perdu.",
-    "startL": "Essayez gratuitement une heure",
-    "ctaMarinaiT": "Réservez l'entretien gratuit avec le psychologue.",
-    "ctaMarinaiX": "Une heure gratuite pour faire connaissance, afin de décider calmement si vous souhaitez continuer : ce n'est pas une séance de soutien psychologique.",
-    "ctaMarinaiL": "Réservez l'entretien gratuit"
+    "ctaL2": "Parler à l'avatar"
   },
   "de": {
     "whyK": "Wozu es dient",
@@ -113,12 +95,6 @@ export const percorso = {
     "ctaT": "Noch Fragen?",
     "ctaX": "Schreibe uns oder sprich mit dem Avatar: Wir erklären dir alles, ohne Eile.",
     "ctaL": "Schreibe uns",
-    "ctaL2": "Mit dem Avatar sprechen",
-    "startT": "Probiere eine Stunde des Diario di bordo gratis.",
-    "startX": "Eine kostenlose Stunde mit dem Companion, unverbindlich: Sieh, wie es funktioniert, bevor du dich entscheidest. Kaufst du danach, geht das Erzählte nicht verloren.",
-    "startL": "Eine Stunde gratis probieren",
-    "ctaMarinaiT": "Buche das kostenlose Gespräch mit dem Psychologen.",
-    "ctaMarinaiX": "Eine kostenlose Kennenlernstunde, um in Ruhe zu entscheiden, ob du fortfährst: keine psychologische Unterstützungssitzung.",
-    "ctaMarinaiL": "Kostenloses Gespräch buchen"
+    "ctaL2": "Mit dem Avatar sprechen"
   }
 };

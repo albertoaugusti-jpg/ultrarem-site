@@ -59,11 +59,7 @@ export default function Percorso() {
 
       <GuideBox slugs={GUIDE_PER_PERCORSO[i] ?? []} />
 
-      {i === 0
-        ? <CtaBand title={t.startT} text={t.startX} a={{ href: "/prova/diario-di-bordo", label: t.startL }} b={{ href: "/il-progetto#avatar", label: t.ctaL2 }} />
-        : i === 1
-        ? <CtaBand title={t.ctaMarinaiT} text={t.ctaMarinaiX} a={{ href: "/prova/i-marinai-del-tempo", label: t.ctaMarinaiL }} b={{ href: "/il-progetto#avatar", label: t.ctaL2 }} />
-        : <CtaBand title={t.ctaT} text={t.ctaX} a={{ href: "/contatti", label: t.ctaL }} b={{ href: "/il-progetto#avatar", label: t.ctaL2 }} />}
+      <CtaBand title={t.ctaT} text={t.ctaX} a={{ href: "/contatti", label: t.ctaL }} b={{ href: "/il-progetto#avatar", label: t.ctaL2 }} />
     </Page>
   );
 }

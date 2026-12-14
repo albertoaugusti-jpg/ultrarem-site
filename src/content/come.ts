@@ -16,16 +16,8 @@ export const come = {
         "lead": "Il tuo diario personale, da scrivere parlando e da ritrovare facendo domande. Lo consulti soltanto tu, in chat o con una voce propria scelta da te.",
         "steps": [
           {
-            "t": "Prova un'ora gratis",
-            "p": "Un'ora gratuita con il companion, per capire come le domande del protocollo aiutano a ricordare. Non raccoglie né rilascia nulla: nessun diario consultabile, nessun quaderno PDF. Se poi acquisti, quanto hai raccontato non va perso."
-          },
-          {
-            "t": "Registrati",
-            "p": "Nome, email, telefono, anno di nascita (servizio riservato ai maggiorenni) e come ci hai conosciuto, per prenotare la prova."
-          },
-          {
             "t": "La creazione",
-            "p": "290 € comprendono dieci ore di raccolta (l'ora di prova, se l'hai fatta, conta già), quaderno PDF e dodici mesi di conservazione."
+            "p": "290 € comprendono dieci ore di raccolta, quaderno PDF e dodici mesi di conservazione."
           },
           {
             "t": "Raccogli i tuoi racconti",
@@ -47,8 +39,8 @@ export const come = {
             "p": "Parliamo della tua storia e del percorso che desideri."
           },
           {
-            "t": "Incontri lo psicologo, gratis",
-            "p": "Un'ora gratuita di conoscenza con il professionista, per decidere con calma se continuare: non è una seduta di supporto psicologico. Serve registrarsi; se poi scegli di proseguire, quell'ora è già la prima delle dieci previste."
+            "t": "Incontri lo psicologo",
+            "p": "Un primo colloquio di conoscenza con il professionista, per decidere con calma se continuare: non è una seduta di supporto psicologico."
           },
           {
             "t": "Interviste e riprese",
@@ -132,14 +124,6 @@ export const come = {
         "a": "Per il Diario, i primi dodici mesi sono compresi nei 290 €; dal secondo anno resta attivo solo con l’abbonamento di 20 €/mese, altrimenti viene chiuso (puoi esportarlo prima). Nei percorsi certificati si applicano canoni annuali indicativi dal secondo anno, distinti dai 20 €/mese del Diario."
       },
       {
-        "q": "Come funziona la prova gratuita?",
-        "a": "Il Diario di bordo offre un’ora gratuita con il companion, senza alcun rilascio: niente diario consultabile né quaderno PDF, serve solo a provare come funzionano le domande del protocollo. I marinai del tempo offrono un’ora gratuita di conoscenza con lo psicologo, per decidere con calma se continuare: non è una seduta di supporto psicologico. In entrambi i casi serve registrarsi, e se poi acquisti il percorso quanto hai raccontato non va perso: l’ora conta già tra quelle incluse."
-      },
-      {
-        "q": "Che cosa succede ai dati della prova se non acquisto?",
-        "a": "Per fare la prova ti registri con nome, email, telefono, anno di nascita e come ci hai conosciuto, dando un consenso obbligatorio alla conservazione di quanto racconti durante la prova. Se non acquisti, il racconto della prova viene cancellato dopo un periodo limitato; il tuo contatto resta solo se hai dato anche il consenso facoltativo a essere ricontattato."
-      },
-      {
         "q": "Come vengono trattati i contenuti mancanti e i racconti su altre persone?",
         "a": "Il sistema segnala quando manca un’informazione e quando collega o deduce, entro i contenuti autorizzati. I racconti che coinvolgono altre persone richiedono attenzione al loro consenso e alla loro riservatezza."
       },
@@ -167,16 +151,8 @@ export const come = {
         "lead": "Your personal diary, written by speaking and revisited through questions. Only you can consult it, through chat or a voice of its own that you choose.",
         "steps": [
           {
-            "t": "Try a free hour",
-            "p": "A free hour with the companion, to see how the protocol's questions help you recall. It gathers and releases nothing: no searchable diary, no PDF notebook. If you then purchase, what you recounted is not lost."
-          },
-          {
-            "t": "Register",
-            "p": "Name, email, phone, year of birth (adults only) and how you found us, to book the trial."
-          },
-          {
             "t": "Creation",
-            "p": "€290 includes ten hours of gathering (the trial hour, if you took it, already counts), a PDF notebook and twelve months of storage."
+            "p": "€290 includes ten hours of gathering, a PDF notebook and twelve months of storage."
           },
           {
             "t": "Gather your stories",
@@ -198,8 +174,8 @@ export const come = {
             "p": "We discuss your story and the path you want."
           },
           {
-            "t": "Meet the psychologist, free",
-            "p": "A free get-to-know hour with the professional, so you can decide calmly whether to continue: it is not a psychological support session. Registration is required; if you then choose to continue, that hour is already the first of the ten included."
+            "t": "Meet the psychologist",
+            "p": "A first get-to-know-you conversation with the professional, to decide calmly whether to continue: it is not a psychological support session."
           },
           {
             "t": "Interviews and filming",
@@ -283,14 +259,6 @@ export const come = {
         "a": "For the Diary, twelve months are included in €290; from year two it stays active only with the €20/month subscription, otherwise it is closed (you can export it first). Certified paths have indicative annual fees from year two, separate from the Diary’s €20/month."
       },
       {
-        "q": "How does the free trial work?",
-        "a": "The Diario di bordo offers a free hour with the companion, releasing nothing: no searchable diary, no PDF notebook, it only lets you try how the protocol's questions work. I marinai del tempo offer a free get-to-know hour with the psychologist, so you can decide calmly whether to continue: it is not a psychological support session. Both require registration, and if you then purchase the path, what you recounted is not lost: the hour already counts among those included."
-      },
-      {
-        "q": "What happens to the trial's data if I don't purchase?",
-        "a": "To take the trial you register with name, email, phone, year of birth and how you found us, giving mandatory consent to retain what you share during the trial. If you don't purchase, the trial's narrative is deleted after a limited period; your contact is kept only if you also gave optional consent to be recontacted."
-      },
-      {
         "q": "What about missing information and stories involving others?",
         "a": "The system discloses missing information and when it connects or infers, within authorised content. Stories involving other people require attention to their consent and privacy."
       },
@@ -318,16 +286,8 @@ export const come = {
         "lead": "Votre journal personnel, à écrire en parlant et à retrouver en posant des questions. Vous seul le consultez, par chat ou avec une voix propre que vous choisissez.",
         "steps": [
           {
-            "t": "Essayez une heure gratuite",
-            "p": "Une heure gratuite avec le companion, pour voir comment les questions du protocole aident à se souvenir. Elle ne recueille ni ne publie rien : aucun journal consultable, aucun cahier PDF. Si vous achetez ensuite, ce que vous avez raconté n'est pas perdu."
-          },
-          {
-            "t": "Inscrivez-vous",
-            "p": "Nom, e-mail, téléphone, année de naissance (service réservé aux majeurs) et comment vous nous avez connus, pour réserver l'essai."
-          },
-          {
             "t": "La création",
-            "p": "290 € pour dix heures de collecte (l'heure d'essai, si vous l'avez faite, compte déjà), un cahier PDF et douze mois de conservation."
+            "p": "290 € pour dix heures de collecte, un cahier PDF et douze mois de conservation."
           },
           {
             "t": "Recueillez vos récits",
@@ -349,8 +309,8 @@ export const come = {
             "p": "Nous parlons de votre histoire et du parcours souhaité."
           },
           {
-            "t": "Rencontrez le psychologue, gratuitement",
-            "p": "Une heure gratuite pour faire connaissance avec le professionnel, afin de décider calmement si vous souhaitez continuer : ce n'est pas une séance de soutien psychologique. Une inscription est nécessaire ; si vous choisissez ensuite de continuer, cette heure est déjà la première des dix prévues."
+            "t": "Rencontrez le psychologue",
+            "p": "Un premier entretien pour faire connaissance avec le professionnel, afin de décider calmement si vous souhaitez continuer : ce n'est pas une séance de soutien psychologique."
           },
           {
             "t": "Entretiens et prises de vue",
@@ -434,14 +394,6 @@ export const come = {
         "a": "Pour le Diario, douze mois sont inclus dans les 290 € ; à partir de la deuxième année, il reste actif seulement avec l'abonnement de 20 €/mois, sinon il est clôturé (vous pouvez l'exporter avant). Les parcours certifiés ont des frais annuels indicatifs dès la deuxième année, distincts des 20 €/mois du Diario."
       },
       {
-        "q": "Comment fonctionne l'essai gratuit ?",
-        "a": "Le Diario di bordo offre une heure gratuite avec le companion, sans rien publier : aucun journal consultable, aucun cahier PDF, elle sert seulement à essayer comment fonctionnent les questions du protocole. I marinai del tempo offrent une heure gratuite de connaissance avec le psychologue, pour décider calmement de continuer ou non : ce n'est pas une séance de soutien psychologique. Dans les deux cas, une inscription est nécessaire, et si vous achetez ensuite le parcours, ce que vous avez raconté n'est pas perdu : l'heure compte déjà parmi celles incluses."
-      },
-      {
-        "q": "Que deviennent les données de l'essai si je n'achète pas ?",
-        "a": "Pour faire l'essai, vous vous inscrivez avec nom, e-mail, téléphone, année de naissance et comment vous nous avez connus, en donnant un consentement obligatoire à la conservation de ce que vous racontez pendant l'essai. Si vous n'achetez pas, le récit de l'essai est supprimé après une période limitée ; votre contact n'est conservé que si vous avez aussi donné le consentement facultatif à être recontacté."
-      },
-      {
         "q": "Et les informations manquantes ou les récits concernant autrui ?",
         "a": "Le système signale les informations manquantes et les liens ou déductions, dans les contenus autorisés. Les récits concernant autrui demandent le respect de son consentement et de sa vie privée."
       },
@@ -469,16 +421,8 @@ export const come = {
         "lead": "Dein persönliches Tagebuch: durch Sprechen schreiben und durch Fragen wiederentdecken. Nur du kannst es abfragen, per Chat oder mit einer eigenen, von dir gewählten Stimme.",
         "steps": [
           {
-            "t": "Probiere eine Stunde gratis",
-            "p": "Eine kostenlose Stunde mit dem Companion, um zu sehen, wie die Fragen des Protokolls beim Erinnern helfen. Sie sammelt und veröffentlicht nichts: kein abfragbares Tagebuch, kein PDF-Heft. Kaufst du danach, geht das Erzählte nicht verloren."
-          },
-          {
-            "t": "Registriere dich",
-            "p": "Name, E-Mail, Telefon, Geburtsjahr (nur für Volljährige) und wie du uns gefunden hast, um die Probestunde zu buchen."
-          },
-          {
             "t": "Die Erstellung",
-            "p": "290 € umfassen zehn Stunden Sammlung (die Probestunde zählt, falls gemacht, schon dazu), ein PDF-Heft und zwölf Monate Aufbewahrung."
+            "p": "290 € umfassen zehn Stunden Sammlung, ein PDF-Heft und zwölf Monate Aufbewahrung."
           },
           {
             "t": "Sammle deine Erzählungen",
@@ -500,8 +444,8 @@ export const come = {
             "p": "Wir sprechen über deine Geschichte und den gewünschten Weg."
           },
           {
-            "t": "Lerne den Psychologen kennen, gratis",
-            "p": "Eine kostenlose Kennenlernstunde mit dem Fachmenschen, um in Ruhe zu entscheiden, ob du fortfährst: keine psychologische Unterstützungssitzung. Eine Registrierung ist nötig; entscheidest du dich fortzufahren, zählt diese Stunde schon als erste der zehn vorgesehenen."
+            "t": "Lerne den Psychologen kennen",
+            "p": "Ein erstes Kennenlerngespräch mit der Fachperson, um in Ruhe zu entscheiden, ob du fortfährst: keine psychologische Unterstützungssitzung."
           },
           {
             "t": "Interviews und Filmaufnahmen",
@@ -583,14 +527,6 @@ export const come = {
       {
         "q": "Was kostet die Aufbewahrung nach dem ersten Jahr?",
         "a": "Beim Diario sind zwölf Monate in 290 € enthalten; ab dem zweiten Jahr bleibt es nur mit dem Abonnement von 20 €/Monat aktiv, andernfalls wird es geschlossen (du kannst es vorher exportieren). Für zertifizierte Wege gelten jährliche Richtwerte ab dem zweiten Jahr, getrennt von den 20 €/Monat des Diario."
-      },
-      {
-        "q": "Wie funktioniert die kostenlose Probestunde?",
-        "a": "Das Diario di bordo bietet eine kostenlose Stunde mit dem Companion, ohne irgendetwas zu veröffentlichen: kein abfragbares Tagebuch, kein PDF-Heft, sie dient nur dazu, die Fragen des Protokolls auszuprobieren. Die Marinai del tempo bieten eine kostenlose Kennenlernstunde mit dem Psychologen, um in Ruhe zu entscheiden, ob man fortfährt: keine psychologische Unterstützungssitzung. In beiden Fällen ist eine Registrierung nötig, und kaufst du danach den Weg, geht das Erzählte nicht verloren: die Stunde zählt schon zu den enthaltenen."
-      },
-      {
-        "q": "Was passiert mit den Daten der Probestunde, wenn ich nicht kaufe?",
-        "a": "Für die Probestunde registrierst du dich mit Name, E-Mail, Telefon, Geburtsjahr und wie du uns gefunden hast, und gibst eine verpflichtende Einwilligung zur Aufbewahrung dessen, was du während der Probestunde erzählst. Kaufst du nicht, wird die Erzählung der Probestunde nach einer begrenzten Zeit gelöscht; dein Kontakt bleibt nur erhalten, wenn du auch die freiwillige Einwilligung zur erneuten Kontaktaufnahme gegeben hast."
       },
       {
         "q": "Was gilt bei fehlenden Informationen und Erzählungen über andere?",

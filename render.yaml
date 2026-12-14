@@ -46,10 +46,16 @@ services:
         destination: /percorsi/i-capitani-di-lungo-corso/
       - type: redirect
         source: /prova/diario-di-bordo
-        destination: /prova/diario-di-bordo/
+        destination: /contatti/
       - type: redirect
         source: /prova/i-marinai-del-tempo
-        destination: /prova/i-marinai-del-tempo/
+        destination: /contatti/
+      - type: redirect
+        source: /prova/diario-di-bordo/
+        destination: /contatti/
+      - type: redirect
+        source: /prova/i-marinai-del-tempo/
+        destination: /contatti/
       - type: redirect
         source: /imprese
         destination: /imprese/

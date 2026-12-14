@@ -9,7 +9,7 @@ export interface FoundersContent {
   methodK: string;
   partnersK: string; partnersT: string;
   qbtK: string; qbtP: string; socK: string;
-  ctaT: string; ctaX: string; ctaA: string; ctaB: string;
+  ctaT: string; ctaX: string; ctaA: string;
 }
 
 export const founders: Record<Lang, FoundersContent> = {
@@ -26,7 +26,7 @@ export const founders: Record<Lang, FoundersContent> = {
     methodK: "Il metodo",
     partnersK: "Partner", partnersT: "Chi ci affianca.",
     qbtK: "Fornitore tecnologico", qbtP: "Realizza la parte tecnica, avatar compreso. È un fornitore tecnologico di UltraRem.", socK: "In definizione",
-    ctaT: "Vuoi conoscerci di persona?", ctaX: "Scrivici: ti rispondiamo noi, e se vuoi ci vediamo a Milano o a Genova.", ctaA: "Scrivici", ctaB: "Prova gratis un'ora",
+    ctaT: "Vuoi conoscerci di persona?", ctaX: "Scrivici: ti rispondiamo noi, e se vuoi ci vediamo a Milano o a Genova.", ctaA: "Scrivici",
   },
   en: {
     k: "Founders", titleA: "Who has put their name ", titleB: "on UltraRem.",
@@ -41,7 +41,7 @@ export const founders: Record<Lang, FoundersContent> = {
     methodK: "The method",
     partnersK: "Partners", partnersT: "Who stands beside us.",
     qbtK: "Technology supplier", qbtP: "Builds the technical side, avatar included. It is a technology supplier of UltraRem.", socK: "Being defined",
-    ctaT: "Would you like to meet us in person?", ctaX: "Write to us: we answer ourselves, and if you wish we can meet in Milan or Genoa.", ctaA: "Write to us", ctaB: "Try a free hour",
+    ctaT: "Would you like to meet us in person?", ctaX: "Write to us: we answer ourselves, and if you wish we can meet in Milan or Genoa.", ctaA: "Write to us",
   },
   fr: {
     k: "Founders", titleA: "Qui a mis son nom ", titleB: "sur UltraRem.",
@@ -56,7 +56,7 @@ export const founders: Record<Lang, FoundersContent> = {
     methodK: "La méthode",
     partnersK: "Partenaires", partnersT: "Ceux qui nous accompagnent.",
     qbtK: "Fournisseur technologique", qbtP: "Réalise la partie technique, avatar compris. C'est un fournisseur technologique d'UltraRem.", socK: "En cours de définition",
-    ctaT: "Vous voulez nous rencontrer ?", ctaX: "Écrivez-nous : nous répondons nous-mêmes, et si vous le souhaitez nous nous voyons à Milan ou à Gênes.", ctaA: "Écrivez-nous", ctaB: "Essayez gratuitement une heure",
+    ctaT: "Vous voulez nous rencontrer ?", ctaX: "Écrivez-nous : nous répondons nous-mêmes, et si vous le souhaitez nous nous voyons à Milan ou à Gênes.", ctaA: "Écrivez-nous",
   },
   de: {
     k: "Founder", titleA: "Wer seinen Namen ", titleB: "auf UltraRem gesetzt hat.",
@@ -71,6 +71,6 @@ export const founders: Record<Lang, FoundersContent> = {
     methodK: "Die Methode",
     partnersK: "Partner", partnersT: "Wer uns zur Seite steht.",
     qbtK: "Technologielieferant", qbtP: "Baut die technische Seite, Avatar inbegriffen. Es ist ein Technologielieferant von UltraRem.", socK: "In Klärung",
-    ctaT: "Möchtest du uns persönlich kennenlernen?", ctaX: "Schreibe uns: Wir antworten selbst, und wenn du möchtest, treffen wir uns in Mailand oder Genua.", ctaA: "Schreibe uns", ctaB: "Eine Stunde gratis probieren",
+    ctaT: "Möchtest du uns persönlich kennenlernen?", ctaX: "Schreibe uns: Wir antworten selbst, und wenn du möchtest, treffen wir uns in Mailand oder Genua.", ctaA: "Schreibe uns",
   },
 };
