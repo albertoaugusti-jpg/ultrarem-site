@@ -28,7 +28,7 @@ export default function Imprese() {
                 <a href="#soluzioni" style={{ textDecoration: "none" }}><span style={btn("transparent", "#fff", "2px solid #fff")}>{c.hero.cta2}</span></a>
               </div>
             </div>
-            <Photo name="riempitivo3" ar="4 / 3" alt="Ufficio con libreria e vista notturna sulla città" />
+            <Photo name="imprese-fondatore" ar="16 / 9" alt="Il fondatore di un'azienda metalmeccanica nel suo stabilimento" />
           </div>
         </Wrap>
       </section>
