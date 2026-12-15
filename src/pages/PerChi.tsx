@@ -63,7 +63,7 @@ export default function PerChi() {
         </Prose>
       </Sec>
 
-      <CtaBand title="Parti dal gradino che senti più tuo." text="Il Diario si crea con 290 €: dieci ore di raccolta, PDF e dodici mesi di conservazione. La consultazione è separata, a 20 €/mese. Per costruire un’autobiografia con lo psicologo e condividerla, scegli i percorsi certificati." a={{ href: "/come-funziona", label: "Vedi i percorsi" }} b={{ href: "/contatti", label: "Scrivici" }} />
+      <CtaBand title="Parti dal gradino che senti più tuo." text="Il Diario si crea con dieci ore di raccolta, PDF e dodici mesi di conservazione. La consultazione è separata e richiede un abbonamento mensile. Per costruire un’autobiografia con lo psicologo e condividerla, scegli i percorsi certificati." a={{ href: "/come-funziona", label: "Vedi i percorsi" }} b={{ href: "/contatti", label: "Scrivici" }} />
     </Page>
   );
 }

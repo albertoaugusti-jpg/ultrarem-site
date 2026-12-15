@@ -11,30 +11,28 @@ export const en: HomeContent = {
   "ladder": {
     "kicker": "The paths",
     "title": "A ladder of three steps, named after seafaring.",
-    "intro": "Three ways to tell your story, with names inspired by seafaring. Moving from the Diario to the Marinai deducts the initial €290. Moving from the Marinai to the Capitani deducts the price already paid for the Marinai.",
+    "intro": "Three ways to tell your story, with names inspired by seafaring. Moving from the Diario to the Marinai, whatever you've already spent on the Diario is deducted; moving from the Marinai to the Capitani, the same applies to what you've already paid for the Marinai.",
     "steps": [
       {
         "tag": "Step 1 · personal · adults only",
         "name": "Diario di bordo",
-        "price": "€290",
         "sub": "Diary creation · consultation separate",
         "img": "nave-diario",
         "lead": "Your personal diary, written by speaking and revisited through questions. Only you can consult it, through chat or a voice of its own that you choose.",
         "tone": "light",
         "items": [
-          "Diary creation: €290, the first ten hours of gathering, a PDF notebook and twelve months of storage",
-          "Consultation: €20/month, one hour of voice conversation each month and written chat with a generous usage limit",
-          "Additional gathering: €200 for ten more hours",
+          "Diary creation: the first ten hours of gathering, a PDF notebook and twelve months of storage",
+          "Consultation (separate from creation): one hour of voice conversation each month and written chat with a generous usage limit",
+          "Additional gathering: ten more hours, whenever you like",
           "One user, one diary: only its adult owner can consult it",
           "A selectable voice of the Diary’s own; no avatar and no cloning of your voice"
         ],
-        "note": "Gathering and consultation are separate. €290 does not include ongoing consultation. The first twelve months of storage are included in the €290; from the second year the Diary stays active only with the €20/month subscription, otherwise it is closed (you can export it first)."
+        "note": "Gathering and consultation are separate: creation does not include ongoing consultation. The first twelve months of storage are included in the creation; from the second year the Diary stays active only with the consultation subscription, otherwise it is closed (you can export it first)."
       },
       {
         "tag": "Step 2 · certified path",
         "name": "I marinai del tempo",
-        "price": "€3,800",
-        "sub": "From the Diario: the initial €290 is deducted",
+        "sub": "From the Diario: whatever you've already spent is deducted",
         "img": "nave-marinai",
         "lead": "Your autobiography, reviewed and approved by you, with a psychologist’s guidance. Explore it through a simple avatar and share it with the people you choose.",
         "tone": "dark",
@@ -49,8 +47,7 @@ export const en: HomeContent = {
       {
         "tag": "Step 3 · complete certified path",
         "name": "I Capitani di lungo corso",
-        "price": "€9,800",
-        "sub": "From the Marinai: the price paid for the Marinai is deducted",
+        "sub": "From the Marinai: whatever you've already paid is deducted",
         "img": "nave-capitani",
         "lead": "An autobiography you approve, with more time to explore your story, studio filming and an avatar. Three-dimensional rendering on request.",
         "tone": "red",
@@ -64,7 +61,7 @@ export const en: HomeContent = {
         "note": "The companion supports gathering and is removed when the work is complete. The interactive autobiography remains. First year of custody included."
       }
     ],
-    "fee": "Certified paths only: indicative annual custody fees from year two are approximately €150 for the Marinai, €300 for the Capitani and €550 with three-dimensional rendering. These are separate from the Diary’s €20/month consultation subscription. Final amounts remain to be confirmed."
+    "fee": "Certified paths only: from year two an annual custody fee applies, varying between paths and separate from the Diary's consultation subscription. It is set together, based on the path you choose."
   },
   "research": {
     "kicker": "Research",

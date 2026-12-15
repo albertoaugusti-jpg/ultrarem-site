@@ -10,30 +10,28 @@ export const cover = {
 export const ladder = {
   "kicker": "I percorsi",
   "title": "Una scala di tre gradini, con i nomi della navigazione.",
-  "intro": "Tre modi di raccontarti, con i nomi della navigazione. Se passi dal Diario ai Marinai, vengono scalati i 290 € iniziali. Se passi dai Marinai ai Capitani, viene scalato il prezzo già pagato per i Marinai.",
+  "intro": "Tre modi di raccontarti, con i nomi della navigazione. Se passi dal Diario ai Marinai, quanto hai già speso per il Diario ti viene scalato; se passi dai Marinai ai Capitani, vale lo stesso per quanto hai già pagato per i Marinai.",
   "steps": [
     {
       "tag": "Gradino 1 · personale · maggiorenni",
       "name": "Diario di bordo",
-      "price": "290 €",
       "sub": "Creazione del Diario · consultazione separata",
       "img": "nave-diario",
       "lead": "Il tuo diario personale, da scrivere parlando e da ritrovare facendo domande. Lo consulti soltanto tu, in chat o con una voce propria scelta da te.",
       "tone": "light",
       "items": [
-        "Creazione del Diario: 290 €, prime dieci ore di raccolta, quaderno PDF e dodici mesi di conservazione",
-        "Consultazione: 20 €/mese, un’ora mensile di conversazione vocale e chat scritta con un limite di utilizzo ampio",
-        "Raccolta aggiuntiva: 200 € per altre dieci ore",
+        "Creazione del Diario: prime dieci ore di raccolta, quaderno PDF e dodici mesi di conservazione",
+        "Consultazione (separata dalla creazione): un’ora mensile di conversazione vocale e chat scritta con un limite di utilizzo ampio",
+        "Raccolta aggiuntiva: altre dieci ore, quando vuoi",
         "Un utente, un diario: lo consulta soltanto il titolare maggiorenne",
         "Voce propria del Diario, selezionabile; nessun avatar e nessuna clonazione della tua voce"
       ],
-      "note": "Raccolta e consultazione sono distinte. I 290 € non includono la consultazione continuativa. I primi dodici mesi di conservazione sono compresi nei 290 €; dal secondo anno il Diario resta attivo solo con l’abbonamento di 20 €/mese, altrimenti viene chiuso (puoi comunque esportarlo prima)."
+      "note": "Raccolta e consultazione sono distinte: la creazione non include la consultazione continuativa. I primi dodici mesi di conservazione sono compresi nella creazione; dal secondo anno il Diario resta attivo solo con l’abbonamento di consultazione, altrimenti viene chiuso (puoi comunque esportarlo prima)."
     },
     {
       "tag": "Gradino 2 · percorso certificato",
       "name": "I marinai del tempo",
-      "price": "3.800 €",
-      "sub": "Dal Diario: si scalano i 290 € iniziali",
+      "sub": "Dal Diario: quanto hai già speso ti viene scalato",
       "img": "nave-marinai",
       "lead": "La tua autobiografia, riletta e approvata da te, con la guida dello psicologo. La consulti attraverso un avatar semplice e la condividi con chi scegli.",
       "tone": "dark",
@@ -48,8 +46,7 @@ export const ladder = {
     {
       "tag": "Gradino 3 · percorso certificato completo",
       "name": "I Capitani di lungo corso",
-      "price": "9.800 €",
-      "sub": "Dai Marinai: si scala il prezzo pagato per i Marinai",
+      "sub": "Dai Marinai: quanto hai già pagato ti viene scalato",
       "img": "nave-capitani",
       "lead": "Un’autobiografia approvata da te, con più tempo per approfondire la tua storia, riprese in studio e avatar. Elaborazione tridimensionale su richiesta.",
       "tone": "red",
@@ -63,7 +60,7 @@ export const ladder = {
       "note": "Il companion accompagna la raccolta e viene rimosso alla conclusione. Rimane l’autobiografia interattiva. Primo anno di custodia compreso."
     }
   ],
-  "fee": "Solo percorsi certificati: dal secondo anno, canoni annuali indicativi di custodia di circa 150 € per i Marinai, 300 € per i Capitani e 550 € con elaborazione tridimensionale. Sono distinti dai 20 €/mese di consultazione del Diario. Gli importi definitivi restano da confermare."
+  "fee": "Solo percorsi certificati: dal secondo anno è previsto un canone annuale di custodia, variabile tra i percorsi e distinto dall’abbonamento di consultazione del Diario. Si stabilisce insieme in base al percorso scelto."
 };
 
 export const research = {

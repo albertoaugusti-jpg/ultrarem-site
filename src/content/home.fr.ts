@@ -11,30 +11,28 @@ export const fr: HomeContent = {
   "ladder": {
     "kicker": "Les parcours",
     "title": "Une échelle de trois échelons, avec les noms de la navigation.",
-    "intro": "Trois façons de vous raconter, aux noms inspirés de la navigation. Du Diario aux Marinai, les 290 € initiaux sont déduits. Des Marinai aux Capitani, le prix déjà payé pour les Marinai est déduit.",
+    "intro": "Trois façons de vous raconter, aux noms inspirés de la navigation. Du Diario aux Marinai, ce que vous avez déjà dépensé est déduit ; des Marinai aux Capitani, il en va de même pour ce que vous avez déjà payé pour les Marinai.",
     "steps": [
       {
         "tag": "Échelon 1 · personnel · adultes",
         "name": "Diario di bordo",
-        "price": "290 €",
         "sub": "Création du Diario · consultation séparée",
         "img": "nave-diario",
         "lead": "Votre journal personnel, à écrire en parlant et à retrouver en posant des questions. Vous seul le consultez, par chat ou avec une voix propre que vous choisissez.",
         "tone": "light",
         "items": [
-          "Création du Diario : 290 €, dix premières heures de collecte, cahier PDF et douze mois de conservation",
-          "Consultation : 20 €/mois, une heure mensuelle de conversation vocale et chat écrit avec une limite d’utilisation généreuse",
-          "Collecte supplémentaire : 200 € pour dix heures",
+          "Création du Diario : dix premières heures de collecte, cahier PDF et douze mois de conservation",
+          "Consultation (distincte de la création) : une heure mensuelle de conversation vocale et chat écrit avec une limite d’utilisation généreuse",
+          "Collecte supplémentaire : dix heures de plus, quand vous le souhaitez",
           "Un utilisateur, un journal : seul son titulaire majeur peut le consulter",
           "Voix propre du Diario, sélectionnable ; aucun avatar ni clonage de votre voix"
         ],
-        "note": "Collecte et consultation sont distinctes. Les 290 € ne comprennent pas la consultation continue. Les douze premiers mois de conservation sont compris dans les 290 € ; à partir de la deuxième année, le Diario reste actif seulement avec l'abonnement de 20 €/mois, sinon il est clôturé (vous pouvez l'exporter avant)."
+        "note": "Collecte et consultation sont distinctes : la création ne comprend pas la consultation continue. Les douze premiers mois de conservation sont compris dans la création ; à partir de la deuxième année, le Diario reste actif seulement avec l'abonnement de consultation, sinon il est clôturé (vous pouvez l'exporter avant)."
       },
       {
         "tag": "Échelon 2 · parcours certifié",
         "name": "I marinai del tempo",
-        "price": "3 800 €",
-        "sub": "Depuis le Diario : déduction des 290 € initiaux",
+        "sub": "Depuis le Diario : déduction de ce que vous avez déjà dépensé",
         "img": "nave-marinai",
         "lead": "Votre autobiographie, relue et approuvée par vous, avec un psychologue. Consultez-la à travers un avatar simple et partagez-la avec les personnes de votre choix.",
         "tone": "dark",
@@ -49,8 +47,7 @@ export const fr: HomeContent = {
       {
         "tag": "Échelon 3 · parcours certifié complet",
         "name": "I Capitani di lungo corso",
-        "price": "9 800 €",
-        "sub": "Depuis les Marinai : déduction du prix payé pour les Marinai",
+        "sub": "Depuis les Marinai : déduction de ce que vous avez déjà payé",
         "img": "nave-capitani",
         "lead": "Une autobiographie approuvée par vous, davantage de temps pour approfondir votre histoire, des prises de vue en studio et un avatar. Modélisation tridimensionnelle sur demande.",
         "tone": "red",
@@ -64,7 +61,7 @@ export const fr: HomeContent = {
         "note": "Le companion accompagne la collecte et est retiré à la fin du parcours. L’autobiographie interactive demeure. Première année de conservation comprise."
       }
     ],
-    "fee": "Parcours certifiés uniquement : à partir de la deuxième année, frais annuels indicatifs de conservation d’environ 150 € pour les Marinai, 300 € pour les Capitani et 550 € avec modélisation tridimensionnelle. Ils sont distincts de la consultation du Diario à 20 €/mois. Les montants définitifs restent à confirmer."
+    "fee": "Parcours certifiés uniquement : à partir de la deuxième année, des frais annuels de conservation s'appliquent, variables selon le parcours et distincts de l'abonnement de consultation du Diario. Ils sont fixés ensemble, selon le parcours choisi."
   },
   "research": {
     "kicker": "Recherche",

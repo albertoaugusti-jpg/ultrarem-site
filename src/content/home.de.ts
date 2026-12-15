@@ -11,30 +11,28 @@ export const de: HomeContent = {
   "ladder": {
     "kicker": "Die Wege",
     "title": "Eine Leiter mit drei Stufen, mit den Namen der Seefahrt.",
-    "intro": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt. Beim Wechsel vom Diario zu den Marinai werden die anfänglichen 290 € angerechnet. Von den Marinai zu den Capitani wird der für die Marinai gezahlte Preis angerechnet.",
+    "intro": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt. Beim Wechsel vom Diario zu den Marinai wird angerechnet, was du bereits für das Diario ausgegeben hast; von den Marinai zu den Capitani gilt dasselbe für das, was du bereits für die Marinai bezahlt hast.",
     "steps": [
       {
         "tag": "Stufe 1 · persönlich · ab 18 Jahren",
         "name": "Diario di bordo",
-        "price": "290 €",
         "sub": "Erstellung des Diario · Abfrage gesondert",
         "img": "nave-diario",
         "lead": "Dein persönliches Tagebuch: durch Sprechen schreiben und durch Fragen wiederentdecken. Nur du kannst es abfragen, per Chat oder mit einer eigenen, von dir gewählten Stimme.",
         "tone": "light",
         "items": [
-          "Erstellung des Diario: 290 €, die ersten zehn Stunden Sammlung, PDF-Heft und zwölf Monate Aufbewahrung",
-          "Abfrage: 20 €/Monat, eine Stunde Sprachgespräch monatlich und schriftlicher Chat mit großzügiger Nutzungsgrenze",
-          "Weitere Sammlung: 200 € für zehn Stunden",
+          "Erstellung des Diario: die ersten zehn Stunden Sammlung, PDF-Heft und zwölf Monate Aufbewahrung",
+          "Abfrage (gesondert von der Erstellung): eine Stunde Sprachgespräch monatlich und schriftlicher Chat mit großzügiger Nutzungsgrenze",
+          "Weitere Sammlung: zehn weitere Stunden, wann immer du willst",
           "Ein Nutzer, ein Tagebuch: nur der volljährige Inhaber kann es abfragen",
           "Eigene, wählbare Stimme des Diario; kein Avatar und kein Klonen deiner Stimme"
         ],
-        "note": "Sammlung und Abfrage sind getrennt. Die 290 € umfassen keine laufende Abfrage. Die ersten zwölf Monate Aufbewahrung sind in den 290 € enthalten; ab dem zweiten Jahr bleibt das Diario nur mit dem Abonnement von 20 €/Monat aktiv, andernfalls wird es geschlossen (du kannst es vorher exportieren)."
+        "note": "Sammlung und Abfrage sind getrennt: die Erstellung umfasst keine laufende Abfrage. Die ersten zwölf Monate Aufbewahrung sind in der Erstellung enthalten; ab dem zweiten Jahr bleibt das Diario nur mit dem Abfrage-Abonnement aktiv, andernfalls wird es geschlossen (du kannst es vorher exportieren)."
       },
       {
         "tag": "Stufe 2 · zertifizierter Weg",
         "name": "I marinai del tempo",
-        "price": "3.800 €",
-        "sub": "Vom Diario: Anrechnung der anfänglichen 290 €",
+        "sub": "Vom Diario: Anrechnung dessen, was du bereits ausgegeben hast",
         "img": "nave-marinai",
         "lead": "Deine Autobiografie, von dir geprüft und freigegeben, mit psychologischer Begleitung. Du erkundest sie über einen einfachen Avatar und teilst sie mit ausgewählten Menschen.",
         "tone": "dark",
@@ -49,8 +47,7 @@ export const de: HomeContent = {
       {
         "tag": "Stufe 3 · vollständiger zertifizierter Weg",
         "name": "I Capitani di lungo corso",
-        "price": "9.800 €",
-        "sub": "Von den Marinai: Anrechnung des für die Marinai gezahlten Preises",
+        "sub": "Von den Marinai: Anrechnung dessen, was du bereits bezahlt hast",
         "img": "nave-capitani",
         "lead": "Eine von dir freigegebene Autobiografie, mit mehr Zeit für deine Geschichte, Studioaufnahmen und Avatar. Dreidimensionale Ausarbeitung auf Anfrage.",
         "tone": "red",
@@ -64,7 +61,7 @@ export const de: HomeContent = {
         "note": "Der Companion begleitet die Sammlung und wird nach Abschluss entfernt. Die interaktive Autobiografie bleibt. Erstes Jahr Aufbewahrung enthalten."
       }
     ],
-    "fee": "Nur zertifizierte Wege: ab dem zweiten Jahr gelten jährliche Richtwerte für die Aufbewahrung von etwa 150 € für die Marinai, 300 € für die Capitani und 550 € mit dreidimensionaler Ausarbeitung. Sie sind vom Abfrage-Abonnement des Diario für 20 €/Monat getrennt. Die endgültigen Beträge sind noch zu bestätigen."
+    "fee": "Nur zertifizierte Wege: ab dem zweiten Jahr gilt eine jährliche Aufbewahrungsgebühr, die je nach Weg variiert und vom Abfrage-Abonnement des Diario getrennt ist. Sie wird gemeinsam festgelegt, je nach gewähltem Weg."
   },
   "research": {
     "kicker": "Forschung",

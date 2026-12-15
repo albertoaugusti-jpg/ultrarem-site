@@ -6,7 +6,7 @@ export const come = {
     "titleA": "Una scala di tre gradini, ",
     "titleB": "con i nomi della navigazione.",
     "stepsK": "I tre gradini",
-    "stepsT": "Che cosa ottieni, e a che prezzo.",
+    "stepsT": "Che cosa ottieni, gradino per gradino.",
     "tripK": "Il percorso",
     "tripT": "Come funziona, passo per passo.",
     "flows": [
@@ -17,15 +17,15 @@ export const come = {
         "steps": [
           {
             "t": "La creazione",
-            "p": "290 € comprendono dieci ore di raccolta, quaderno PDF e dodici mesi di conservazione."
+            "p": "La creazione comprende dieci ore di raccolta, quaderno PDF e dodici mesi di conservazione."
           },
           {
             "t": "Raccogli i tuoi racconti",
-            "p": "L’assistente digitale guida la raccolta di ricordi, pensieri e idee, senza psicologo. Altre dieci ore costano 200 €."
+            "p": "L’assistente digitale guida la raccolta di ricordi, pensieri e idee, senza psicologo. Puoi aggiungere altre dieci ore di raccolta quando vuoi."
           },
           {
             "t": "Ritrovali facendo domande",
-            "p": "La consultazione è distinta: 20 €/mese per un’ora vocale mensile e chat con un limite di utilizzo ampio. Il Diario usa una voce propria scelta da te."
+            "p": "La consultazione è distinta e richiede un abbonamento mensile: un’ora vocale al mese e chat con un limite di utilizzo ampio. Il Diario usa una voce propria scelta da te."
           }
         ]
       },
@@ -83,17 +83,17 @@ export const come = {
     "whyK": "Perché dura tanto",
     "whyT": "Il tempo non è un costo, è il metodo.",
     "why1": "Il tempo dà spazio ai ricordi, alle correzioni e ai dettagli che fanno tua una storia. Nei Marinai sono previste dieci ore con lo psicologo e dieci con il companion; nei Capitani trenta e trenta. Il risultato è il racconto che riconosci e approvi.",
-    "why2": "Tre modi di raccontarti, con i nomi della navigazione. Se passi dal Diario ai Marinai, vengono scalati i 290 € iniziali. Se passi dai Marinai ai Capitani, viene scalato il prezzo già pagato per i Marinai.",
+    "why2": "Tre modi di raccontarti, con i nomi della navigazione. Se passi dal Diario ai Marinai, quanto hai già speso per il Diario ti viene scalato; se passi dai Marinai ai Capitani, vale lo stesso per quanto hai già pagato per i Marinai.",
     "faqK": "Domande",
     "faqT": "Le cose che ci chiedono sempre.",
     "faq": [
       {
-        "q": "Che cosa comprende la creazione del Diario a 290 €?",
-        "a": "I 290 € comprendono le prime dieci ore di raccolta, il quaderno PDF e dodici mesi di conservazione. La consultazione continuativa è separata: 20 €/mese."
+        "q": "Che cosa comprende la creazione del Diario?",
+        "a": "La creazione comprende le prime dieci ore di raccolta, il quaderno PDF e dodici mesi di conservazione. La consultazione continuativa è separata e richiede un abbonamento a parte."
       },
       {
         "q": "Che differenza c’è tra raccolta e consultazione?",
-        "a": "La raccolta aggiunge racconti: le prime dieci ore sono incluse nella creazione, altre dieci costano 200 €. La consultazione permette di fare domande ai contenuti già raccolti: 20 €/mese per un’ora mensile di conversazione vocale e chat scritta con un limite di utilizzo ampio."
+        "a": "La raccolta aggiunge racconti: le prime dieci ore sono incluse nella creazione, e puoi aggiungerne altre dieci quando vuoi. La consultazione permette di fare domande ai contenuti già raccolti, con un abbonamento mensile che comprende un’ora di conversazione vocale e chat scritta con un limite di utilizzo ampio."
       },
       {
         "q": "Chi può usare e consultare il Diario?",
@@ -109,7 +109,7 @@ export const come = {
       },
       {
         "q": "Posso fermarmi al Diario o passare a un altro percorso?",
-        "a": "Sì, il Diario ha valore anche da solo. Dal Diario ai Marinai si scalano i 290 € iniziali; dai Marinai ai Capitani si scala il prezzo pagato per i Marinai. Abbonamenti e raccolte aggiuntive del Diario non rientrano nello sconto."
+        "a": "Sì, il Diario ha valore anche da solo. Dal Diario ai Marinai ti viene scalato quanto hai già speso per il Diario; dai Marinai ai Capitani vale lo stesso per quanto hai già pagato per i Marinai. Abbonamenti e raccolte aggiuntive del Diario non rientrano nello sconto."
       },
       {
         "q": "Che cosa rimane alla fine di un percorso certificato?",
@@ -121,7 +121,7 @@ export const come = {
       },
       {
         "q": "Quanto costa la conservazione dopo il primo anno?",
-        "a": "Per il Diario, i primi dodici mesi sono compresi nei 290 €; dal secondo anno resta attivo solo con l’abbonamento di 20 €/mese, altrimenti viene chiuso (puoi esportarlo prima). Nei percorsi certificati si applicano canoni annuali indicativi dal secondo anno, distinti dai 20 €/mese del Diario."
+        "a": "Per il Diario, i primi dodici mesi sono compresi nella creazione; dal secondo anno resta attivo solo con l’abbonamento alla consultazione, altrimenti viene chiuso (puoi esportarlo prima). Nei percorsi certificati si applica dal secondo anno un canone annuale di custodia, distinto dall’abbonamento di consultazione del Diario: lo stabiliamo insieme in base al percorso scelto."
       },
       {
         "q": "Come vengono trattati i contenuti mancanti e i racconti su altre persone?",
@@ -141,7 +141,7 @@ export const come = {
     "titleA": "A ladder of three steps, ",
     "titleB": "named after seafaring.",
     "stepsK": "The three steps",
-    "stepsT": "What you get, and at what price.",
+    "stepsT": "What you get, step by step.",
     "tripK": "The journey",
     "tripT": "How it works, step by step.",
     "flows": [
@@ -152,15 +152,15 @@ export const come = {
         "steps": [
           {
             "t": "Creation",
-            "p": "€290 includes ten hours of gathering, a PDF notebook and twelve months of storage."
+            "p": "Creation includes ten hours of gathering, a PDF notebook and twelve months of storage."
           },
           {
             "t": "Gather your stories",
-            "p": "The digital assistant guides memories, thoughts and ideas without a psychologist. Ten more gathering hours cost €200."
+            "p": "The digital assistant guides memories, thoughts and ideas without a psychologist. You can add ten more gathering hours whenever you like."
           },
           {
             "t": "Revisit them through questions",
-            "p": "Consultation is separate: €20/month for one voice hour each month and chat with a generous usage limit. You choose the Diary’s own voice."
+            "p": "Consultation is separate and runs on a monthly subscription: one voice hour each month and chat with a generous usage limit. You choose the Diary’s own voice."
           }
         ]
       },
@@ -218,17 +218,17 @@ export const come = {
     "whyK": "Why it takes so long",
     "whyT": "Time is not a cost, it is the method.",
     "why1": "Time makes room for memories, corrections and the details that make a story yours. The Marinai include ten hours with the psychologist and ten with the companion; the Capitani include thirty of each. The result is the narrative you recognise and approve.",
-    "why2": "Three ways to tell your story, with names inspired by seafaring. Moving from the Diario to the Marinai deducts the initial €290. Moving from the Marinai to the Capitani deducts the price already paid for the Marinai.",
+    "why2": "Three ways to tell your story, with names inspired by seafaring. Moving from the Diario to the Marinai deducts what you already spent on the Diario; moving from the Marinai to the Capitani deducts what you already paid for the Marinai.",
     "faqK": "Questions",
     "faqT": "The things we are always asked.",
     "faq": [
       {
-        "q": "What does the €290 Diary creation include?",
-        "a": "€290 includes the first ten hours of gathering, a PDF notebook and twelve months of storage. Ongoing consultation is separate at €20/month."
+        "q": "What does the Diary creation include?",
+        "a": "Creation includes the first ten hours of gathering, a PDF notebook and twelve months of storage. Ongoing consultation is separate and requires its own subscription."
       },
       {
         "q": "How do gathering and consultation differ?",
-        "a": "Gathering adds stories: the first ten hours are included in creation; ten more cost €200. Consultation lets you question existing material: €20/month for one hour of voice conversation each month and written chat with a generous usage limit."
+        "a": "Gathering adds stories: the first ten hours are included in creation, and you can add ten more whenever you like. Consultation lets you question existing material, through a monthly subscription that includes one hour of voice conversation each month and written chat with a generous usage limit."
       },
       {
         "q": "Who can use and consult the Diary?",
@@ -244,7 +244,7 @@ export const come = {
       },
       {
         "q": "Can I stay with the Diary or move to another path?",
-        "a": "Yes, the Diary has value on its own. Moving to the Marinai deducts the initial €290; moving from the Marinai to the Capitani deducts the price paid for the Marinai. Diary subscriptions and additional gathering are not included in the deduction."
+        "a": "Yes, the Diary has value on its own. Moving to the Marinai deducts what you already spent on the Diary; moving from the Marinai to the Capitani deducts what you already paid for the Marinai. Diary subscriptions and additional gathering are not included in the deduction."
       },
       {
         "q": "What remains after a certified path?",
@@ -256,7 +256,7 @@ export const come = {
       },
       {
         "q": "What does storage cost after the first year?",
-        "a": "For the Diary, twelve months are included in €290; from year two it stays active only with the €20/month subscription, otherwise it is closed (you can export it first). Certified paths have indicative annual fees from year two, separate from the Diary’s €20/month."
+        "a": "For the Diary, twelve months are included in creation; from year two it stays active only with the consultation subscription, otherwise it is closed (you can export it first). Certified paths carry an annual custody fee from year two, separate from the Diary’s consultation subscription: we agree it together based on the path you choose."
       },
       {
         "q": "What about missing information and stories involving others?",
@@ -276,7 +276,7 @@ export const come = {
     "titleA": "Une échelle de trois échelons, ",
     "titleB": "avec les noms de la navigation.",
     "stepsK": "Les trois échelons",
-    "stepsT": "Ce que vous obtenez, et à quel prix.",
+    "stepsT": "Ce que vous obtenez, étape par étape.",
     "tripK": "Le parcours",
     "tripT": "Comment ça marche, étape par étape.",
     "flows": [
@@ -287,15 +287,15 @@ export const come = {
         "steps": [
           {
             "t": "La création",
-            "p": "290 € pour dix heures de collecte, un cahier PDF et douze mois de conservation."
+            "p": "La création comprend dix heures de collecte, un cahier PDF et douze mois de conservation."
           },
           {
             "t": "Recueillez vos récits",
-            "p": "L’assistant numérique guide souvenirs, pensées et idées, sans psychologue. Dix heures supplémentaires coûtent 200 €."
+            "p": "L’assistant numérique guide souvenirs, pensées et idées, sans psychologue. Vous pouvez ajouter dix heures de collecte supplémentaires quand vous le souhaitez."
           },
           {
             "t": "Retrouvez-les par des questions",
-            "p": "Consultation séparée : 20 €/mois pour une heure vocale mensuelle et un chat à limite d’utilisation généreuse. Vous choisissez la voix propre du Diario."
+            "p": "Consultation séparée, par abonnement mensuel : une heure vocale par mois et un chat à limite d’utilisation généreuse. Vous choisissez la voix propre du Diario."
           }
         ]
       },
@@ -353,17 +353,17 @@ export const come = {
     "whyK": "Pourquoi c'est si long",
     "whyT": "Le temps n'est pas un coût, c'est la méthode.",
     "why1": "Le temps laisse place aux souvenirs, aux corrections et aux détails qui font votre histoire. Les Marinai comprennent dix heures avec le psychologue et dix avec le companion ; les Capitani, trente de chaque. Le résultat est le récit que vous reconnaissez et approuvez.",
-    "why2": "Trois façons de vous raconter, aux noms inspirés de la navigation. Du Diario aux Marinai, les 290 € initiaux sont déduits. Des Marinai aux Capitani, le prix déjà payé pour les Marinai est déduit.",
+    "why2": "Trois façons de vous raconter, aux noms inspirés de la navigation. Du Diario aux Marinai, ce que vous avez déjà dépensé pour le Diario est déduit ; des Marinai aux Capitani, il en va de même pour ce que vous avez déjà payé pour les Marinai.",
     "faqK": "Questions",
     "faqT": "Ce qu'on nous demande toujours.",
     "faq": [
       {
-        "q": "Que comprend la création du Diario à 290 € ?",
-        "a": "Les 290 € comprennent dix premières heures de collecte, un cahier PDF et douze mois de conservation. La consultation continue est séparée, à 20 €/mois."
+        "q": "Que comprend la création du Diario ?",
+        "a": "La création comprend les dix premières heures de collecte, un cahier PDF et douze mois de conservation. La consultation continue est séparée et nécessite son propre abonnement."
       },
       {
         "q": "Quelle différence entre collecte et consultation ?",
-        "a": "La collecte ajoute des récits : dix heures sont incluses dans la création ; dix de plus coûtent 200 €. La consultation interroge les éléments déjà recueillis : 20 €/mois pour une heure vocale mensuelle et un chat écrit avec une limite d’utilisation généreuse."
+        "a": "La collecte ajoute des récits : dix heures sont incluses dans la création, et vous pouvez en ajouter dix de plus quand vous le souhaitez. La consultation interroge les éléments déjà recueillis, par abonnement mensuel comprenant une heure vocale par mois et un chat écrit avec une limite d’utilisation généreuse."
       },
       {
         "q": "Qui peut utiliser et consulter le Diario ?",
@@ -379,7 +379,7 @@ export const come = {
       },
       {
         "q": "Puis-je rester au Diario ou changer de parcours ?",
-        "a": "Oui, le Diario a sa valeur propre. Vers les Marinai, les 290 € initiaux sont déduits ; des Marinai aux Capitani, le prix payé pour les Marinai est déduit. Abonnements et collectes supplémentaires du Diario ne sont pas déduits."
+        "a": "Oui, le Diario a sa valeur propre. Vers les Marinai, ce que vous avez déjà dépensé pour le Diario est déduit ; des Marinai aux Capitani, il en va de même pour ce que vous avez déjà payé pour les Marinai. Abonnements et collectes supplémentaires du Diario ne sont pas déduits."
       },
       {
         "q": "Que reste-t-il à la fin d’un parcours certifié ?",
@@ -391,7 +391,7 @@ export const come = {
       },
       {
         "q": "Combien coûte la conservation après la première année ?",
-        "a": "Pour le Diario, douze mois sont inclus dans les 290 € ; à partir de la deuxième année, il reste actif seulement avec l'abonnement de 20 €/mois, sinon il est clôturé (vous pouvez l'exporter avant). Les parcours certifiés ont des frais annuels indicatifs dès la deuxième année, distincts des 20 €/mois du Diario."
+        "a": "Pour le Diario, douze mois sont inclus dans la création ; à partir de la deuxième année, il reste actif seulement avec l'abonnement de consultation, sinon il est clôturé (vous pouvez l'exporter avant). Les parcours certifiés ont des frais annuels de conservation à partir de la deuxième année, distincts de l'abonnement de consultation du Diario : nous les fixons ensemble selon le parcours choisi."
       },
       {
         "q": "Et les informations manquantes ou les récits concernant autrui ?",
@@ -411,7 +411,7 @@ export const come = {
     "titleA": "Eine Leiter mit drei Stufen, ",
     "titleB": "mit den Namen der Seefahrt.",
     "stepsK": "Die drei Stufen",
-    "stepsT": "Was du bekommst, und zu welchem Preis.",
+    "stepsT": "Was du bekommst, Schritt für Schritt.",
     "tripK": "Der Weg",
     "tripT": "So funktioniert es, Schritt für Schritt.",
     "flows": [
@@ -422,15 +422,15 @@ export const come = {
         "steps": [
           {
             "t": "Die Erstellung",
-            "p": "290 € umfassen zehn Stunden Sammlung, ein PDF-Heft und zwölf Monate Aufbewahrung."
+            "p": "Die Erstellung umfasst zehn Stunden Sammlung, ein PDF-Heft und zwölf Monate Aufbewahrung."
           },
           {
             "t": "Sammle deine Erzählungen",
-            "p": "Der digitale Assistent begleitet Erinnerungen, Gedanken und Ideen ohne Psychologen. Zehn weitere Stunden kosten 200 €."
+            "p": "Der digitale Assistent begleitet Erinnerungen, Gedanken und Ideen ohne Psychologen. Du kannst jederzeit zehn weitere Stunden Sammlung dazubuchen."
           },
           {
             "t": "Durch Fragen wiederentdecken",
-            "p": "Abfrage getrennt: 20 €/Monat für eine Sprachstunde monatlich und Chat mit großzügiger Nutzungsgrenze. Du wählst die eigene Stimme des Diario."
+            "p": "Abfrage getrennt, über ein monatliches Abonnement: eine Sprachstunde im Monat und Chat mit großzügiger Nutzungsgrenze. Du wählst die eigene Stimme des Diario."
           }
         ]
       },
@@ -488,17 +488,17 @@ export const come = {
     "whyK": "Warum es so lange dauert",
     "whyT": "Zeit ist kein Kostenfaktor, sie ist die Methode.",
     "why1": "Zeit schafft Raum für Erinnerungen, Korrekturen und die Details deiner Geschichte. Die Marinai umfassen zehn Stunden mit dem Psychologen und zehn mit dem Companion; die Capitani dreißig von beidem. Das Ergebnis ist die Erzählung, die du wiedererkennst und freigibst.",
-    "why2": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt. Beim Wechsel vom Diario zu den Marinai werden die anfänglichen 290 € angerechnet. Von den Marinai zu den Capitani wird der für die Marinai gezahlte Preis angerechnet.",
+    "why2": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt. Beim Wechsel vom Diario zu den Marinai wird angerechnet, was du für das Diario bereits bezahlt hast; von den Marinai zu den Capitani gilt dasselbe für das, was du für die Marinai bereits bezahlt hast.",
     "faqK": "Fragen",
     "faqT": "Was wir immer wieder gefragt werden.",
     "faq": [
       {
-        "q": "Was umfasst die Erstellung des Diario für 290 €?",
-        "a": "Die 290 € umfassen die ersten zehn Stunden Sammlung, ein PDF-Heft und zwölf Monate Aufbewahrung. Laufende Abfrage ist getrennt und kostet 20 €/Monat."
+        "q": "Was umfasst die Erstellung des Diario?",
+        "a": "Die Erstellung umfasst die ersten zehn Stunden Sammlung, ein PDF-Heft und zwölf Monate Aufbewahrung. Laufende Abfrage ist getrennt und erfordert ein eigenes Abonnement."
       },
       {
         "q": "Wie unterscheiden sich Sammlung und Abfrage?",
-        "a": "Sammlung fügt Erzählungen hinzu: zehn Stunden sind in der Erstellung enthalten, zehn weitere kosten 200 €. Abfrage stellt Fragen an vorhandene Inhalte: 20 €/Monat für eine Stunde Sprachgespräch monatlich und schriftlichen Chat mit großzügiger Nutzungsgrenze."
+        "a": "Sammlung fügt Erzählungen hinzu: zehn Stunden sind in der Erstellung enthalten, und du kannst jederzeit zehn weitere dazubuchen. Abfrage stellt Fragen an vorhandene Inhalte, über ein monatliches Abonnement mit einer Stunde Sprachgespräch im Monat und schriftlichem Chat mit großzügiger Nutzungsgrenze."
       },
       {
         "q": "Wer darf das Diario nutzen und abfragen?",
@@ -514,7 +514,7 @@ export const come = {
       },
       {
         "q": "Kann ich beim Diario bleiben oder wechseln?",
-        "a": "Ja, das Diario hat einen eigenständigen Wert. Beim Wechsel zu den Marinai werden die anfänglichen 290 € angerechnet; von den Marinai zu den Capitani der für die Marinai gezahlte Preis. Diario-Abonnements und zusätzliche Sammlung werden nicht angerechnet."
+        "a": "Ja, das Diario hat einen eigenständigen Wert. Beim Wechsel zu den Marinai wird angerechnet, was du für das Diario bereits bezahlt hast; von den Marinai zu den Capitani gilt dasselbe für das, was du für die Marinai bereits bezahlt hast. Diario-Abonnements und zusätzliche Sammlung werden nicht angerechnet."
       },
       {
         "q": "Was bleibt nach einem zertifizierten Weg?",
@@ -526,7 +526,7 @@ export const come = {
       },
       {
         "q": "Was kostet die Aufbewahrung nach dem ersten Jahr?",
-        "a": "Beim Diario sind zwölf Monate in 290 € enthalten; ab dem zweiten Jahr bleibt es nur mit dem Abonnement von 20 €/Monat aktiv, andernfalls wird es geschlossen (du kannst es vorher exportieren). Für zertifizierte Wege gelten jährliche Richtwerte ab dem zweiten Jahr, getrennt von den 20 €/Monat des Diario."
+        "a": "Beim Diario sind zwölf Monate in der Erstellung enthalten; ab dem zweiten Jahr bleibt es nur mit dem Abfrage-Abonnement aktiv, andernfalls wird es geschlossen (du kannst es vorher exportieren). Für zertifizierte Wege gilt ab dem zweiten Jahr eine jährliche Aufbewahrungsgebühr, getrennt vom Abfrage-Abonnement des Diario: wir legen sie gemeinsam je nach gewähltem Weg fest."
       },
       {
         "q": "Was gilt bei fehlenden Informationen und Erzählungen über andere?",

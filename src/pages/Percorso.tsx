@@ -33,7 +33,7 @@ export default function Percorso() {
         </Sec>
       )}
 
-      <Sec k={t.includes} title={s.price} bg={t.body[i]?.length > 0 ? PALE : "#fff"}>
+      <Sec k={t.includes} bg={t.body[i]?.length > 0 ? PALE : "#fff"}>
         <Cols gap={40}>
           <div style={{ flex: "1 1 320px" }}>
             <div style={{ fontSize: 15, color: GREY, marginBottom: 12 }}>{s.sub}</div>

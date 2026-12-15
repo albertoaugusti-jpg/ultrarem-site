@@ -32,7 +32,6 @@ export default function ComeFunziona() {
                   <div style={{ fontFamily: BODONI, fontWeight: 900, fontSize: 34, lineHeight: 1.1, marginTop: 4 }}>{s.name}</div>
                 </div>
                 <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-                  <div style={{ fontFamily: BLACK, fontSize: 40, letterSpacing: -1, color: RED, lineHeight: 1 }}>{s.price}</div>
                   <div style={{ fontSize: 15, color: GREY }}>{s.sub}</div>
                   <ul style={{ margin: 0, paddingLeft: 20, fontSize: 16 }}>{s.items.map(it => <li key={it}>{it}</li>)}</ul>
                   <p style={{ margin: 0, fontSize: 14, fontStyle: "italic" }}>{s.note}</p>
