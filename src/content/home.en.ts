@@ -144,6 +144,8 @@ export const en: HomeContent = {
     "ctaB": "Write to us",
     "ctaProject": "Discover the project",
     "ricBtn": "University and research",
-    "whoText": "Who leads the company, the Founders and the scientific team with the University of Padua."
+    "whoText": "Who leads the company, the Founders and the scientific team with the University of Padua.",
+    "soundOn": "Turn on sound",
+    "soundOff": "Turn off sound"
   }
 };

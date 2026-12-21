@@ -146,7 +146,9 @@ export const ui = {
   "ctaB": "Scrivici",
   "ctaProject": "Scopri il progetto",
   "ricBtn": "Università e ricerca",
-  "whoText": "Chi guida la società, i Founder e la squadra scientifica con l'Università di Padova."
+  "whoText": "Chi guida la società, i Founder e la squadra scientifica con l'Università di Padova.",
+  "soundOn": "Attiva audio",
+  "soundOff": "Disattiva audio"
 };
 
 export const it = { cover, ladder, who, research, ui };

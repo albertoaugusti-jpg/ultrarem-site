@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "wouter";
 import {
@@ -246,6 +247,14 @@ export default function Home() {
   const { cover, ladder, who, ui } = useHome();
   const { lang } = useLang();
   const door = imprese[lang].door;
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const [heroMuted, setHeroMuted] = useState(true);
+  const toggleHeroSound = () => {
+    const el = heroVideoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setHeroMuted(el.muted);
+  };
   const homeCopy = {
     it: { intro: "Tre modi di raccontarti, con i nomi della navigazione.", cta: "Raccogli i tuoi ricordi, racconta la tua storia e ritrovala attraverso le tue domande." },
     en: { intro: "Three ways to tell your story, inspired by navigation.", cta: "Gather your memories, tell your story and explore it through your questions." },
@@ -342,6 +351,7 @@ export default function Home() {
         }}
       >
         <video
+          ref={heroVideoRef}
           autoPlay
           muted
           loop
@@ -369,6 +379,21 @@ export default function Home() {
             zIndex: 1,
           }}
         />
+
+        <button
+          type="button"
+          onClick={toggleHeroSound}
+          aria-label={heroMuted ? ui.soundOn : ui.soundOff}
+          style={{
+            position: "absolute",
+            right: "clamp(16px,3vw,32px)",
+            bottom: "clamp(16px,3vw,32px)",
+            zIndex: 3,
+            ...btn("rgba(0,0,0,0.45)", "#fff", "1px solid rgba(255,255,255,0.6)"),
+          }}
+        >
+          {heroMuted ? ui.soundOn : ui.soundOff}
+        </button>
 
         <Wrap style={{ position: "relative", zIndex: 2, width: "100%", padding: "clamp(32px,6vw,72px) 0" }}>
           <div

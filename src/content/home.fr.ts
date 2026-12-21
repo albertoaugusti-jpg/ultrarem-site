@@ -144,6 +144,8 @@ export const fr: HomeContent = {
     "ctaB": "Écrivez-nous",
     "ctaProject": "Découvrir le projet",
     "ricBtn": "Université et recherche",
-    "whoText": "Ceux qui dirigent la société, les Founders et l'équipe scientifique avec l'Université de Padoue."
+    "whoText": "Ceux qui dirigent la société, les Founders et l'équipe scientifique avec l'Université de Padoue.",
+    "soundOn": "Activer le son",
+    "soundOff": "Couper le son"
   }
 };

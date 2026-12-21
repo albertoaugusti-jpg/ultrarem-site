@@ -144,6 +144,8 @@ export const de: HomeContent = {
     "ctaB": "Schreib uns",
     "ctaProject": "Das Projekt entdecken",
     "ricBtn": "Universität und Forschung",
-    "whoText": "Wer die Gesellschaft leitet, die Founder und das wissenschaftliche Team mit der Universität Padua."
+    "whoText": "Wer die Gesellschaft leitet, die Founder und das wissenschaftliche Team mit der Universität Padua.",
+    "soundOn": "Ton einschalten",
+    "soundOff": "Ton ausschalten"
   }
 };
