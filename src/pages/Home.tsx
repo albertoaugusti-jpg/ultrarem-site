@@ -333,127 +333,127 @@ export default function Home() {
 
       <section
         style={{
+          position: "relative",
+          overflow: "hidden",
           borderBottom: `3px solid ${INK}`,
-          padding: "clamp(32px,5vw,56px) 0",
+          minHeight: "min(88vh, 780px)",
+          display: "flex",
+          alignItems: "flex-end",
         }}
       >
-        <Wrap>
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/img/rivista/cover.jpg"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center",
+            zIndex: 0,
+          }}
+        >
+          <source src="/video/ultrarem-interviste-hero.mp4" type="video/mp4" />
+        </video>
+
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.55) 65%, rgba(0,0,0,0.80) 100%)",
+            zIndex: 1,
+          }}
+        />
+
+        <Wrap style={{ position: "relative", zIndex: 2, width: "100%", padding: "clamp(32px,6vw,72px) 0" }}>
           <div
             style={{
-              ...grid(420, 40),
-              alignItems: "start",
+              display: "flex",
+              flexDirection: "column",
+              gap: 18,
+              maxWidth: 760,
+              color: "#fff",
             }}
           >
+            <div style={kicker("#fff")}>{cover.kicker}</div>
+
+            <h1
+              style={{
+                margin: 0,
+                fontFamily: BODONI,
+                fontWeight: 900,
+                fontSize: "clamp(40px,5.6vw,72px)",
+                lineHeight: 1,
+                letterSpacing: -2,
+              }}
+            >
+              {cover.title}
+              <span
+                style={{
+                  color: "#ff8a5c",
+                  fontStyle: "italic",
+                  fontWeight: 500,
+                }}
+              >
+                {cover.titleAccent}
+              </span>
+            </h1>
+
+            <p
+              style={{
+                margin: 0,
+                fontStyle: "italic",
+                fontSize: 22,
+              }}
+            >
+              {cover.lead}
+            </p>
+
+            <p
+              style={{
+                margin: 0,
+                fontFamily: NARROW,
+                fontWeight: 700,
+                fontSize: 17,
+                letterSpacing: "0.04em",
+                borderLeft: `4px solid ${RED}`,
+                paddingLeft: 14,
+              }}
+            >
+              {cover.what}
+            </p>
+
             <div
               style={{
                 display: "flex",
-                flexDirection: "column",
-                gap: 18,
+                flexWrap: "wrap",
+                gap: 12,
+                marginTop: 4,
               }}
             >
-              <div style={kicker()}>{cover.kicker}</div>
-
-              <h1
-                style={{
-                  margin: 0,
-                  fontFamily: BODONI,
-                  fontWeight: 900,
-                  fontSize: "clamp(40px,5.6vw,72px)",
-                  lineHeight: 1,
-                  letterSpacing: -2,
-                }}
-              >
-                {cover.title}
-                <span
-                  style={{
-                    color: "#c4522a",
-                    fontStyle: "italic",
-                    fontWeight: 500,
-                  }}
-                >
-                  {cover.titleAccent}
+              <Link href="/il-progetto">
+                <span style={btn("#fff", INK)}>
+                  {ui.ctaProject}
                 </span>
-              </h1>
+              </Link>
 
-              <p
-                style={{
-                  margin: 0,
-                  fontStyle: "italic",
-                  fontSize: 22,
-                }}
-              >
-                {cover.lead}
-              </p>
-
-              <p
-                style={{
-                  margin: 0,
-                  fontFamily: NARROW,
-                  fontWeight: 700,
-                  fontSize: 17,
-                  letterSpacing: "0.04em",
-                  borderLeft: `4px solid ${RED}`,
-                  paddingLeft: 14,
-                }}
-              >
-                {cover.what}
-              </p>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 12,
-                  marginTop: 4,
-                }}
-              >
-                <Link href="/il-progetto">
-                  <span style={btn(INK, "#fff")}>
-                    {ui.ctaProject}
-                  </span>
-                </Link>
-
-                <Link href="/il-progetto#avatar">
-                  <span
-                    style={btn(
-                      "transparent",
-                      INK,
-                      `2px solid ${INK}`
-                    )}
-                  >
-                    {ui.talk}
-                  </span>
-                </Link>
-              </div>
+              <Link href="/il-progetto#avatar">
+                <span
+                  style={btn(
+                    "transparent",
+                    "#fff",
+                    "2px solid #fff"
+                  )}
+                >
+                  {ui.talk}
+                </span>
+              </Link>
             </div>
-
-            <figure
-              style={{
-                margin: 0,
-                maxWidth: 440,
-                width: "100%",
-                justifySelf: "center",
-              }}
-            >
-              <Photo
-                name="cover"
-                ar="1035 / 1312"
-                pos="center top"
-              />
-
-              <figcaption
-                style={{
-                  marginTop: 8,
-                  fontFamily: NARROW,
-                  fontSize: 12,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: GREY,
-                }}
-              >
-                {ui.caption}
-              </figcaption>
-            </figure>
           </div>
         </Wrap>
       </section>
