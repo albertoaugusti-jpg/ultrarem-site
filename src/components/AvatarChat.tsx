@@ -347,9 +347,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
               alt="Alberto Augusti"
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
             />
-            <div style={{ position: "absolute", left: 16, top: 10, fontFamily: BODONI, fontWeight: 700, fontSize: 24, lineHeight: 1, padding: "4px 7px", color: HERO_INK, background: HERO_PAPER }}>
-              UltraRem
-            </div>
             <div style={{ ...kicker(HERO_INK), position: "absolute", top: 14, right: 12, fontSize: 11, padding: "7px 9px", background: HERO_PAPER }}>
               {disclosure}
             </div>
@@ -391,6 +388,7 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
       {heroIdle && heroCopy && (
         <>
           <div style={{ padding: "14px 19px 16px", color: HERO_INK }}>
+            <img src="/img/rivista/logo.png" alt="UltraRem, Your memory is you" style={{ height: 54, width: "auto", display: "block", marginBottom: 14 }} />
             {notice && <div role="status" style={{ marginBottom: 10, fontSize: 15, color: RED }}>{notice}</div>}
             <h1 style={{ margin: 0, fontFamily: BODONI, fontWeight: 700, fontSize: "clamp(32px, 9.5vw, 55px)", lineHeight: 0.96, letterSpacing: "-0.045em" }}>
               {heroCopy.title} <em style={{ fontStyle: "italic", fontWeight: 500, color: HERO_WINE }}>{heroCopy.emph}</em>

@@ -9,10 +9,10 @@ const copy: Record<string, { hero: HeroCopy; site: string }> = {
   it: {
     hero: {
       disclosure: "Avatar IA · voce sintetica",
-      title: "Hai una domanda?",
-      emph: "Fammela.",
+      title: "Ti racconto",
+      emph: "la mia storia.",
       byline: "Alberto Augusti, fondatore di UltraRem",
-      line: "Con UltraRem, una storia di vita diventa una conversazione.",
+      line: "Fammi una domanda e partiamo da lì.",
       start: "Avvia la conversazione",
       promptsLabel: "Da dove vuoi cominciare?",
       prompts: [
@@ -26,10 +26,10 @@ const copy: Record<string, { hero: HeroCopy; site: string }> = {
   en: {
     hero: {
       disclosure: "AI avatar · synthetic voice",
-      title: "Got a question?",
-      emph: "Ask me.",
+      title: "Let me tell you",
+      emph: "my story.",
       byline: "Alberto Augusti, founder of UltraRem",
-      line: "With UltraRem, a life story becomes a conversation.",
+      line: "Ask me a question and we'll start from there.",
       start: "Start the conversation",
       promptsLabel: "Where would you like to start?",
       prompts: [
@@ -43,10 +43,10 @@ const copy: Record<string, { hero: HeroCopy; site: string }> = {
   fr: {
     hero: {
       disclosure: "Avatar IA · voix de synthèse",
-      title: "Une question ?",
-      emph: "Posez-la-moi.",
+      title: "Je vous raconte",
+      emph: "mon histoire.",
       byline: "Alberto Augusti, fondateur d'UltraRem",
-      line: "Avec UltraRem, une histoire de vie devient une conversation.",
+      line: "Posez-moi une question et partons de là.",
       start: "Lancer la conversation",
       promptsLabel: "Par où voulez-vous commencer ?",
       prompts: [
@@ -60,10 +60,10 @@ const copy: Record<string, { hero: HeroCopy; site: string }> = {
   de: {
     hero: {
       disclosure: "KI-Avatar · synthetische Stimme",
-      title: "Hast du eine Frage?",
-      emph: "Stell sie mir.",
+      title: "Ich erzähle dir",
+      emph: "meine Geschichte.",
       byline: "Alberto Augusti, Gründer von UltraRem",
-      line: "Mit UltraRem wird eine Lebensgeschichte zum Gespräch.",
+      line: "Stell mir eine Frage, und wir fangen dort an.",
       start: "Gespräch starten",
       promptsLabel: "Womit möchtest du anfangen?",
       prompts: [
