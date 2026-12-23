@@ -1,37 +1,78 @@
 import { Link } from "wouter";
-import { Stripes, useMagFonts, kicker, INK, RED, GREY, BODONI, NARROW, SERIF } from "@/components/Mag";
+import { Stripes, useMagFonts, NARROW, SERIF } from "@/components/Mag";
 import { useLang } from "@/lib/i18n";
-import AvatarChat from "@/components/AvatarChat";
+import AvatarChat, { type HeroCopy } from "@/components/AvatarChat";
 import Seo from "@/components/Seo";
 
-const copy = {
+// Landing per chi arriva dal QR code: niente menu né footer, solo l'avatar di Alberto.
+const copy: Record<string, { hero: HeroCopy; site: string }> = {
   it: {
-    kicker: "Autobiografia interattiva",
-    title: "Alberto Augusti ti racconta UltraRem.",
-    lead: "Fagli le domande che vuoi: ti spiega il progetto, come funziona e perché è nato. Prima di parlare sai che è un'intelligenza artificiale, con voce sintetica; puoi fermarti quando vuoi.",
-    more: "Vuoi vedere il sito completo di UltraRem?",
-    moreLink: "Vai al sito →",
+    hero: {
+      disclosure: "Avatar IA · voce sintetica",
+      title: "Hai una domanda?",
+      emph: "Fammela.",
+      byline: "Alberto Augusti, fondatore di UltraRem",
+      line: "Con UltraRem, una storia di vita diventa una conversazione.",
+      start: "Avvia la conversazione",
+      promptsLabel: "Da dove vuoi cominciare?",
+      prompts: [
+        { label: "Cos'è UltraRem?", question: "Cos'è UltraRem?" },
+        { label: "Come funziona?", question: "Come funziona?" },
+        { label: "Perché l'hai creata?", question: "Perché hai creato UltraRem?" },
+      ],
+    },
+    site: "Vai al sito di UltraRem →",
   },
   en: {
-    kicker: "Interactive autobiography",
-    title: "Alberto Augusti tells you about UltraRem.",
-    lead: "Ask him anything: he explains the project, how it works and why it was born. Before you start, know that he is an artificial intelligence with a synthetic voice; you can stop whenever you like.",
-    more: "Want to see the full UltraRem website?",
-    moreLink: "Go to the site →",
+    hero: {
+      disclosure: "AI avatar · synthetic voice",
+      title: "Got a question?",
+      emph: "Ask me.",
+      byline: "Alberto Augusti, founder of UltraRem",
+      line: "With UltraRem, a life story becomes a conversation.",
+      start: "Start the conversation",
+      promptsLabel: "Where would you like to start?",
+      prompts: [
+        { label: "What is UltraRem?", question: "What is UltraRem?" },
+        { label: "How does it work?", question: "How does it work?" },
+        { label: "Why did you create it?", question: "Why did you create UltraRem?" },
+      ],
+    },
+    site: "Go to the UltraRem website →",
   },
   fr: {
-    kicker: "Autobiographie interactive",
-    title: "Alberto Augusti vous raconte UltraRem.",
-    lead: "Posez-lui toutes vos questions : il vous explique le projet, comment il fonctionne et pourquoi il est né. Avant de commencer, sachez qu'il s'agit d'une intelligence artificielle à la voix synthétique ; vous pouvez arrêter quand vous le souhaitez.",
-    more: "Vous voulez voir le site complet d'UltraRem ?",
-    moreLink: "Aller sur le site →",
+    hero: {
+      disclosure: "Avatar IA · voix de synthèse",
+      title: "Une question ?",
+      emph: "Posez-la-moi.",
+      byline: "Alberto Augusti, fondateur d'UltraRem",
+      line: "Avec UltraRem, une histoire de vie devient une conversation.",
+      start: "Lancer la conversation",
+      promptsLabel: "Par où voulez-vous commencer ?",
+      prompts: [
+        { label: "Qu'est-ce qu'UltraRem ?", question: "Qu'est-ce qu'UltraRem ?" },
+        { label: "Comment ça marche ?", question: "Comment ça marche ?" },
+        { label: "Pourquoi l'avez-vous créée ?", question: "Pourquoi avez-vous créé UltraRem ?" },
+      ],
+    },
+    site: "Aller sur le site d'UltraRem →",
   },
   de: {
-    kicker: "Interaktive Autobiografie",
-    title: "Alberto Augusti erzählt dir von UltraRem.",
-    lead: "Stell ihm, was du willst: er erklärt das Projekt, wie es funktioniert und warum es entstanden ist. Bevor du beginnst: Es handelt sich um eine künstliche Intelligenz mit synthetischer Stimme; du kannst jederzeit aufhören.",
-    more: "Möchtest du die vollständige UltraRem-Website sehen?",
-    moreLink: "Zur Website →",
+    hero: {
+      disclosure: "KI-Avatar · synthetische Stimme",
+      title: "Hast du eine Frage?",
+      emph: "Stell sie mir.",
+      byline: "Alberto Augusti, Gründer von UltraRem",
+      line: "Mit UltraRem wird eine Lebensgeschichte zum Gespräch.",
+      start: "Gespräch starten",
+      promptsLabel: "Womit möchtest du anfangen?",
+      prompts: [
+        { label: "Was ist UltraRem?", question: "Was ist UltraRem?" },
+        { label: "Wie funktioniert es?", question: "Wie funktioniert es?" },
+        { label: "Warum hast du es gegründet?", question: "Warum hast du UltraRem gegründet?" },
+      ],
+    },
+    site: "Zur UltraRem-Website →",
   },
 };
 
@@ -41,34 +82,18 @@ export default function AvatarLanding() {
   const t = copy[lang] ?? copy.it;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#fff", color: INK, fontFamily: SERIF, display: "flex", flexDirection: "column" }}>
+    <div style={{ minHeight: "100svh", background: "#fffaf0", color: "#271b17", fontFamily: SERIF }}>
       <Seo />
       <Stripes h={5} />
-
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", padding: "clamp(28px,6vw,56px) 20px", gap: 28 }}>
-        <Link href="/" style={{ fontFamily: NARROW, fontWeight: 700, fontSize: 13, letterSpacing: "0.1em", textTransform: "uppercase", color: INK, textDecoration: "none" }}>
-          UltraRem
-        </Link>
-
-        <div style={{ textAlign: "center", maxWidth: 640, display: "flex", flexDirection: "column", gap: 14 }}>
-          <div style={{ ...kicker(), justifyContent: "center", display: "flex" }}>{t.kicker}</div>
-          <h1 style={{ margin: 0, fontFamily: BODONI, fontWeight: 900, fontSize: "clamp(30px,6vw,46px)", lineHeight: 1.05, letterSpacing: -1 }}>
-            {t.title}
-          </h1>
-          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: GREY }}>{t.lead}</p>
-        </div>
-
-        <div style={{ width: "100%", maxWidth: 720 }}>
-          <AvatarChat hero />
-        </div>
-
+      <main style={{ width: "min(100%, 520px)", margin: "0 auto", padding: "clamp(0px, 2vw, 20px) 0 22px" }}>
+        <AvatarChat hero heroCopy={t.hero} />
         <Link
-          href="/il-progetto"
-          style={{ fontFamily: NARROW, fontWeight: 700, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: GREY, textDecoration: "none", marginTop: 8 }}
+          href="/"
+          style={{ display: "inline-flex", alignItems: "center", minHeight: 44, margin: "6px 19px 0", fontFamily: NARROW, fontSize: 13, color: "#68564d", textUnderlineOffset: 3 }}
         >
-          {t.more} <span style={{ color: RED }}>{t.moreLink}</span>
+          {t.site}
         </Link>
-      </div>
+      </main>
     </div>
   );
 }

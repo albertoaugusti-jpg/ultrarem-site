@@ -10,7 +10,7 @@
 // lato server.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type { Room } from "livekit-client";
-import { Photo, btn, kicker, INK, RED, GREY, PALE, NARROW } from "@/components/Mag";
+import { Photo, btn, kicker, INK, RED, GREY, PALE, NARROW, BODONI } from "@/components/Mag";
 import {
   AvatarUnavailableError,
   ask as askBackend,
@@ -37,7 +37,26 @@ const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padSta
 const dim = (disabled: boolean) => ({ opacity: disabled ? 0.4 : 1 });
 const badge = (background: string) => ({ ...kicker("#fff"), position: "absolute" as const, top: 12, background, padding: "6px 10px" });
 
-export default function AvatarChat({ hero = false }: { hero?: boolean } = {}) {
+// Variante hero (landing /avatar del QR): testi della schermata d'attesa, nella lingua della pagina.
+export type HeroCopy = {
+  disclosure: string;
+  title: string;
+  emph: string;
+  byline: string;
+  line: string;
+  start: string;
+  promptsLabel: string;
+  prompts: { label: string; question: string }[];
+};
+const HERO_INK = "#271b17", HERO_MUTED = "#68564d", HERO_PAPER = "#fffaf0", HERO_WINE = "#9c1730";
+// In attesa, su mobile il ritratto ha altezza compatta per lasciare in vista il pulsante.
+const HERO_CSS = `
+.ur-qr-stage[data-phase="idle"] { height: clamp(280px, 49svh, 510px); }
+@media (min-width: 800px) { .ur-qr-stage[data-phase="idle"] { height: auto; aspect-ratio: 4 / 5; } }
+.ur-qr-prompt:hover { color: ${HERO_WINE}; }
+`;
+
+export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean; heroCopy?: HeroCopy } = {}) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [notice, setNotice] = useState("");
   const [lines, setLines] = useState<ChatMessage[]>([]); // trascrizione mostrata
@@ -60,6 +79,8 @@ export default function AvatarChat({ hero = false }: { hero?: boolean } = {}) {
   const answeringRef = useRef(false);
   const timerRef = useRef<number | undefined>(undefined);
   const primerRef = useRef("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const prefilledRef = useRef(false); // domanda suggerita scelta prima dell'avvio
 
   // Chiude tutto: stream in corso, WebSocket, stanza LiveKit e sessione LiveAvatar.
   const teardown = useCallback((beacon: boolean) => {
@@ -194,6 +215,15 @@ export default function AvatarChat({ hero = false }: { hero?: boolean } = {}) {
     if (!open && micOn) stopMic(false);
   }, [open, micOn, stopMic]);
 
+  // Hero: all'avvio il focus va al campo Domanda, ma su touch solo se si è scelta una domanda
+  // suggerita (il tap su Avvia non deve aprire la tastiera da solo).
+  useEffect(() => {
+    if (!hero || phase !== "active") return;
+    const finePointer = window.matchMedia?.("(pointer: fine)").matches;
+    if (prefilledRef.current || finePointer) inputRef.current?.focus();
+    prefilledRef.current = false;
+  }, [hero, phase]);
+
   // Caricato alla prima conversazione, in parallelo all'avvio della sessione. Se non funziona
   // (niente WebGL2, modello non scaricato) resta visibile il video originale.
   const loadBackground = () =>
@@ -272,13 +302,29 @@ export default function AvatarChat({ hero = false }: { hero?: boolean } = {}) {
     void ask(input);
   };
 
+  // Domanda suggerita: precompila il campo senza inviarla e avvia la conversazione.
+  const pickPrompt = (question: string) => {
+    setInput(question);
+    prefilledRef.current = true;
+    void start();
+  };
+
+  const heroIdle = hero && heroCopy !== undefined && phase === "idle";
+  const disclosure = heroCopy?.disclosure ?? "Avatar IA · voce sintetica";
+  const stageSize = phase === "chat" ? { height: 170 } : heroIdle ? {} : { aspectRatio: hero ? "4 / 5" : "16 / 9" };
+
   const busy = answering || speaking;
   const cannotAsk = busy || speech.listening || !input.trim();
 
   return (
-    <div style={hero ? { maxWidth: 720, margin: "0 auto", background: "#fff" } : { maxWidth: 960, border: `2px solid ${INK}`, background: "#fff" }}>
+    <div style={hero ? { maxWidth: 520, margin: "0 auto" } : { maxWidth: 960, border: `2px solid ${INK}`, background: "#fff" }}>
+      {hero && <style>{HERO_CSS}</style>}
       {/* Nella fase scritta il riquadro si riduce a una fascia, per lasciare spazio alla chat. */}
-      <div style={{ position: "relative", ...(phase === "chat" ? { height: 170 } : { aspectRatio: hero ? "4 / 5" : "16 / 9" }), background: INK, overflow: "hidden" }}>
+      <div
+        className={hero ? "ur-qr-stage" : undefined}
+        data-phase={phase}
+        style={{ position: "relative", ...stageSize, background: heroIdle ? "#e7d8c6" : INK, overflow: "hidden" }}
+      >
         <video ref={videoRef} playsInline autoPlay style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         {/* Sopra il video: lo stesso fotogramma con lo sfondo sostituito. */}
         <canvas
@@ -289,9 +335,23 @@ export default function AvatarChat({ hero = false }: { hero?: boolean } = {}) {
 
         {phase === "active" ? (
           <>
-            <div style={{ ...badge("rgba(0,0,0,0.55)"), left: 12 }}>Avatar IA · voce sintetica</div>
+            <div style={{ ...badge("rgba(0,0,0,0.55)"), left: 12 }}>{disclosure}</div>
             <div aria-label="Tempo rimanente" style={{ ...badge(RED), right: 12 }}>
               {formatTime(remaining)}
+            </div>
+          </>
+        ) : heroIdle ? (
+          <>
+            <img
+              src="/img/rivista/riempitivo2.jpg"
+              alt="Alberto Augusti"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }}
+            />
+            <div style={{ position: "absolute", left: 16, top: 10, fontFamily: BODONI, fontWeight: 700, fontSize: 24, lineHeight: 1, padding: "4px 7px", color: HERO_INK, background: HERO_PAPER }}>
+              UltraRem
+            </div>
+            <div style={{ ...kicker(HERO_INK), position: "absolute", top: 14, right: 12, fontSize: 11, padding: "7px 9px", background: HERO_PAPER }}>
+              {disclosure}
             </div>
           </>
         ) : (
@@ -328,10 +388,46 @@ export default function AvatarChat({ hero = false }: { hero?: boolean } = {}) {
         )}
       </div>
 
+      {heroIdle && heroCopy && (
+        <>
+          <div style={{ padding: "14px 19px 16px", color: HERO_INK }}>
+            {notice && <div role="status" style={{ marginBottom: 10, fontSize: 15, color: RED }}>{notice}</div>}
+            <h1 style={{ margin: 0, fontFamily: BODONI, fontWeight: 700, fontSize: "clamp(32px, 9.5vw, 55px)", lineHeight: 0.96, letterSpacing: "-0.045em" }}>
+              {heroCopy.title} <em style={{ fontStyle: "italic", fontWeight: 500, color: HERO_WINE }}>{heroCopy.emph}</em>
+            </h1>
+            <p style={{ margin: "6px 0 3px", fontSize: 13, color: HERO_MUTED }}>{heroCopy.byline}</p>
+            <p style={{ margin: "0 0 8px", fontSize: 14 }}>{heroCopy.line}</p>
+            <button type="button" onClick={start} style={{ ...btn(RED, "#fff"), width: "100%", minHeight: 48, justifyContent: "center" }}>
+              {heroCopy.start} <span aria-hidden="true" style={{ paddingLeft: 6 }}>↗</span>
+            </button>
+          </div>
+          <div aria-label={heroCopy.promptsLabel} style={{ padding: "0 19px", display: "flex", flexWrap: "wrap", gap: 6, color: HERO_INK }}>
+            <p style={{ flexBasis: "100%", margin: "0 0 2px", fontSize: 13, color: HERO_MUTED }}>{heroCopy.promptsLabel}</p>
+            {heroCopy.prompts.map((p) => (
+              <button
+                key={p.question}
+                type="button"
+                className="ur-qr-prompt"
+                onClick={() => pickPrompt(p.question)}
+                style={{ minHeight: 44, padding: "10px 12px", fontSize: 15, color: "inherit", background: "transparent", border: "1px solid #9c8073", borderRadius: 99, cursor: "pointer" }}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
       {open && (
-        <form onSubmit={onSubmit} style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: 12, borderTop: `2px solid ${INK}` }}>
+        <form
+          onSubmit={onSubmit}
+          style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: 12, ...(hero ? { background: "#f3eadb" } : { borderTop: `2px solid ${INK}` }) }}
+        >
           <input
+            ref={inputRef}
             value={input}
+            // Hero su mobile: quando compare la tastiera il campo resta in vista.
+            onFocus={hero ? (e) => { const el = e.currentTarget; window.setTimeout(() => el.scrollIntoView({ block: "nearest" }), 300); } : undefined}
             onChange={(e) => setInput(e.target.value)}
             placeholder={speech.listening ? "Ti ascolto…" : "Scrivi una domanda"}
             aria-label={phase === "chat" ? "Domanda" : "Domanda per l'avatar"}
