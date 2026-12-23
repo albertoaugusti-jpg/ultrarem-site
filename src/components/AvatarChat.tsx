@@ -37,7 +37,7 @@ const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padSta
 const dim = (disabled: boolean) => ({ opacity: disabled ? 0.4 : 1 });
 const badge = (background: string) => ({ ...kicker("#fff"), position: "absolute" as const, top: 12, background, padding: "6px 10px" });
 
-export default function AvatarChat() {
+export default function AvatarChat({ hero = false }: { hero?: boolean } = {}) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [notice, setNotice] = useState("");
   const [lines, setLines] = useState<ChatMessage[]>([]); // trascrizione mostrata
@@ -276,9 +276,9 @@ export default function AvatarChat() {
   const cannotAsk = busy || speech.listening || !input.trim();
 
   return (
-    <div style={{ maxWidth: 960, border: `2px solid ${INK}`, background: "#fff" }}>
+    <div style={hero ? { maxWidth: 720, margin: "0 auto", background: "#fff" } : { maxWidth: 960, border: `2px solid ${INK}`, background: "#fff" }}>
       {/* Nella fase scritta il riquadro si riduce a una fascia, per lasciare spazio alla chat. */}
-      <div style={{ position: "relative", ...(phase === "chat" ? { height: 170 } : { aspectRatio: "16 / 9" }), background: INK, overflow: "hidden" }}>
+      <div style={{ position: "relative", ...(phase === "chat" ? { height: 170 } : { aspectRatio: hero ? "4 / 5" : "16 / 9" }), background: INK, overflow: "hidden" }}>
         <video ref={videoRef} playsInline autoPlay style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         {/* Sopra il video: lo stesso fotogramma con lo sfondo sostituito. */}
         <canvas
@@ -312,13 +312,13 @@ export default function AvatarChat() {
                 </>
               ) : (
                 <>
-                  {notice && <div style={{ fontSize: 16 }} role="status">{notice}</div>}
+                  {notice && <div style={{ fontSize: hero ? 18 : 16 }} role="status">{notice}</div>}
                   <div style={kicker("#fff")}>Avatar IA · voce sintetica</div>
-                  <p style={{ margin: 0, maxWidth: 520, fontSize: 15, lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, maxWidth: hero ? 560 : 520, fontSize: hero ? 17 : 15, lineHeight: 1.5 }}>
                     Puoi parlare con l'avatar per 4 minuti e poi continuare per iscritto per altri 5. Puoi scrivere le
                     domande o farle a voce.
                   </p>
-                  <button type="button" onClick={start} style={btn(RED, "#fff")}>
+                  <button type="button" onClick={start} style={hero ? { ...btn(RED, "#fff"), fontSize: 15, padding: "16px 30px" } : btn(RED, "#fff")}>
                     Avvia la conversazione
                   </button>
                 </>

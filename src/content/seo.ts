@@ -8,12 +8,13 @@ export const seoPages: Record<string, { title: string; description: string }> = 
   "/percorsi/i-marinai-del-tempo": { title: "I marinai del tempo: autobiografia con lo psicologo | UltraRem", description: "Costruisci la tua autobiografia con interviste guidate dallo psicologo. Rileggi e approva il racconto e scegli con chi condividerlo, già oggi." },
   "/percorsi/i-capitani-di-lungo-corso": { title: "I Capitani di lungo corso: una vita di esperienze | UltraRem", description: "Un percorso autobiografico approfondito con lo psicologo, riprese in studio e avatar per esplorare il racconto approvato. Per la tua storia e il tuo sapere." },
   "/imprese": { title: "UltraRem per le imprese | Nessuno vende la tua impresa come te", description: "La voce dell’imprenditore accanto a chiunque racconti l’azienda: intervista con uno psicologo e avatar per sito, vendita, formazione e assistenza. Proposta su misura." },
+  "/avatar": { title: "Parla con l’avatar di Alberto | UltraRem", description: "Fai domande all’avatar di Alberto Augusti: ti spiega che cos’è UltraRem, come funziona e perché è nato." },
   "/ricerca": { title: "Ricerca su autobiografia, memoria ed etica dell’IA | UltraRem", description: "La ricerca UltraRem con l’Università di Padova: fedeltà al racconto, sicurezza emotiva e regole per una consultazione rispettosa delle autobiografie." },
   "/storie": { title: "Storie, ricordi e guide per raccontarsi | UltraRem", description: "Esplora i racconti di Steno, Nemo e Haddock e le guide UltraRem per cominciare a raccontarti, raccogliere ricordi e trasmettere la tua esperienza." },
   "/fondatori": { title: "Le persone dietro UltraRem | Fondatori e squadra", description: "Conosci le persone che costruiscono UltraRem e il loro lavoro per raccogliere e custodire autobiografie fedeli alla volontà di chi si racconta." },
   "/contatti": { title: "Contatta UltraRem | Informazioni sui percorsi autobiografici", description: "Hai domande sul Diario di bordo o sui percorsi autobiografici UltraRem? Contattaci per capire come cominciare a raccontare la tua storia." },
 };
-export const aliases: Record<string, string> = { "/percorsi": "/come-funziona", "/incontra": "/il-progetto" };
+export const aliases: Record<string, string> = { "/percorsi": "/come-funziona", "/incontra": "/avatar" };
 export function getSeo(path: string) {
   const clean = path.replace(/\/+$/, "") || "/";
   const canonicalPath = aliases[clean] || clean;
