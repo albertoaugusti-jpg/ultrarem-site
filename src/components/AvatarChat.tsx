@@ -5,9 +5,7 @@
 //   testo e audio; l'audio viene inoltrato all'avatar con agent.speak;
 // - finito il tempo dell'avatar la sessione LiveAvatar si chiude, ma la conversazione può
 //   continuare per iscritto per qualche minuto (/api/avatar/chat, solo testo);
-// - lo sfondo del video viene sostituito nel browser con MediaPipe (lib/avatar/background.ts).
-// livekit-client e MediaPipe vengono caricati solo all'avvio: la pagina viene anche generata
-// lato server.
+// livekit-client viene caricato solo all'avvio: la pagina viene anche generata lato server.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type { Room } from "livekit-client";
 import { Photo, btn, kicker, INK, RED, GREY, PALE, NARROW, BODONI } from "@/components/Mag";
@@ -21,7 +19,6 @@ import {
 } from "@/lib/avatar/api";
 import { AvatarSocket, silencePcmBase64 } from "@/lib/avatar/avatar-socket";
 import { useSpeechInput } from "@/lib/avatar/useSpeechInput";
-import type { BackgroundReplacer } from "@/lib/avatar/background";
 
 // active: avatar in video; chat: tempo dell'avatar finito, si continua per iscritto.
 type Phase = "idle" | "connecting" | "active" | "chat";
@@ -65,11 +62,8 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
   const [speaking, setSpeaking] = useState(false); // l'avatar sta parlando
   const [remaining, setRemaining] = useState(0);
   const [micError, setMicError] = useState("");
-  const [backgroundOn, setBackgroundOn] = useState(false); // il canvas mostra il video con lo sfondo nuovo
 
   const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const backgroundRef = useRef<Promise<BackgroundReplacer | null> | null>(null);
   const sessionRef = useRef<AvatarSession | null>(null);
   const chatTokenRef = useRef(""); // token della conversazione che continua per iscritto
   const roomRef = useRef<Room | null>(null);
@@ -92,7 +86,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
     void roomRef.current?.disconnect();
     roomRef.current = null;
     window.clearInterval(timerRef.current);
-    void backgroundRef.current?.then((bg) => bg?.stop());
     if (videoRef.current) videoRef.current.srcObject = null;
     answeringRef.current = false;
     if (session) stopAvatarSession(session.sessionToken, beacon);
@@ -145,8 +138,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
     return () => {
       window.removeEventListener("pagehide", onPageHide);
       teardown(true);
-      void backgroundRef.current?.then((bg) => bg?.close());
-      backgroundRef.current = null;
     };
   }, [teardown]);
 
@@ -224,16 +215,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
     prefilledRef.current = false;
   }, [hero, phase]);
 
-  // Caricato alla prima conversazione, in parallelo all'avvio della sessione. Se non funziona
-  // (niente WebGL2, modello non scaricato) resta visibile il video originale.
-  const loadBackground = () =>
-    (backgroundRef.current ??= import("@/lib/avatar/background")
-      .then(({ BackgroundReplacer }) => BackgroundReplacer.create(canvasRef.current!))
-      .catch((e) => {
-        console.warn("Sfondo personalizzato non disponibile", e);
-        return null;
-      }));
-
   const start = async () => {
     setPhase("connecting");
     setNotice("");
@@ -242,7 +223,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
     historyRef.current = [];
     chatTokenRef.current = "";
     primerRef.current ||= silencePcmBase64();
-    const background = loadBackground();
     try {
       const session = await startAvatarSession();
       sessionRef.current = session;
@@ -266,9 +246,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
         if (video.srcObject !== stream) {
           video.srcObject = stream;
           void video.play().catch(() => {});
-        }
-        if (track.mediaStreamTrack.kind === "video") {
-          void background.then((bg) => roomRef.current === room && bg?.start(video, () => setBackgroundOn(true)));
         }
       });
       room.on(RoomEvent.Disconnected, () => roomRef.current === room && lost());
@@ -326,12 +303,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
         style={{ position: "relative", ...stageSize, background: heroIdle ? "#e7d8c6" : INK, overflow: "hidden" }}
       >
         <video ref={videoRef} playsInline autoPlay style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-        {/* Sopra il video: lo stesso fotogramma con lo sfondo sostituito. */}
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: backgroundOn ? "block" : "none" }}
-        />
 
         {phase === "active" ? (
           <>
