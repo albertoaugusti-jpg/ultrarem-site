@@ -26,7 +26,7 @@ export default function AvatarPiattaforma({ larga = false }: { larga?: boolean }
       title="Avatar di Alberto Augusti"
       allow="microphone; autoplay"
       src={finestra ? `${AVATAR_URL}?dentro=1&lang=${lang}&finestra=${finestra}${larga ? "&forma=larga" : ""}` : undefined}
-      style={{ display: "block", width: "100%", maxWidth: larga ? 960 : 520, height: altezza, border: 0 }}
+      style={{ display: "block", width: "100%", maxWidth: 960, margin: larga ? undefined : "0 auto", height: altezza, border: 0 }}
     />
   );
 }
