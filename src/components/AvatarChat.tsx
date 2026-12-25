@@ -94,7 +94,6 @@ export default function AvatarChat({ hero = false, heroCopy }: { hero?: boolean;
   const resetActivity = () => {
     setAnswering(false);
     setSpeaking(false);
-    setBackgroundOn(false);
   };
 
   const end = useCallback(
