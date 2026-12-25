@@ -1,6 +1,6 @@
 import { Page, Hero, Sec, Prose, Cols, Card, Quote, CtaBand, Photo, kicker, RED, INK, GREY, PALE, BODONI, BLACK, NARROW } from "@/components/Mag";
 import { VIDEO_URL } from "@/lib/config";
-import AvatarChat from "@/components/AvatarChat";
+import AvatarPiattaforma from "@/components/AvatarPiattaforma";
 
 function Slot({ text, img }: { text: string; img: string }) {
   return (
@@ -57,7 +57,7 @@ export default function IlProgetto() {
           <p>Prima di parlare sai che stai interagendo con un sistema di intelligenza artificiale e che la voce è sintetica. Puoi interrompere quando vuoi, senza inviti o messaggi per riprendere la conversazione.</p>
         </Prose>
         <div style={{ margin: "26px 0" }}>
-          <AvatarChat />
+          <AvatarPiattaforma larga />
         </div>
         <div style={{ ...kicker(), marginBottom: 10 }}>Che cosa puoi chiedergli</div>
         <Cols gap={0}>

@@ -89,6 +89,13 @@ services:
       - type: redirect
         source: /officina-immagini
         destination: /officina-immagini/
+      - type: redirect
+        source: /avatar
+        destination: /avatar/
+      # Pagine degli avatar dei clienti: le serve la piattaforma. /avatar/ resta la pagina del sito.
+      - type: rewrite
+        source: /avatar/*
+        destination: https://ultrarem-piattaforma.onrender.com/avatar/*
       # Tutto il resto (pagine inesistenti): pagina 404 con noindex, non la home.
       - type: rewrite
         source: /*
