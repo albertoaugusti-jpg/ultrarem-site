@@ -17,7 +17,7 @@ export default function Ricerca() {
         <Cols gap={40}>
           <Prose>
             <p>{research.cells[0].v}</p>
-            <p>È un dottorato di ricerca finanziato da UltraRem con una borsa, nell'ambito del dipartimento FISPPA dell'Ateneo (Filosofia, Sociologia, Pedagogia e Psicologia Applicata). Il curriculum è Inclusion and Psychological Growth, dentro il programma in Human Rights, Society, and Multi-level Governance. La docente di riferimento è la Prof.ssa Ines Testoni.</p>
+            <p>È un dottorato di ricerca finanziato da UltraRem con una borsa, nell'ambito del <a href="https://www.fisppa.unipd.it/" target="_blank" rel="noopener">dipartimento FISPPA</a> dell'Ateneo (Filosofia, Sociologia, Pedagogia e Psicologia Applicata). Il curriculum è Inclusion and Psychological Growth, dentro il programma in Human Rights, Society, and Multi-level Governance. La docente di riferimento è la Prof.ssa Ines Testoni.</p>
             <p>Il nostro ruolo, in questo, è quello di chi sostiene: mettiamo a disposizione un progetto concreto da studiare e un finanziamento.</p>
           </Prose>
           <div style={{ flex: "1 1 300px", maxWidth: 360, display: "flex", flexDirection: "column", gap: 12 }}><img src="/img/rivista/universita.jpg" alt="Emblema universitario (illustrazione)" style={{ width: "100%", border: `1px solid ${INK}` }} /><Tbp ini="IT" ar="3 / 2" col="#111" label="Foto TBP · Prof.ssa Testoni" /></div>
