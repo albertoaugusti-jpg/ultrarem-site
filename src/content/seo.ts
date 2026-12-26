@@ -26,7 +26,7 @@ export function getSeo(path: string) {
 export function structuredData(path: string) {
   const meta = getSeo(path);
   return { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": ORIGIN + "/#organization", name: "UltraRem", url: ORIGIN, logo: ORIGIN + "/img/rivista/logo.png", email: "contatti@ultrarem.eu" },
+    { "@type": "Organization", "@id": ORIGIN + "/#organization", name: "UltraRem", url: ORIGIN, logo: ORIGIN + "/img/rivista/logo.png", email: "contatti@ultrarem.eu", telephone: "+39 010 7776530", sameAs: ["https://www.linkedin.com/company/111101218/", "https://www.youtube.com/@ultrarem"] },
     { "@type": "WebSite", "@id": ORIGIN + "/#website", url: ORIGIN, name: "UltraRem", inLanguage: "it", publisher: { "@id": ORIGIN + "/#organization" } },
     { "@type": "WebPage", "@id": meta.canonical + "#webpage", url: meta.canonical, name: meta.title, description: meta.description, inLanguage: "it", isPartOf: { "@id": ORIGIN + "/#website" } }
   ] };

@@ -130,6 +130,8 @@ export function Footer() {
           <Link href="/contatti"><span style={fl}>{d.footer.getInTouch}</span></Link>
           <a href="mailto:contatti@ultrarem.eu" style={fl}>contatti@ultrarem.eu</a>
           <a href="tel:+390107776530" style={fl}>010 7776530</a>
+          <a href="https://www.linkedin.com/company/111101218/" target="_blank" rel="noopener" style={fl}>LinkedIn</a>
+          <a href="https://www.youtube.com/@ultrarem" target="_blank" rel="noopener" style={fl}>YouTube</a>
           <span style={{ fontSize: 15, color: "rgba(255,255,255,0.65)" }}>Viale Cassala 30, 20143 Milano</span>
           <span style={{ fontSize: 15, color: "rgba(255,255,255,0.65)" }}>Via G. D'Annunzio 2 int. 26C, 16121 Genova</span>
         </div>
@@ -137,7 +139,7 @@ export function Footer() {
           <div style={kicker("#ff3b52")}>Partner</div>
           <img src="/img/rivista/universita.jpg" alt="Emblema universitario (illustrazione)" style={{ width: 84, height: 84, borderRadius: "50%", objectFit: "cover", border: "2px solid rgba(255,255,255,0.6)" }} />
           <span style={{ fontSize: 15, color: "rgba(255,255,255,0.75)" }}>Ricerca: Università di Padova</span>
-          <div style={{ background: "#fff", padding: "8px 12px", display: "inline-block", alignSelf: "flex-start" }}><img src="/img/rivista/qbt.png" alt="QBT Sagl" style={{ height: 30, width: "auto", display: "block" }} /></div>
+          <a href="https://www.qbt.ch/" target="_blank" rel="noopener" style={{ alignSelf: "flex-start" }}><div style={{ background: "#fff", padding: "8px 12px", display: "inline-block", alignSelf: "flex-start" }}><img src="/img/rivista/qbt.png" alt="QBT Sagl" style={{ height: 30, width: "auto", display: "block" }} /></div></a>
           <span style={{ fontSize: 15, color: "rgba(255,255,255,0.75)" }}>Tecnologia: QBT Sagl (fornitore)</span>
         </div>
       </div>
