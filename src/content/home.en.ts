@@ -124,7 +124,7 @@ export const en: HomeContent = {
       "p1": "In the certified paths, the psychologist organises the interviews and companion recordings, prepares a professional synthesis and returns it to the author. You review, correct and approve your autobiography. The companion is removed when the work is complete.",
       "p2": "The technology is by QBT, technology supplier. The value lies in the quality of the data and in the responsibility of custody."
     },
-    "socrem": "A letter of intent is being defined with So.Crem Genova (Genoese Cremation Society) for a conference on digital continuity after death, training for operators, support for end-of-life doula courses and a university master's on bereavement."
+    "socrem": "UltraRem has signed a framework collaboration agreement with So.Crem Genova (Genoese Cremation Society): So.Crem helps make the autobiographical paths known, and together we support the end-of-life doula project."
   },
   "ui": {
     "talk": "Talk to the avatar",

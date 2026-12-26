@@ -124,7 +124,7 @@ export const fr: HomeContent = {
       "p1": "Dans les parcours certifiés, le psychologue organise les entretiens et les récits recueillis par le companion, rédige la synthèse et la restitue à la personne. L’auteur relit, corrige et approuve son autobiographie. Le companion est retiré à la fin du parcours.",
       "p2": "La technologie est celle de QBT, fournisseur technologique. La valeur tient à la qualité de la donnée et à la responsabilité de la conservation."
     },
-    "socrem": "Une lettre d'intention est en cours de définition avec So.Crem Genova (Société génoise de crémation) pour un colloque sur la continuité numérique après la mort, la formation des opérateurs, le soutien aux cours de doula de fin de vie et un master universitaire sur le deuil."
+    "socrem": "UltraRem a signé un accord-cadre de collaboration avec So.Crem Genova (Société génoise de crémation) : So.Crem fait connaître les parcours autobiographiques et, ensemble, nous soutenons le projet des doulas de fin de vie."
   },
   "ui": {
     "talk": "Parler à l'avatar",

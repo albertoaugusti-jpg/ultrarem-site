@@ -125,7 +125,7 @@ export const who = {
     "p1": "Nei percorsi certificati lo psicologo ordina i racconti delle interviste e della raccolta con il companion, redige la sintesi e la restituisce alla persona. È l’autore a rileggere, correggere e approvare l’autobiografia. Alla conclusione il companion viene rimosso.",
     "p2": "La tecnologia è di QBT, fornitore tecnologico. Il valore sta nella qualità del dato e nella responsabilità della custodia."
   },
-  "socrem": "Con So.Crem Genova (Società Genovese di Cremazione) è in definizione una lettera d'intenti per un convegno sulla continuità digitale dopo la morte, la formazione degli operatori, il sostegno ai corsi per la doula di fine vita e un master universitario sul lutto."
+  "socrem": "Con So.Crem Genova (Società Genovese di Cremazione) UltraRem ha firmato un accordo quadro di collaborazione: So.Crem fa conoscere i percorsi autobiografici e insieme sosteniamo il progetto delle doule di fine vita."
 };
 
 export const ui = {
