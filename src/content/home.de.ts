@@ -124,7 +124,7 @@ export const de: HomeContent = {
       "p1": "In den zertifizierten Wegen ordnet der Psychologe Interviews und Companion-Erzählungen, erstellt die Zusammenfassung und gibt sie an die Person zurück. Du prüfst, korrigierst und genehmigst deine Autobiografie. Nach Abschluss wird der Companion entfernt.",
       "p2": "Die Technologie stammt von QBT, dem Technologielieferanten. Der Wert liegt in der Qualität der Daten und in der Verantwortung der Aufbewahrung."
     },
-    "socrem": "Mit So.Crem Genova (Genuesische Feuerbestattungsgesellschaft) wird eine Absichtserklärung ausgearbeitet für eine Tagung über digitale Kontinuität nach dem Tod, die Schulung von Fachkräften, die Unterstützung von Kursen für Sterbebegleiter (Doulas) und einen Universitätsmaster zur Trauer."
+    "socrem": "UltraRem hat mit So.Crem Genova (Genuesische Feuerbestattungsgesellschaft) eine Rahmenvereinbarung zur Zusammenarbeit unterzeichnet: So.Crem macht die autobiografischen Wege bekannt, und gemeinsam unterstützen wir das Projekt der Sterbebegleiterinnen (Doulas)."
   },
   "ui": {
     "talk": "Mit dem Avatar sprechen",
