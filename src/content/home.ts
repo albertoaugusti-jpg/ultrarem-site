@@ -10,7 +10,7 @@ export const cover = {
 export const ladder = {
   "kicker": "I percorsi",
   "title": "Una scala di tre gradini, con i nomi della navigazione.",
-  "intro": "Tre modi di raccontarti, con i nomi della navigazione. Se passi dal Diario ai Marinai, quanto hai già speso per il Diario ti viene scalato; se passi dai Marinai ai Capitani, vale lo stesso per quanto hai già pagato per i Marinai.",
+  "intro": "Tre modi di raccontarti, con i nomi della navigazione: Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
   "steps": [
     {
       "tag": "Gradino 1 · personale · maggiorenni",
@@ -31,7 +31,7 @@ export const ladder = {
     {
       "tag": "Gradino 2 · percorso certificato",
       "name": "I marinai del tempo",
-      "sub": "Dal Diario: quanto hai già speso ti viene scalato",
+      "sub": "Percorso certificato, con la guida dello psicologo",
       "img": "nave-marinai",
       "lead": "La tua autobiografia, riletta e approvata da te, con la guida dello psicologo. La consulti attraverso un avatar semplice e la condividi con chi scegli.",
       "tone": "dark",
@@ -46,7 +46,7 @@ export const ladder = {
     {
       "tag": "Gradino 3 · percorso certificato completo",
       "name": "I Capitani di lungo corso",
-      "sub": "Dai Marinai: quanto hai già pagato ti viene scalato",
+      "sub": "Percorso certificato completo, con più tempo e riprese in studio",
       "img": "nave-capitani",
       "lead": "Un’autobiografia approvata da te, con più tempo per approfondire la tua storia, riprese in studio e avatar. Elaborazione tridimensionale su richiesta.",
       "tone": "red",
@@ -148,7 +148,9 @@ export const ui = {
   "ricBtn": "Università e ricerca",
   "whoText": "Chi guida la società, i Founder e la squadra scientifica con l'Università di Padova.",
   "soundOn": "Attiva audio",
-  "soundOff": "Disattiva audio"
+  "soundOff": "Disattiva audio",
+  "videoPause": "Metti in pausa",
+  "videoResume": "Riprendi il video"
 };
 
 export const it = { cover, ladder, who, research, ui };

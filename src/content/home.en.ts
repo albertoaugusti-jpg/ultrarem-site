@@ -11,7 +11,7 @@ export const en: HomeContent = {
   "ladder": {
     "kicker": "The paths",
     "title": "A ladder of three steps, named after seafaring.",
-    "intro": "Three ways to tell your story, with names inspired by seafaring. Moving from the Diario to the Marinai, whatever you've already spent on the Diario is deducted; moving from the Marinai to the Capitani, the same applies to what you've already paid for the Marinai.",
+    "intro": "Three ways to tell your story, with names inspired by seafaring: Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
         "tag": "Step 1 · personal · adults only",
@@ -32,7 +32,7 @@ export const en: HomeContent = {
       {
         "tag": "Step 2 · certified path",
         "name": "I marinai del tempo",
-        "sub": "From the Diario: whatever you've already spent is deducted",
+        "sub": "Certified path, guided by the psychologist",
         "img": "nave-marinai",
         "lead": "Your autobiography, reviewed and approved by you, with a psychologist’s guidance. Explore it through a simple avatar and share it with the people you choose.",
         "tone": "dark",
@@ -47,7 +47,7 @@ export const en: HomeContent = {
       {
         "tag": "Step 3 · complete certified path",
         "name": "I Capitani di lungo corso",
-        "sub": "From the Marinai: whatever you've already paid is deducted",
+        "sub": "Complete certified path, with more time and studio filming",
         "img": "nave-capitani",
         "lead": "An autobiography you approve, with more time to explore your story, studio filming and an avatar. Three-dimensional rendering on request.",
         "tone": "red",
@@ -146,6 +146,8 @@ export const en: HomeContent = {
     "ricBtn": "University and research",
     "whoText": "Who leads the company, the Founders and the scientific team with the University of Padua.",
     "soundOn": "Turn on sound",
-    "soundOff": "Turn off sound"
+    "soundOff": "Turn off sound",
+    "videoPause": "Pause",
+    "videoResume": "Resume video"
   }
 };

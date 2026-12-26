@@ -11,7 +11,7 @@ export const fr: HomeContent = {
   "ladder": {
     "kicker": "Les parcours",
     "title": "Une échelle de trois échelons, avec les noms de la navigation.",
-    "intro": "Trois façons de vous raconter, aux noms inspirés de la navigation. Du Diario aux Marinai, ce que vous avez déjà dépensé est déduit ; des Marinai aux Capitani, il en va de même pour ce que vous avez déjà payé pour les Marinai.",
+    "intro": "Trois façons de vous raconter, aux noms inspirés de la navigation : Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
         "tag": "Échelon 1 · personnel · adultes",
@@ -32,7 +32,7 @@ export const fr: HomeContent = {
       {
         "tag": "Échelon 2 · parcours certifié",
         "name": "I marinai del tempo",
-        "sub": "Depuis le Diario : déduction de ce que vous avez déjà dépensé",
+        "sub": "Parcours certifié, guidé par le psychologue",
         "img": "nave-marinai",
         "lead": "Votre autobiographie, relue et approuvée par vous, avec un psychologue. Consultez-la à travers un avatar simple et partagez-la avec les personnes de votre choix.",
         "tone": "dark",
@@ -47,7 +47,7 @@ export const fr: HomeContent = {
       {
         "tag": "Échelon 3 · parcours certifié complet",
         "name": "I Capitani di lungo corso",
-        "sub": "Depuis les Marinai : déduction de ce que vous avez déjà payé",
+        "sub": "Parcours certifié complet, avec plus de temps et un tournage en studio",
         "img": "nave-capitani",
         "lead": "Une autobiographie approuvée par vous, davantage de temps pour approfondir votre histoire, des prises de vue en studio et un avatar. Modélisation tridimensionnelle sur demande.",
         "tone": "red",
@@ -146,6 +146,8 @@ export const fr: HomeContent = {
     "ricBtn": "Université et recherche",
     "whoText": "Ceux qui dirigent la société, les Founders et l'équipe scientifique avec l'Université de Padoue.",
     "soundOn": "Activer le son",
-    "soundOff": "Couper le son"
+    "soundOff": "Couper le son",
+    "videoPause": "Mettre en pause",
+    "videoResume": "Reprendre la vidéo"
   }
 };

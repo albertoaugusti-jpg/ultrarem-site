@@ -11,7 +11,7 @@ export const de: HomeContent = {
   "ladder": {
     "kicker": "Die Wege",
     "title": "Eine Leiter mit drei Stufen, mit den Namen der Seefahrt.",
-    "intro": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt. Beim Wechsel vom Diario zu den Marinai wird angerechnet, was du bereits für das Diario ausgegeben hast; von den Marinai zu den Capitani gilt dasselbe für das, was du bereits für die Marinai bezahlt hast.",
+    "intro": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt: Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
         "tag": "Stufe 1 · persönlich · ab 18 Jahren",
@@ -32,7 +32,7 @@ export const de: HomeContent = {
       {
         "tag": "Stufe 2 · zertifizierter Weg",
         "name": "I marinai del tempo",
-        "sub": "Vom Diario: Anrechnung dessen, was du bereits ausgegeben hast",
+        "sub": "Zertifizierter Weg, begleitet vom Psychologen",
         "img": "nave-marinai",
         "lead": "Deine Autobiografie, von dir geprüft und freigegeben, mit psychologischer Begleitung. Du erkundest sie über einen einfachen Avatar und teilst sie mit ausgewählten Menschen.",
         "tone": "dark",
@@ -47,7 +47,7 @@ export const de: HomeContent = {
       {
         "tag": "Stufe 3 · vollständiger zertifizierter Weg",
         "name": "I Capitani di lungo corso",
-        "sub": "Von den Marinai: Anrechnung dessen, was du bereits bezahlt hast",
+        "sub": "Vollständiger zertifizierter Weg, mit mehr Zeit und Studioaufnahmen",
         "img": "nave-capitani",
         "lead": "Eine von dir freigegebene Autobiografie, mit mehr Zeit für deine Geschichte, Studioaufnahmen und Avatar. Dreidimensionale Ausarbeitung auf Anfrage.",
         "tone": "red",
@@ -146,6 +146,8 @@ export const de: HomeContent = {
     "ricBtn": "Universität und Forschung",
     "whoText": "Wer die Gesellschaft leitet, die Founder und das wissenschaftliche Team mit der Universität Padua.",
     "soundOn": "Ton einschalten",
-    "soundOff": "Ton ausschalten"
+    "soundOff": "Ton ausschalten",
+    "videoPause": "Pausieren",
+    "videoResume": "Video fortsetzen"
   }
 };

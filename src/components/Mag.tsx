@@ -47,16 +47,18 @@ export function Navbar() {
   const x = NAV_EXTRA[lang] ?? NAV_EXTRA.it;
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [loc]);
+  // "Imprese" e' un percorso quasi a se stante: non sta in fila con le altre voci,
+  // ha un riquadro suo a destra del menu (vedi bizItem piu' sotto).
   const links = [
-    { href: "/imprese", label: imprese[lang].nav },
     { href: "/il-progetto", label: d.nav.project },
-    { href: "/per-chi", label: d.nav.forWho },
     { href: "/come-funziona", label: d.nav.how },
+    { href: "/per-chi", label: d.nav.forWho },
     { href: "/ricerca", label: x.research },
     { href: "/storie", label: x.stories },
     { href: "/fondatori", label: x.founders },
     { href: "/contatti", label: d.nav.contact },
   ];
+  const biz = { href: "/imprese", label: imprese[lang].nav };
   const ls: CSSProperties = { fontFamily: NARROW, fontWeight: 700, fontSize: 12.5, letterSpacing: "0.13em", textTransform: "uppercase", textDecoration: "none", color: INK, cursor: "pointer", paddingBottom: 2 };
   const sel = (
     <select value={lang} onChange={e => setLang(e.target.value as typeof lang)} aria-label="Language" style={{ fontFamily: NARROW, fontWeight: 700, fontSize: 13, border: `1px solid ${INK}`, background: "#fff", color: INK, padding: "7px 8px", cursor: "pointer" }}>
@@ -67,21 +69,26 @@ export function Navbar() {
   const logo = <Link href="/"><img src="/img/rivista/logo.png" alt="UltraRem, Your memory is you" style={{ height: 54, width: "auto", cursor: "pointer", display: "block" }} /></Link>;
   const item = (l: { href: string; label: string }) => {
     const on = (loc.replace(/\/+$/, "") || "/") === l.href;
-    // L'area imprese ha un riquadro verde per essere riconoscibile nel menu.
-    const biz = l.href === "/imprese" ? { border: `2px solid ${STRIPES[0]}`, padding: "3px 8px", color: on ? "#fff" : STRIPES[0], background: on ? STRIPES[0] : "transparent" } : {};
     return (
       <Link key={l.href} href={l.href}>
-        <span style={{ ...ls, color: on ? RED : INK, borderBottom: on ? `2px solid ${RED}` : "2px solid transparent", ...biz }}>{l.label}</span>
+        <span style={{ ...ls, color: on ? RED : INK, borderBottom: on ? `2px solid ${RED}` : "2px solid transparent" }}>{l.label}</span>
       </Link>
     );
   };
+  // Riquadro verde a parte per "Imprese", distinto dal resto del menu.
+  const bizOn = (loc.replace(/\/+$/, "") || "/") === biz.href;
+  const bizItem = (
+    <Link href={biz.href}>
+      <span style={{ ...ls, border: `2px solid ${STRIPES[0]}`, padding: "3px 8px", color: bizOn ? "#fff" : STRIPES[0], background: bizOn ? STRIPES[0] : "transparent" }}>{biz.label}</span>
+    </Link>
+  );
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 50, background: "#fff", color: INK, borderBottom: `2px solid ${INK}` }}>
       <style>{NAV_CSS}</style>
       <div className="nv-wide" style={{ alignItems: "center", gap: 24, padding: `8px ${PAD}` }}>
         {logo}
         <nav style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", flex: 1 }}>{links.map(item)}</nav>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>{sel}{start}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>{bizItem}{sel}{start}</div>
       </div>
       <div className="nv-narrow" style={{ alignItems: "center", justifyContent: "space-between", padding: "8px 16px" }}>
         <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} style={{ width: 44, height: 44, border: `1px solid ${INK}`, background: "#fff", color: INK, fontSize: 22, cursor: "pointer", lineHeight: 1 }}>{open ? "✕" : "☰"}</button>
@@ -90,6 +97,7 @@ export function Navbar() {
       </div>
       {open && (
         <div className="nv-narrow" style={{ flexDirection: "column", alignItems: "flex-start", gap: 14, padding: "14px 20px 20px", borderTop: `1px solid ${INK}` }}>
+          {bizItem}
           {links.map(item)}
           {sel}
         </div>

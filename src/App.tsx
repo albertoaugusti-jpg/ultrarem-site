@@ -140,6 +140,8 @@ function Router() {
       <Route path="/percorsi" component={ComeFunziona} />
       <Route path="/percorsi/:slug" component={Percorso} />
       <Route path="/ricerca" component={Ricerca} />
+      {/* Vecchio indirizzo dell'articolo sul regalo ai genitori, prima che si togliesse il riferimento al Natale. */}
+      <Route path="/guide/regalo-genitori-anziani-natale">{() => <Redirect to="/guide/regalo-per-genitori-anziani" />}</Route>
       <Route path="/guide/:slug" component={Guida} />
       <Route path="/imprese" component={Imprese} />
       <Route path="/storie" component={Storie} />
