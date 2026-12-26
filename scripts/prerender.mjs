@@ -29,7 +29,7 @@ for (const path of paths) {
   await mkdir(dir, { recursive: true });
   await writeFile(dir + (path === "/404" ? "/404.html" : "/index.html"), html);
 }
-await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(seoPages).map(path => `<url><loc>${escape(getSeo(path).canonical)}</loc></url>`).join("")}</urlset>\n`);
+await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(seoPages).filter(path => getSeo(path).index).map(path => `<url><loc>${escape(getSeo(path).canonical)}</loc></url>`).join("")}</urlset>\n`);
 await writeFile("dist/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://ultrarem.eu/sitemap.xml\n");
 const renderYaml = await readFile("render.yaml", "utf8");
 const missing = Object.keys(seoPages).filter(p => p !== "/" && !renderYaml.includes(`source: ${p}\n`));

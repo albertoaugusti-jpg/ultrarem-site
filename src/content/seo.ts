@@ -14,12 +14,14 @@ export const seoPages: Record<string, { title: string; description: string }> = 
   "/fondatori": { title: "Le persone dietro UltraRem | Fondatori e squadra", description: "Conosci le persone che costruiscono UltraRem e il loro lavoro per raccogliere e custodire autobiografie fedeli alla volontà di chi si racconta." },
   "/contatti": { title: "Contatta UltraRem | Informazioni sui percorsi autobiografici", description: "Hai domande sul Diario di bordo o sui percorsi autobiografici UltraRem? Contattaci per capire come cominciare a raccontare la tua storia." },
 };
+// Pagine raggiungibili ma escluse da Google (contenuto quasi tutto interattivo).
+const noindex = new Set(["/avatar"]);
 export const aliases: Record<string, string> = { "/percorsi": "/come-funziona", "/incontra": "/avatar" };
 export function getSeo(path: string) {
   const clean = path.replace(/\/+$/, "") || "/";
   const canonicalPath = aliases[clean] || clean;
   const page = seoPages[canonicalPath];
-  return { title: page?.title || "Pagina non disponibile | UltraRem", description: page?.description || "Esplora UltraRem e i percorsi per raccontare la tua storia.", canonical: ORIGIN + (canonicalPath === "/" ? "/" : canonicalPath + "/"), index: Boolean(page) };
+  return { title: page?.title || "Pagina non disponibile | UltraRem", description: page?.description || "Esplora UltraRem e i percorsi per raccontare la tua storia.", canonical: ORIGIN + (canonicalPath === "/" ? "/" : canonicalPath + "/"), index: Boolean(page) && !noindex.has(canonicalPath) };
 }
 export function structuredData(path: string) {
   const meta = getSeo(path);
