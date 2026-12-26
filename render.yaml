@@ -73,7 +73,10 @@ services:
         destination: /contatti/
       - type: redirect
         source: /guide/regalo-genitori-anziani-natale
-        destination: /guide/regalo-genitori-anziani-natale/
+        destination: /guide/regalo-per-genitori-anziani/
+      - type: redirect
+        source: /guide/regalo-genitori-anziani-natale/
+        destination: /guide/regalo-per-genitori-anziani/
       - type: redirect
         source: /guide/domande-da-fare-ai-nonni
         destination: /guide/domande-da-fare-ai-nonni/
