@@ -1,7 +1,7 @@
 export const ORIGIN = "https://ultrarem.eu";
 export const seoPages: Record<string, { title: string; description: string }> = {
-  "/": { title: "UltraRem | La tua autobiografia interattiva", description: "Racconta la tua vita con UltraRem. Raccogli ricordi, esperienze e pensieri in un’autobiografia da rileggere, approvare ed esplorare con le tue domande." },
-  "/il-progetto": { title: "Autobiografia interattiva: che cos’è | UltraRem", description: "Come nasce un’autobiografia interattiva: il racconto, la tua approvazione e le domande. Scopri il progetto UltraRem e il ruolo dell’intelligenza artificiale." },
+  "/": { title: "UltraRem | La tua autobiografia interattiva", description: "Racconta la tua vita con UltraRem: ricordi, esperienze e pensieri in un’autobiografia digitale da rileggere, approvare ed esplorare con le tue domande." },
+  "/il-progetto": { title: "Autobiografia digitale e interattiva: che cos’è | UltraRem", description: "Come nasce un’autobiografia digitale e interattiva: il racconto, la tua approvazione e le domande. Il progetto UltraRem e il ruolo dell’intelligenza artificiale." },
   "/per-chi": { title: "Raccontare la propria vita e trasmettere esperienze | UltraRem", description: "Per chi vuole raccogliere ricordi, raccontare una vita di lavoro o condividere la propria storia con la famiglia. Trova il tuo percorso UltraRem." },
   "/come-funziona": { title: "Come creare la tua autobiografia interattiva | UltraRem", description: "Dal Diario di bordo ai percorsi con lo psicologo: scopri come raccogliere, approvare e consultare la tua autobiografia e cosa comprende ogni percorso." },
   "/percorsi/diario-di-bordo": { title: "Diario di bordo: il diario che si scrive parlando | UltraRem", description: "Raccogli ricordi, pensieri e idee in un diario personale da consultare in chat o a voce. Senza volto, con voce propria non clonata e quaderno PDF." },
