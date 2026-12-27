@@ -378,7 +378,7 @@ export default function Home() {
             cursor: "pointer",
           }}
         >
-          <source src="/video/ultrarem-interviste-hero.mp4" type="video/mp4" />
+          <source src="/video/ultrarem-interviste-hero.mp4?v=2" type="video/mp4" />
         </video>
 
         <div
