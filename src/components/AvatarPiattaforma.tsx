@@ -9,16 +9,24 @@ export default function AvatarPiattaforma({ larga = false }: { larga?: boolean }
   const ref = useRef<HTMLIFrameElement>(null);
   const [finestra, setFinestra] = useState(""); // nota solo nel browser: la pagina è generata prima
   const [altezza, setAltezza] = useState(larga ? 620 : 900);
+  const [schermo, setSchermo] = useState(false); // sul telefono la conversazione è a tutto schermo
 
   useEffect(() => {
     setFinestra(`${window.innerWidth}x${window.innerHeight}`);
     const ascolta = (e: MessageEvent) => {
+      if (e.source !== ref.current?.contentWindow) return;
       const h = Number(e.data?.ultraremAltezza);
-      if (e.source === ref.current?.contentWindow && h > 0) setAltezza(h);
+      if (h > 0) setAltezza(h);
+      if (typeof e.data?.ultraremSchermo === "boolean") setSchermo(e.data.ultraremSchermo);
     };
     window.addEventListener("message", ascolta);
     return () => window.removeEventListener("message", ascolta);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = schermo ? "hidden" : "";
+    return () => { document.documentElement.style.overflow = ""; };
+  }, [schermo]);
 
   return (
     <iframe
@@ -26,7 +34,7 @@ export default function AvatarPiattaforma({ larga = false }: { larga?: boolean }
       title="Avatar di Alberto Augusti"
       allow="microphone; autoplay"
       src={finestra ? `${AVATAR_URL}?dentro=1&lang=${lang}&finestra=${finestra}${larga ? "&forma=larga" : ""}` : undefined}
-      style={{ display: "block", width: "100%", maxWidth: 960, margin: larga ? undefined : "0 auto", height: altezza, border: 0 }}
+      style={schermo ? { position: "fixed", inset: 0, zIndex: 9999, width: "100%", height: "100dvh", border: 0 } : { display: "block", width: "100%", maxWidth: 960, margin: larga ? undefined : "0 auto", height: altezza, border: 0 }}
     />
   );
 }
