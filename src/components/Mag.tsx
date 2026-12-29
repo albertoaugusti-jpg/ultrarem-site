@@ -85,7 +85,7 @@ export function Navbar() {
     </select>
   );
   const start = <Link href="/contatti"><span style={{ ...btn(RED, "#fff"), padding: "8px 18px", minHeight: 38 }}>{x.start}</span></Link>;
-  const logo = <Link href="/"><img src="/img/rivista/logo.png" alt="UltraRem, Your memory is you" data-gold-thread-logo="1" style={{ height: 54, width: "auto", cursor: "pointer", display: "block" }} /></Link>;
+  const logo = <Link href="/"><img src="/img/rivista/logo.png" alt="UltraRem, Your memory is you" style={{ height: 54, width: "auto", cursor: "pointer", display: "block" }} /></Link>;
   const item = (l: { href: string; label: string }) => {
     const on = (loc.replace(/\/+$/, "") || "/") === l.href;
     return (
@@ -169,97 +169,6 @@ export function Footer() {
   );
 }
 
-// --- Il filo d'oro: un unico tratto che parte dal logo e scende per tutta la
-// pagina, sopra ogni sezione (anche sopra la testata), come firma grafica del
-// sito. Non e' agganciato alle illustrazioni (impossibile seguirle pixel per
-// pixel su ogni pagina e risoluzione): e' un filo a se', continuo e organico,
-// nello stesso oro delle illustrazioni.
-function catmullRomToBezier(points: { x: number; y: number }[]): string {
-  if (points.length < 2) return "";
-  let d = `M ${points[0].x} ${points[0].y}`;
-  for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[i === 0 ? i : i - 1];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
-    const c1x = p1.x + (p2.x - p0.x) / 6;
-    const c1y = p1.y + (p2.y - p0.y) / 6;
-    const c2x = p2.x - (p3.x - p1.x) / 6;
-    const c2y = p2.y - (p3.y - p1.y) / 6;
-    d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
-  }
-  return d;
-}
-
-function getOffsetRelativeTo(el: HTMLElement, ancestor: HTMLElement): { x: number; y: number } {
-  let x = 0, y = 0, node: HTMLElement | null = el;
-  while (node && node !== ancestor) {
-    x += node.offsetLeft;
-    y += node.offsetTop;
-    node = node.offsetParent as HTMLElement | null;
-  }
-  return { x, y };
-}
-
-function GoldThread({ rootId }: { rootId: string }) {
-  const [box, setBox] = useState<{ w: number; h: number; startX: number } | null>(null);
-
-  useEffect(() => {
-    const container = document.getElementById(rootId);
-    if (!container) return;
-    const measure = () => {
-      const candidates = Array.from(document.querySelectorAll<HTMLElement>("[data-gold-thread-logo]"));
-      const logo = candidates.find((l) => l.offsetWidth > 0) || candidates[0];
-      const w = container.offsetWidth;
-      const h = container.offsetHeight;
-      if (!logo || !w || !h) return;
-      const pos = getOffsetRelativeTo(logo, container);
-      setBox({ w, h, startX: pos.x + logo.offsetWidth / 2 });
-    };
-    measure();
-    const ro = new ResizeObserver(() => measure());
-    ro.observe(container);
-    window.addEventListener("resize", measure);
-    const t = setTimeout(measure, 500); // dopo il caricamento di font/immagini, l'altezza puo' cambiare
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-      clearTimeout(t);
-    };
-  }, [rootId]);
-
-  if (!box) return null;
-  const { w, h, startX } = box;
-  const step = 140;
-  const waveAt = (y: number) => Math.sin(y / 420) * 46 + Math.sin(y / 170 + 1.3) * 22;
-  const points: { x: number; y: number }[] = [];
-  for (let y = 0; y < h; y += step) {
-    const ramp = Math.min(y / 260, 1);
-    points.push({ x: Math.min(Math.max(startX + waveAt(y) * ramp, 12), w - 12), y });
-  }
-  points.push({ x: Math.min(Math.max(startX + waveAt(h), 12), w - 12), y: h });
-
-  return (
-    <svg
-      width={w}
-      height={h}
-      viewBox={`0 0 ${w} ${h}`}
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 60 }}
-      aria-hidden="true"
-    >
-      <path
-        d={catmullRomToBezier(points)}
-        fill="none"
-        stroke={V_GOLD}
-        strokeWidth={3}
-        strokeLinecap="round"
-        opacity={0.85}
-        style={{ filter: "drop-shadow(0 0 7px rgba(242,193,78,0.55))" }}
-      />
-    </svg>
-  );
-}
-
 /* ---- blocchi di pagina ---- */
 export function Page({ children }: { children: ReactNode }) {
   useMagFonts();
@@ -270,15 +179,7 @@ export function Page({ children }: { children: ReactNode }) {
     const t = setTimeout(go, 60);
     return () => clearTimeout(t);
   }, [loc]);
-  return (
-    <div id="gold-thread-root" style={{ position: "relative", background: "#fff", color: INK, fontFamily: SERIF, fontSize: 18, lineHeight: 1.65, overflowX: "clip" }}>
-      <Stripes h={5} />
-      <Navbar />
-      {children}
-      <Footer />
-      <GoldThread rootId="gold-thread-root" />
-    </div>
-  );
+  return <div style={{ background: "#fff", color: INK, fontFamily: SERIF, fontSize: 18, lineHeight: 1.65, overflowX: "clip" }}><Stripes h={5} /><Navbar />{children}<Footer /></div>;
 }
 
 export function Wrap({ children }: { children: ReactNode }) {
