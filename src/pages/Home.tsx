@@ -530,7 +530,7 @@ export default function Home() {
         </section>
         ) : (
         <section style={{ background: V_RED }}>
-          <div style={{ ...grid(420, 0), alignItems: "start" }}>
+          <div style={grid(420, 0)}>
             <div
               style={{
                 display: "flex",
@@ -703,7 +703,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div style={{ position: "relative", overflow: "hidden", height: "clamp(260px, 42vw, 520px)", background: V_RED3 }}>
+            <div style={{ position: "relative", overflow: "hidden", minHeight: "clamp(260px, 42vw, 520px)", background: V_RED3 }}>
               <img
                 src="/img/rivista/tre-generazioni-cutout.png"
                 alt="Un bambino, un adulto e un anziano, uniti da un filo dorato"
