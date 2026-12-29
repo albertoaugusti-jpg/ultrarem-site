@@ -703,7 +703,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div style={{ position: "relative", overflow: "hidden", minHeight: "clamp(260px, 42vw, 520px)" }}>
+            <div style={{ position: "relative", overflow: "hidden", minHeight: "clamp(260px, 42vw, 520px)", background: V_RED3 }}>
               <img
                 src="/img/rivista/cover.jpg"
                 alt="Un uomo, bambino, adulto e anziano, uniti da un filo dorato"
@@ -712,7 +712,7 @@ export default function Home() {
                   inset: 0,
                   width: "100%",
                   height: "100%",
-                  objectFit: "cover",
+                  objectFit: "contain",
                   objectPosition: "right center",
                   display: "block",
                 }}
@@ -965,7 +965,7 @@ export default function Home() {
             }}
           >
             <div style={{ position: "relative", overflow: "hidden" }}>
-              <Photo name="home-viandante" ar="4 / 3" alt={viandanteAlt} frame={false} pos="center" />
+              <Photo name="home-viandante" ar="4 / 3" alt={viandanteAlt} frame={false} pos="right center" />
             </div>
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "40px 48px", maxWidth: 560 }}>
               <div style={vk(V_RED)}>{ui.ctaTitle}</div>
