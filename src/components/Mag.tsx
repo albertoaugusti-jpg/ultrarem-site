@@ -20,11 +20,24 @@ export const COURIER = "'Courier Prime', monospace";
 export function useMagFonts() {
   useEffect(() => {
     const id = "rivista-fonts";
-    if (document.getElementById(id)) return;
-    const l = document.createElement("link");
-    l.id = id; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poiret+One&family=Marcellus&family=Libre+Caslon+Text:ital@0;1&family=Courier+Prime:wght@400;700&display=swap";
-    document.head.appendChild(l);
+    if (!document.getElementById(id)) {
+      const l = document.createElement("link");
+      l.id = id; l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Caslon+Text:ital@0;1&family=Courier+Prime:wght@400;700&display=swap";
+      document.head.appendChild(l);
+    }
+    // Poiret One e Marcellus (titoli, menu, testo) sono ospitati nel sito stesso
+    // (public/fonts), non da Google Fonts: evita di dipendere da una cache esterna
+    // che non svuotiamo noi.
+    const idLocal = "rivista-fonts-locali";
+    if (document.getElementById(idLocal)) return;
+    const s = document.createElement("style");
+    s.id = idLocal;
+    s.textContent = `
+      @font-face { font-family: 'Poiret One'; src: url('/fonts/PoiretOne-Regular.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Marcellus'; src: url('/fonts/Marcellus-Regular.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    `;
+    document.head.appendChild(s);
   }, []);
 }
 

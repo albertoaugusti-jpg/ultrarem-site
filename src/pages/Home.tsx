@@ -684,6 +684,22 @@ export default function Home() {
                     {heroMuted ? ui.soundOn : ui.soundOff}
                   </button>
                 </div>
+
+                {/* Cartello vintage per spingere all'apertura del video (stesso punto
+                    di arrivo della tile "Guarda il video" più sotto nella pagina) */}
+                <Link href="/il-progetto#video">
+                  <img
+                    src="/img/rivista/guarda-video-btn.png"
+                    alt={ui.video}
+                    style={{
+                      display: "block",
+                      width: "min(230px, 100%)",
+                      height: "auto",
+                      cursor: "pointer",
+                      filter: "drop-shadow(0 6px 10px rgba(0,0,0,0.35))",
+                    }}
+                  />
+                </Link>
               </div>
             </div>
 
