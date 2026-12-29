@@ -23,6 +23,7 @@ import { useHome, SLUGS } from "@/content/useHome";
 import { useLang } from "@/lib/i18n";
 import { GuideBox } from "@/components/GuideBox";
 import { imprese } from "@/content/imprese";
+import { heroPref } from "@/lib/heroPref";
 
 const grid = (min: number, gap = 24): CSSProperties => ({
   display: "grid",
@@ -240,6 +241,18 @@ export default function Home() {
     const t = setTimeout(() => setTvOn(true), 3200);
     return () => clearTimeout(t);
   }, []);
+  // Una volta passato il cursore sulla TV, la hero torna alla versione precedente
+  // (senza TV) e ci resta per tutta la navigazione, finché non si ricarica la pagina.
+  const [oldHero, setOldHero] = useState(heroPref.oldHero);
+  const revertToOldHero = () => {
+    heroPref.oldHero = true;
+    setOldHero(true);
+  };
+  const [showHeroCover, setShowHeroCover] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setShowHeroCover(false), 2600);
+    return () => clearTimeout(t);
+  }, []);
   const toggleHeroSound = () => {
     const el = heroVideoRef.current;
     if (!el) return;
@@ -351,6 +364,171 @@ export default function Home() {
           </Wrap>
         </section>
 
+        {oldHero ? (
+        <section
+          style={{
+            position: "relative",
+            overflow: "hidden",
+            minHeight: "min(88vh, 780px)",
+            display: "flex",
+            alignItems: "flex-end",
+          }}
+        >
+          <video
+            ref={heroVideoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/img/rivista/cover.jpg"
+            onClick={toggleHeroPlayback}
+            onPlay={() => setHeroPaused(false)}
+            onPause={() => setHeroPaused(true)}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+              zIndex: 0,
+              cursor: "pointer",
+            }}
+          >
+            <source src="/video/ultrarem-interviste-hero.mp4?v=2" type="video/mp4" />
+          </video>
+
+          {/* L'illustrazione resta in vista qualche secondo prima di sfumare nel video,
+              così non viene bruciata subito dall'autoplay */}
+          <img
+            src="/img/rivista/cover.jpg"
+            alt=""
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+              zIndex: 1,
+              opacity: showHeroCover ? 1 : 0,
+              transition: "opacity 1400ms ease",
+              pointerEvents: "none",
+            }}
+          />
+
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(180deg, rgba(42,26,18,0.25) 0%, rgba(42,26,18,0.60) 65%, rgba(42,26,18,0.85) 100%)",
+              zIndex: 2,
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={toggleHeroPlayback}
+            aria-label={heroPaused ? ui.videoResume : ui.videoPause}
+            style={{
+              position: "absolute",
+              left: "clamp(16px,3vw,32px)",
+              bottom: "clamp(16px,3vw,32px)",
+              zIndex: 4,
+              ...vbtn("rgba(42,26,18,0.55)", V_CREAM, `1px solid ${V_GOLD}`),
+            }}
+          >
+            {heroPaused ? ui.videoResume : ui.videoPause}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleHeroSound}
+            aria-label={heroMuted ? ui.soundOn : ui.soundOff}
+            style={{
+              position: "absolute",
+              right: "clamp(16px,3vw,32px)",
+              bottom: "clamp(16px,3vw,32px)",
+              zIndex: 4,
+              ...vbtn("rgba(42,26,18,0.55)", V_CREAM, `1px solid ${V_GOLD}`),
+            }}
+          >
+            {heroMuted ? ui.soundOn : ui.soundOff}
+          </button>
+
+          <Wrap style={{ position: "relative", zIndex: 3, width: "100%", padding: "clamp(32px,6vw,72px) 0" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 18,
+                maxWidth: 760,
+                color: V_CREAM,
+              }}
+            >
+              <div style={vk(V_GOLD)}>{cover.kicker}</div>
+
+              <h1
+                style={{
+                  margin: 0,
+                  fontFamily: BODONI,
+                  fontWeight: 900,
+                  fontSize: "clamp(40px,5.6vw,72px)",
+                  lineHeight: 1,
+                  letterSpacing: -2,
+                }}
+              >
+                {cover.title}
+                <span
+                  style={{
+                    color: V_GOLD,
+                    fontStyle: "italic",
+                    fontWeight: 500,
+                  }}
+                >
+                  {cover.titleAccent}
+                </span>
+              </h1>
+
+              <p
+                style={{
+                  margin: 0,
+                  fontStyle: "italic",
+                  fontSize: 22,
+                }}
+              >
+                {cover.lead}
+              </p>
+
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: COURIER,
+                  fontWeight: 700,
+                  fontSize: 15,
+                  letterSpacing: "0.02em",
+                  borderLeft: `4px solid ${V_GOLD}`,
+                  paddingLeft: 14,
+                }}
+              >
+                {cover.what}
+              </p>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
+                <Link href="/il-progetto">
+                  <span style={vbtn(V_CREAM, V_INK)}>{ui.ctaProject}</span>
+                </Link>
+
+                <Link href="/il-progetto#avatar">
+                  <span style={vbtn("transparent", V_CREAM, `2px solid ${V_CREAM}`)}>{ui.talk}</span>
+                </Link>
+              </div>
+            </div>
+          </Wrap>
+        </section>
+        ) : (
         <section style={{ background: V_RED }}>
           <div style={grid(420, 0)}>
             <div
@@ -437,12 +615,15 @@ export default function Home() {
                         toggleHeroPlayback();
                       }
                     }}
-                    onMouseEnter={() => setTvHover(true)}
+                    onMouseEnter={() => {
+                      setTvHover(true);
+                      revertToOldHero();
+                    }}
                     onMouseLeave={() => setTvHover(false)}
                     onFocus={() => setTvHover(true)}
                     onBlur={() => setTvHover(false)}
                     style={{
-                      width: 210,
+                      width: 231,
                       flex: "0 0 auto",
                       cursor: "pointer",
                       transform: tvHover ? "scale(1.12)" : "scale(1)",
@@ -453,9 +634,9 @@ export default function Home() {
                         : "drop-shadow(0 8px 14px rgba(0,0,0,0.3))",
                     }}
                   >
-                    <div style={{ position: "relative", aspectRatio: "900 / 675" }}>
+                    <div style={{ position: "relative", aspectRatio: "900 / 728" }}>
                       <img
-                        src="/img/rivista/tv-vintage.jpg"
+                        src="/img/rivista/tv-vintage-cutout.png"
                         alt=""
                         aria-hidden="true"
                         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
@@ -463,10 +644,10 @@ export default function Home() {
                       <div
                         style={{
                           position: "absolute",
-                          left: "10.5%",
-                          top: "28%",
-                          width: "68.1%",
-                          height: "50.1%",
+                          left: "6.53%",
+                          top: "27.79%",
+                          width: "74.92%",
+                          height: "51.08%",
                           overflow: "hidden",
                           background: "#0c0c0c",
                         }}
@@ -523,6 +704,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        )}
 
         <section style={{ background: V_RED2, padding: "clamp(36px,6vw,64px) 0" }}>
           <Wrap>
