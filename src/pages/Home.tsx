@@ -16,8 +16,8 @@ import {
   V_GOLD,
   V_IVORY,
   V_INK,
-  LIBRE_CASLON,
   COURIER,
+  SERIF,
 } from "@/components/Mag";
 import { useHome, SLUGS } from "@/content/useHome";
 import { useLang } from "@/lib/i18n";
@@ -105,7 +105,7 @@ function Zone({
             style={{
               margin: "14px 0 24px",
               maxWidth: 760,
-              fontFamily: LIBRE_CASLON,
+              fontFamily: SERIF,
               fontSize: 17,
               lineHeight: 1.6,
             }}
@@ -208,7 +208,7 @@ function Tile({
       <p
         style={{
           margin: 0,
-          fontFamily: LIBRE_CASLON,
+          fontFamily: SERIF,
           fontSize: 17,
           lineHeight: 1.55,
           opacity: 0.9,
@@ -347,7 +347,7 @@ export default function Home() {
 
   return (
     <Page>
-      <div style={{ fontFamily: LIBRE_CASLON }}>
+      <div>
         {/* Area imprese in evidenza: fascia sotto il menu */}
         <section style={{ background: V_INK, color: V_CREAM }}>
           <Wrap>
