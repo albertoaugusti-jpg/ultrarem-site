@@ -777,28 +777,37 @@ export default function Home() {
               ))}
             </div>
 
-            <div style={{ maxWidth: 700, marginTop: 36, display: "flex", flexDirection: "column", gap: 14, fontSize: 19, lineHeight: 1.65, color: V_CREAM }}>
-              {chain.p.map((x) => (
-                <p key={x} style={{ margin: 0 }}>{x}</p>
-              ))}
-            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 36, marginTop: 36, alignItems: "flex-end" }}>
+              <div style={{ flex: "2 1 460px", display: "flex", flexDirection: "column", gap: 14 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 14, fontSize: 19, lineHeight: 1.65, color: V_CREAM }}>
+                  {chain.p.map((x) => (
+                    <p key={x} style={{ margin: 0 }}>{x}</p>
+                  ))}
+                </div>
 
-            <blockquote
-              style={{
-                margin: "36px 0 0",
-                maxWidth: 620,
-                borderLeft: `3px solid ${V_GOLD}`,
-                padding: "4px 24px",
-                fontFamily: BODONI,
-                fontStyle: "italic",
-                fontSize: "clamp(20px,2.6vw,27px)",
-                lineHeight: 1.3,
-                color: V_CREAM,
-              }}
-            >
-              {chain.quote.text}
-              <footer style={{ ...kicker(V_GOLD), fontStyle: "normal", marginTop: 12 }}>{chain.quote.by}</footer>
-            </blockquote>
+                <blockquote
+                  style={{
+                    margin: "22px 0 0",
+                    borderLeft: `3px solid ${V_GOLD}`,
+                    padding: "4px 24px",
+                    fontFamily: BODONI,
+                    fontStyle: "italic",
+                    fontSize: "clamp(20px,2.6vw,27px)",
+                    lineHeight: 1.3,
+                    color: V_CREAM,
+                  }}
+                >
+                  {chain.quote.text}
+                  <footer style={{ ...kicker(V_GOLD), fontStyle: "normal", marginTop: 12 }}>{chain.quote.by}</footer>
+                </blockquote>
+              </div>
+
+              <img
+                src="/img/rivista/erikson-cutout.png"
+                alt="Ritratto in stile vintage di un anziano signore con farfallino bolo"
+                style={{ flex: "1 1 220px", maxWidth: 280, width: "100%", height: "auto", display: "block", alignSelf: "flex-end" }}
+              />
+            </div>
           </Wrap>
         </section>
 
