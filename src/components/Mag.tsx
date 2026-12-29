@@ -11,13 +11,19 @@ export const BODONI = "'Bodoni Moda', serif";
 export const SERIF = "'Source Serif 4', serif";
 export const PAD = "clamp(20px, 4vw, 48px)";
 
+// --- Palette "Vintage" (solo per la home, per ora: le altre pagine restano con i token sopra) ---
+export const V_RED = "#8B0E08", V_RED2 = "#7F0702", V_RED3 = "#93130A";
+export const V_CREAM = "#F3E6CC", V_GOLD = "#F2C14E", V_IVORY = "#F1E4C8", V_INK = "#2A1A12";
+export const LIBRE_CASLON = "'Libre Caslon Text', serif";
+export const COURIER = "'Courier Prime', monospace";
+
 export function useMagFonts() {
   useEffect(() => {
     const id = "rivista-fonts";
     if (document.getElementById(id)) return;
     const l = document.createElement("link");
     l.id = id; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Caslon+Text:ital@0;1&family=Courier+Prime:wght@400;700&display=swap";
     document.head.appendChild(l);
   }, []);
 }
@@ -219,9 +225,9 @@ export function Quote({ children, by }: { children: ReactNode; by?: string }) {
   );
 }
 
-export function Photo({ name, ar, pos = "center", alt = "" }: { name: string; ar: string; pos?: string; alt?: string }) {
+export function Photo({ name, ar, pos = "center", alt = "", frame = true }: { name: string; ar: string; pos?: string; alt?: string; frame?: boolean }) {
   return (
-    <div style={{ aspectRatio: ar, overflow: "hidden", border: `1px solid ${INK}`, boxSizing: "border-box" }}>
+    <div style={{ aspectRatio: ar, overflow: "hidden", border: frame ? `1px solid ${INK}` : "none", boxSizing: "border-box" }}>
       <img src={`/img/rivista/${name}.jpg`} alt={alt} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, display: "block" }} />
     </div>
   );
