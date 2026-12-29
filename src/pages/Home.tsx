@@ -727,7 +727,7 @@ export default function Home() {
 
             <div style={grid(250, 2)}>
               {chain.f.map(([name, text, alt], i) => (
-                <figure key={name} style={{ margin: 0, position: "relative", minWidth: 0 }}>
+                <figure key={name} style={{ margin: 0, position: "relative", minWidth: 0, border: `3px solid ${V_GOLD}`, boxSizing: "border-box" }}>
                   <Photo name={chainImg[i]} ar="3 / 4" alt={alt} frame={false} />
                   <figcaption
                     style={{
