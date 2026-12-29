@@ -705,15 +705,15 @@ export default function Home() {
 
             <div style={{ position: "relative", overflow: "hidden", height: "clamp(260px, 42vw, 520px)", background: V_RED3 }}>
               <img
-                src="/img/rivista/cover.jpg"
-                alt="Un uomo, bambino, adulto e anziano, uniti da un filo dorato"
+                src="/img/rivista/tre-generazioni-cutout.png"
+                alt="Un bambino, un adulto e un anziano, uniti da un filo dorato"
                 style={{
                   position: "absolute",
                   inset: 0,
                   width: "100%",
                   height: "100%",
-                  objectFit: "cover",
-                  objectPosition: "right center",
+                  objectFit: "contain",
+                  objectPosition: "right bottom",
                   display: "block",
                 }}
               />
