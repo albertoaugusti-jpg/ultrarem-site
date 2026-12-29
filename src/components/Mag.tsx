@@ -5,10 +5,10 @@ import { imprese } from "@/content/imprese";
 
 export const RED = "#c8102e", INK = "#111", GREY = "#6b6b6b", PALE = "#f2f2f2";
 export const STRIPES = ["#3d7a6b", "#c8102e", "#c4522a", "#e8a820"];
-export const NARROW = "'Archivo Narrow', sans-serif";
+export const NARROW = "'Marcellus', serif";
 export const BLACK = "'Archivo Black', sans-serif";
-export const BODONI = "'Bodoni Moda', serif";
-export const SERIF = "'Source Serif 4', serif";
+export const BODONI = "'Poiret One', cursive";
+export const SERIF = "'Marcellus', serif";
 export const PAD = "clamp(20px, 4vw, 48px)";
 
 // --- Palette "Vintage" (solo per la home, per ora: le altre pagine restano con i token sopra) ---
@@ -23,7 +23,7 @@ export function useMagFonts() {
     if (document.getElementById(id)) return;
     const l = document.createElement("link");
     l.id = id; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Caslon+Text:ital@0;1&family=Courier+Prime:wght@400;700&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poiret+One&family=Marcellus&family=Libre+Caslon+Text:ital@0;1&family=Courier+Prime:wght@400;700&display=swap";
     document.head.appendChild(l);
   }, []);
 }

@@ -48,7 +48,7 @@ const T = {
 export default function Contatti() {
   const { lang } = useLang();
   const t = (T as Record<string, typeof T.it>)[lang] ?? T.it;
-  const big = { fontFamily: "'Bodoni Moda', serif", fontWeight: 900, fontSize: 24, lineHeight: 1.15, color: INK, textDecoration: "none", wordBreak: "break-word" as const };
+  const big = { fontFamily: "'Poiret One', cursive", fontWeight: 900, fontSize: 24, lineHeight: 1.15, color: INK, textDecoration: "none", wordBreak: "break-word" as const };
   const map = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const sede = (label: string, lines: string[], red = false) => (
     <Card k={label} t={lines[0]} red={red}>
