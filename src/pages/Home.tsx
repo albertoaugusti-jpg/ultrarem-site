@@ -410,7 +410,7 @@ export default function Home() {
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              objectPosition: "center",
+              objectPosition: "right center",
               zIndex: 1,
               opacity: showHeroCover ? 1 : 0,
               transition: "opacity 1400ms ease",
@@ -697,7 +697,7 @@ export default function Home() {
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
-                  objectPosition: "center",
+                  objectPosition: "right center",
                   display: "block",
                 }}
               />
