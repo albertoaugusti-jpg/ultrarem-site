@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "wouter";
 import {
@@ -235,6 +235,11 @@ export default function Home() {
   const [heroMuted, setHeroMuted] = useState(true);
   const [heroPaused, setHeroPaused] = useState(false);
   const [tvHover, setTvHover] = useState(false);
+  const [tvOn, setTvOn] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setTvOn(true), 3200);
+    return () => clearTimeout(t);
+  }, []);
   const toggleHeroSound = () => {
     const el = heroVideoRef.current;
     if (!el) return;
@@ -347,7 +352,7 @@ export default function Home() {
         </section>
 
         <section style={{ background: V_RED }}>
-          <div style={{ ...grid(420, 0), minHeight: "min(78vh, 680px)" }}>
+          <div style={grid(420, 0)}>
             <div
               style={{
                 display: "flex",
@@ -358,68 +363,150 @@ export default function Home() {
                 color: V_CREAM,
               }}
             >
-            <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 620 }}>
-              <div style={vk(V_GOLD)}>{cover.kicker}</div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 620 }}>
+                <div style={vk(V_GOLD)}>{cover.kicker}</div>
 
-              <h1
-                style={{
-                  margin: 0,
-                  fontFamily: BODONI,
-                  fontWeight: 900,
-                  fontSize: "clamp(36px,4.6vw,64px)",
-                  lineHeight: 1,
-                  letterSpacing: -2,
-                }}
-              >
-                {cover.title}
-                <span
+                <h1
                   style={{
-                    color: V_GOLD,
-                    fontStyle: "italic",
-                    fontWeight: 500,
+                    margin: 0,
+                    fontFamily: BODONI,
+                    fontWeight: 900,
+                    fontSize: "clamp(36px,4.6vw,64px)",
+                    lineHeight: 1,
+                    letterSpacing: -2,
                   }}
                 >
-                  {cover.titleAccent}
-                </span>
-              </h1>
+                  {cover.title}
+                  <span
+                    style={{
+                      color: V_GOLD,
+                      fontStyle: "italic",
+                      fontWeight: 500,
+                    }}
+                  >
+                    {cover.titleAccent}
+                  </span>
+                </h1>
 
-              <p
-                style={{
-                  margin: 0,
-                  fontStyle: "italic",
-                  fontSize: 21,
-                }}
-              >
-                {cover.lead}
-              </p>
+                <p
+                  style={{
+                    margin: 0,
+                    fontStyle: "italic",
+                    fontSize: 21,
+                  }}
+                >
+                  {cover.lead}
+                </p>
 
-              <p
-                style={{
-                  margin: 0,
-                  fontFamily: COURIER,
-                  fontWeight: 700,
-                  fontSize: 15,
-                  letterSpacing: "0.02em",
-                  borderLeft: `4px solid ${V_GOLD}`,
-                  paddingLeft: 14,
-                }}
-              >
-                {cover.what}
-              </p>
+                <p
+                  style={{
+                    margin: 0,
+                    fontFamily: COURIER,
+                    fontWeight: 700,
+                    fontSize: 15,
+                    letterSpacing: "0.02em",
+                    borderLeft: `4px solid ${V_GOLD}`,
+                    paddingLeft: 14,
+                  }}
+                >
+                  {cover.what}
+                </p>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
-                <Link href="/il-progetto">
-                  <span style={vbtn(V_CREAM, V_INK)}>{ui.ctaProject}</span>
-                </Link>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
+                  <Link href="/il-progetto">
+                    <span style={vbtn(V_CREAM, V_INK)}>{ui.ctaProject}</span>
+                  </Link>
 
-                <Link href="/il-progetto#avatar">
-                  <span style={vbtn("transparent", V_CREAM, `2px solid ${V_CREAM}`)}>{ui.talk}</span>
-                </Link>
+                  <Link href="/il-progetto#avatar">
+                    <span style={vbtn("transparent", V_CREAM, `2px solid ${V_CREAM}`)}>{ui.talk}</span>
+                  </Link>
+                </div>
+
+                {/* Televisione vintage con il video vero dentro: qui sotto, non sopra
+                    l'illustrazione, così non la copre. Lo schermo resta spento qualche
+                    secondo e poi si accende con una dissolvenza. */}
+                <div style={{ display: "flex", alignItems: "flex-end", gap: 14, marginTop: 10 }}>
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={heroPaused ? ui.videoResume : ui.videoPause}
+                    onClick={toggleHeroPlayback}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        toggleHeroPlayback();
+                      }
+                    }}
+                    onMouseEnter={() => setTvHover(true)}
+                    onMouseLeave={() => setTvHover(false)}
+                    onFocus={() => setTvHover(true)}
+                    onBlur={() => setTvHover(false)}
+                    style={{
+                      width: 210,
+                      flex: "0 0 auto",
+                      cursor: "pointer",
+                      transform: tvHover ? "scale(1.12)" : "scale(1)",
+                      transformOrigin: "bottom left",
+                      transition: "transform 350ms ease",
+                      filter: tvHover
+                        ? "drop-shadow(0 16px 26px rgba(0,0,0,0.45))"
+                        : "drop-shadow(0 8px 14px rgba(0,0,0,0.3))",
+                    }}
+                  >
+                    <div style={{ position: "relative", aspectRatio: "900 / 675" }}>
+                      <img
+                        src="/img/rivista/tv-vintage.jpg"
+                        alt=""
+                        aria-hidden="true"
+                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: "10.5%",
+                          top: "28%",
+                          width: "68.1%",
+                          height: "50.1%",
+                          overflow: "hidden",
+                          background: "#0c0c0c",
+                        }}
+                      >
+                        <video
+                          ref={heroVideoRef}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          onPlay={() => setHeroPaused(false)}
+                          onPause={() => setHeroPaused(true)}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            display: "block",
+                            opacity: tvOn ? 1 : 0,
+                            transition: "opacity 1200ms ease",
+                          }}
+                        >
+                          <source src="/video/ultrarem-interviste-hero.mp4?v=2" type="video/mp4" />
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={toggleHeroSound}
+                    aria-label={heroMuted ? ui.soundOn : ui.soundOff}
+                    style={{ ...vbtn("transparent", V_CREAM, `1px solid ${V_CREAM}`), fontSize: 11, padding: "7px 10px" }}
+                  >
+                    {heroMuted ? ui.soundOn : ui.soundOff}
+                  </button>
+                </div>
               </div>
             </div>
-            </div>
 
-            <div style={{ position: "relative", overflow: "visible" }}>
+            <div style={{ position: "relative", overflow: "hidden", minHeight: "clamp(260px, 42vw, 520px)" }}>
               <img
                 src="/img/rivista/cover.jpg"
                 alt="Un uomo, bambino, adulto e anziano, uniti da un filo dorato"
@@ -433,92 +520,6 @@ export default function Home() {
                   display: "block",
                 }}
               />
-
-              {/* Televisione vintage: dentro lo schermo, vero estratto del video.
-                  Si ingrandisce al passaggio del mouse (o al tocco, sul tablet). */}
-              <div
-                role="button"
-                tabIndex={0}
-                aria-label={heroPaused ? ui.videoResume : ui.videoPause}
-                onClick={toggleHeroPlayback}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggleHeroPlayback();
-                  }
-                }}
-                onMouseEnter={() => setTvHover(true)}
-                onMouseLeave={() => setTvHover(false)}
-                onFocus={() => setTvHover(true)}
-                onBlur={() => setTvHover(false)}
-                style={{
-                  position: "absolute",
-                  right: "6%",
-                  bottom: "6%",
-                  width: "min(300px, 52%)",
-                  cursor: "pointer",
-                  transform: tvHover ? "scale(1.45)" : "scale(1)",
-                  transformOrigin: "bottom right",
-                  transition: "transform 450ms cubic-bezier(.2,.8,.2,1)",
-                  zIndex: 2,
-                  filter: tvHover
-                    ? "drop-shadow(0 22px 34px rgba(0,0,0,0.5))"
-                    : "drop-shadow(0 10px 18px rgba(0,0,0,0.35))",
-                }}
-              >
-                <div style={{ position: "relative", aspectRatio: "900 / 675" }}>
-                  <img
-                    src="/img/rivista/tv-vintage.jpg"
-                    alt=""
-                    aria-hidden="true"
-                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
-                  />
-                  <div
-                    style={{
-                      position: "absolute",
-                      left: "10.5%",
-                      top: "28%",
-                      width: "68.1%",
-                      height: "50.1%",
-                      overflow: "hidden",
-                      background: "#000",
-                    }}
-                  >
-                    <video
-                      ref={heroVideoRef}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      onPlay={() => setHeroPaused(false)}
-                      onPause={() => setHeroPaused(true)}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                    >
-                      <source src="/video/ultrarem-interviste-hero.mp4?v=2" type="video/mp4" />
-                    </video>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleHeroSound();
-                  }}
-                  aria-label={heroMuted ? ui.soundOn : ui.soundOff}
-                  style={{
-                    position: "absolute",
-                    left: -8,
-                    bottom: -14,
-                    ...vbtn(V_INK, V_CREAM, `1px solid ${V_GOLD}`),
-                    padding: "5px 9px",
-                    fontSize: 11,
-                    minHeight: 0,
-                  }}
-                >
-                  {heroMuted ? ui.soundOn : ui.soundOff}
-                </button>
-              </div>
             </div>
           </div>
         </section>
