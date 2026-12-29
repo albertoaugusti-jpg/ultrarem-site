@@ -687,7 +687,18 @@ export default function Home() {
 
                 {/* Cartello vintage per spingere all'apertura del video (stesso punto
                     di arrivo della tile "Guarda il video" più sotto nella pagina) */}
-                <Link href="/il-progetto#video">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-label={ui.video}
+                  onClick={revertToOldHero}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      revertToOldHero();
+                    }
+                  }}
+                >
                   <img
                     src="/img/rivista/guarda-video-btn.png"
                     alt={ui.video}
@@ -699,7 +710,7 @@ export default function Home() {
                       filter: "drop-shadow(0 6px 10px rgba(0,0,0,0.35))",
                     }}
                   />
-                </Link>
+                </div>
               </div>
             </div>
 
