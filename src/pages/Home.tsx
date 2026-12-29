@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "wouter";
 import {
@@ -234,6 +234,11 @@ export default function Home() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [heroMuted, setHeroMuted] = useState(true);
   const [heroPaused, setHeroPaused] = useState(false);
+  const [showHeroCover, setShowHeroCover] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setShowHeroCover(false), 2600);
+    return () => clearTimeout(t);
+  }, []);
   const toggleHeroSound = () => {
     const el = heroVideoRef.current;
     if (!el) return;
@@ -378,13 +383,33 @@ export default function Home() {
             <source src="/video/ultrarem-interviste-hero.mp4?v=2" type="video/mp4" />
           </video>
 
+          {/* L'illustrazione resta in vista qualche secondo prima di sfumare nel video,
+              così non viene bruciata subito dall'autoplay */}
+          <img
+            src="/img/rivista/cover.jpg"
+            alt=""
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+              zIndex: 1,
+              opacity: showHeroCover ? 1 : 0,
+              transition: "opacity 1400ms ease",
+              pointerEvents: "none",
+            }}
+          />
+
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
                 "linear-gradient(180deg, rgba(42,26,18,0.25) 0%, rgba(42,26,18,0.60) 65%, rgba(42,26,18,0.85) 100%)",
-              zIndex: 1,
+              zIndex: 2,
             }}
           />
 
@@ -396,7 +421,7 @@ export default function Home() {
               position: "absolute",
               left: "clamp(16px,3vw,32px)",
               bottom: "clamp(16px,3vw,32px)",
-              zIndex: 3,
+              zIndex: 4,
               ...vbtn("rgba(42,26,18,0.55)", V_CREAM, `1px solid ${V_GOLD}`),
             }}
           >
@@ -411,14 +436,14 @@ export default function Home() {
               position: "absolute",
               right: "clamp(16px,3vw,32px)",
               bottom: "clamp(16px,3vw,32px)",
-              zIndex: 3,
+              zIndex: 4,
               ...vbtn("rgba(42,26,18,0.55)", V_CREAM, `1px solid ${V_GOLD}`),
             }}
           >
             {heroMuted ? ui.soundOn : ui.soundOff}
           </button>
 
-          <Wrap style={{ position: "relative", zIndex: 2, width: "100%", padding: "clamp(32px,6vw,72px) 0" }}>
+          <Wrap style={{ position: "relative", zIndex: 3, width: "100%", padding: "clamp(32px,6vw,72px) 0" }}>
             <div
               style={{
                 display: "flex",
