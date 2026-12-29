@@ -293,7 +293,7 @@ export default function Home() {
         "Di Kunta Kinte ci è arrivato il nome perché un griot lo ripeté per due secoli. Poi la pagina e la stampa hanno moltiplicato le parole, a costo di separarle dalla voce e dal volto di chi le aveva dette.",
         "Oggi l'intelligenza artificiale permette di rimettere insieme ciò che i secoli avevano diviso: un racconto che fai tu, da vivo, con le tue parole, la tua voce e il tuo volto, e a cui chi verrà potrà fare domande.",
       ],
-      quote: { text: "Una parte di noi passa agli altri, e poi ancora ad altri.", by: "Irvin Yalom, psichiatra" },
+      quote: { text: "La cura di stabilire e guidare la generazione che viene dopo di noi.", by: "Erik Erikson, psicologo" },
     },
     en: {
       k: "Telling a life is ancient",
@@ -308,7 +308,7 @@ export default function Home() {
         "We know Kunta Kinte's name because a griot repeated it for two centuries. Then the page and the printing press multiplied words, at the cost of separating them from the voice and face of those who had spoken them.",
         "Today artificial intelligence can put back together what the centuries had divided: a story you tell yourself, while you are alive, in your own words, voice and face, and that those who come after can ask questions of.",
       ],
-      quote: { text: "Some piece of ourselves gets passed on and on and on.", by: "Irvin Yalom, psychiatrist" },
+      quote: { text: "Concern for establishing and guiding the next generation.", by: "Erik Erikson, psychologist" },
     },
     fr: {
       k: "Se raconter est ancien",
@@ -323,7 +323,7 @@ export default function Home() {
         "Le nom de Kunta Kinte nous est parvenu parce qu'un griot l'a répété pendant deux siècles. Puis la page et l'imprimerie ont multiplié les mots, au prix de les séparer de la voix et du visage de ceux qui les avaient prononcés.",
         "Aujourd'hui, l'intelligence artificielle permet de réunir ce que les siècles avaient séparé : un récit que vous faites vous-même, de votre vivant, avec vos mots, votre voix et votre visage, et auquel ceux qui viendront pourront poser des questions.",
       ],
-      quote: { text: "Une part de nous passe aux autres, puis encore à d'autres.", by: "Irvin Yalom, psychiatre" },
+      quote: { text: "Le souci d'établir et de guider la génération suivante.", by: "Erik Erikson, psychologue" },
     },
     de: {
       k: "Erzählen ist uralt",
@@ -338,7 +338,7 @@ export default function Home() {
         "Der Name Kunta Kintes ist uns überliefert, weil ein Griot ihn zwei Jahrhunderte lang wiederholte. Dann haben Seite und Buchdruck die Worte vervielfältigt, um den Preis, sie von Stimme und Gesicht derer zu trennen, die sie gesprochen hatten.",
         "Heute erlaubt es die künstliche Intelligenz, wieder zusammenzufügen, was die Jahrhunderte getrennt hatten: eine Erzählung, die Sie selbst zu Lebzeiten gestalten, mit Ihren Worten, Ihrer Stimme und Ihrem Gesicht, und der künftige Menschen Fragen stellen können.",
       ],
-      quote: { text: "Ein Teil von uns geht auf andere über, und dann wieder auf andere.", by: "Irvin Yalom, Psychiater" },
+      quote: { text: "Die Sorge, die nächste Generation zu begründen und zu führen.", by: "Erik Erikson, Psychologe" },
     },
   }[lang];
   const chainImg = ["premessa-griot", "premessa-amanuensi", "premessa-gutenberg", "premessa-ultrarem"];
