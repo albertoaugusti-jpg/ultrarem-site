@@ -293,6 +293,7 @@ export default function Home() {
         "Di Kunta Kinte ci è arrivato il nome perché un griot lo ripeté per due secoli. Poi la pagina e la stampa hanno moltiplicato le parole, a costo di separarle dalla voce e dal volto di chi le aveva dette.",
         "Oggi l'intelligenza artificiale permette di rimettere insieme ciò che i secoli avevano diviso: un racconto che fai tu, da vivo, con le tue parole, la tua voce e il tuo volto, e a cui chi verrà potrà fare domande.",
       ],
+      quote: { text: "Una parte di noi passa agli altri, e poi ancora ad altri.", by: "Irvin Yalom, psichiatra" },
     },
     en: {
       k: "Telling a life is ancient",
@@ -307,6 +308,7 @@ export default function Home() {
         "We know Kunta Kinte's name because a griot repeated it for two centuries. Then the page and the printing press multiplied words, at the cost of separating them from the voice and face of those who had spoken them.",
         "Today artificial intelligence can put back together what the centuries had divided: a story you tell yourself, while you are alive, in your own words, voice and face, and that those who come after can ask questions of.",
       ],
+      quote: { text: "Some piece of ourselves gets passed on and on and on.", by: "Irvin Yalom, psychiatrist" },
     },
     fr: {
       k: "Se raconter est ancien",
@@ -321,6 +323,7 @@ export default function Home() {
         "Le nom de Kunta Kinte nous est parvenu parce qu'un griot l'a répété pendant deux siècles. Puis la page et l'imprimerie ont multiplié les mots, au prix de les séparer de la voix et du visage de ceux qui les avaient prononcés.",
         "Aujourd'hui, l'intelligence artificielle permet de réunir ce que les siècles avaient séparé : un récit que vous faites vous-même, de votre vivant, avec vos mots, votre voix et votre visage, et auquel ceux qui viendront pourront poser des questions.",
       ],
+      quote: { text: "Une part de nous passe aux autres, puis encore à d'autres.", by: "Irvin Yalom, psychiatre" },
     },
     de: {
       k: "Erzählen ist uralt",
@@ -335,6 +338,7 @@ export default function Home() {
         "Der Name Kunta Kintes ist uns überliefert, weil ein Griot ihn zwei Jahrhunderte lang wiederholte. Dann haben Seite und Buchdruck die Worte vervielfältigt, um den Preis, sie von Stimme und Gesicht derer zu trennen, die sie gesprochen hatten.",
         "Heute erlaubt es die künstliche Intelligenz, wieder zusammenzufügen, was die Jahrhunderte getrennt hatten: eine Erzählung, die Sie selbst zu Lebzeiten gestalten, mit Ihren Worten, Ihrer Stimme und Ihrem Gesicht, und der künftige Menschen Fragen stellen können.",
       ],
+      quote: { text: "Ein Teil von uns geht auf andere über, und dann wieder auf andere.", by: "Irvin Yalom, Psychiater" },
     },
   }[lang];
   const chainImg = ["premessa-griot", "premessa-amanuensi", "premessa-gutenberg", "premessa-ultrarem"];
@@ -778,6 +782,23 @@ export default function Home() {
                 <p key={x} style={{ margin: 0 }}>{x}</p>
               ))}
             </div>
+
+            <blockquote
+              style={{
+                margin: "36px 0 0",
+                maxWidth: 620,
+                borderLeft: `3px solid ${V_GOLD}`,
+                padding: "4px 24px",
+                fontFamily: BODONI,
+                fontStyle: "italic",
+                fontSize: "clamp(20px,2.6vw,27px)",
+                lineHeight: 1.3,
+                color: V_CREAM,
+              }}
+            >
+              {chain.quote.text}
+              <footer style={{ ...kicker(V_GOLD), fontStyle: "normal", marginTop: 12 }}>{chain.quote.by}</footer>
+            </blockquote>
           </Wrap>
         </section>
 
