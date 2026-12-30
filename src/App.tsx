@@ -246,27 +246,53 @@ function Analytics() {
 
   return (
     <section aria-label={isItalian ? "Preferenze cookie" : "Cookie preferences"}
-      className="fixed inset-x-3 bottom-3 z-50 max-w-lg rounded-lg border border-neutral-300 bg-white p-4 text-sm text-neutral-900 shadow-lg">
+      className="fixed inset-x-3 bottom-3 z-50 max-h-[85dvh] max-w-lg overflow-y-auto rounded-lg border border-neutral-300 bg-white p-3.5 text-sm text-neutral-900 shadow-lg">
       <p className="font-semibold">{isItalian ? "Preferenze cookie" : "Cookie preferences"}</p>
       <p className="mt-1">{isItalian
         ? "Scegli quali strumenti facoltativi autorizzare. Puoi cambiare scelta in qualsiasi momento."
         : "Choose which optional tools to allow. You can change your choice at any time."}</p>
-      <label className="mt-3 flex items-start gap-2">
-        <input type="checkbox" className="mt-1" checked={analyticsDraft}
-          onChange={event => setAnalyticsDraft(event.target.checked)} />
-        <span><strong>Google Analytics</strong><br />{isItalian
-          ? "Statistiche aggregate di visita e navigazione."
-          : "Aggregate visit and navigation statistics."}</span>
-      </label>
-      <label className="mt-3 flex items-start gap-2">
-        <input type="checkbox" className="mt-1" checked={marketingDraft}
-          onChange={event => setMarketingDraft(event.target.checked)} />
-        <span><strong>Meta Pixel</strong><br />{isItalian
-          ? "Misurazione delle inserzioni: invia a Meta dati tecnici e la visita alla homepage pubblica, inclusi identificatori pubblicitari e cookie. Non inviamo contenuti di interviste, moduli o avatar."
-          : "Ad measurement: sends Meta technical data and public homepage visits, including advertising identifiers and cookies. We do not send interview, form or avatar content."}
-          {" "}<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer"
-            className="underline">{isItalian ? "Informativa Meta" : "Meta privacy policy"}</a></span>
-      </label>
+      <div className="mt-3 divide-y divide-neutral-200 border-y border-neutral-200">
+        <div className="relative py-2.5">
+          <label className="flex items-start gap-2 pr-20 cursor-pointer">
+            <input type="checkbox" className="mt-1 h-4 w-4 shrink-0" checked={analyticsDraft}
+              onChange={event => setAnalyticsDraft(event.target.checked)} />
+            <span><strong>{isItalian ? "Cookie statistici" : "Analytics cookies"}</strong>
+              {" · "}<span className="text-xs text-neutral-600">Google Analytics</span>
+              <span className="block text-xs text-neutral-600">{isItalian
+                ? "Misurano visite e navigazione." : "Measure visits and navigation."}</span></span>
+          </label>
+          <details className="text-xs text-neutral-700">
+            <summary className="absolute right-0 top-3 cursor-pointer underline underline-offset-2">
+              {isItalian ? "Dettagli" : "Details"}
+            </summary>
+            <p className="mt-2 pl-6">{isItalian
+              ? "Google Analytics riceve dati tecnici e statistiche di navigazione per misurare il traffico del sito, solo quando autorizzato."
+              : "Google Analytics receives technical and navigation data to measure website traffic, only when authorized."}
+              {" "}<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+                className="underline">{isItalian ? "Informativa Google" : "Google privacy policy"}</a></p>
+          </details>
+        </div>
+        <div className="relative py-2.5">
+          <label className="flex items-start gap-2 pr-20 cursor-pointer">
+            <input type="checkbox" className="mt-1 h-4 w-4 shrink-0" checked={marketingDraft}
+              onChange={event => setMarketingDraft(event.target.checked)} />
+            <span><strong>{isItalian ? "Cookie pubblicitari" : "Advertising cookies"}</strong>
+              {" · "}<span className="text-xs text-neutral-600">Meta Pixel</span>
+              <span className="block text-xs text-neutral-600">{isItalian
+                ? "Misurano l'efficacia delle inserzioni." : "Measure ad effectiveness."}</span></span>
+          </label>
+          <details className="text-xs text-neutral-700">
+            <summary className="absolute right-0 top-3 cursor-pointer underline underline-offset-2">
+              {isItalian ? "Dettagli" : "Details"}
+            </summary>
+            <p className="mt-2 pl-6">{isItalian
+              ? "Solo con il consenso, Meta riceve dati tecnici e la visita alla homepage pubblica, inclusi identificatori pubblicitari e cookie. Non inviamo contenuti di interviste, moduli o avatar."
+              : "Only with consent, Meta receives technical data and public homepage visits, including advertising identifiers and cookies. We do not send interview, form or avatar content."}
+              {" "}<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer"
+                className="underline">{isItalian ? "Informativa Meta" : "Meta privacy policy"}</a></p>
+          </details>
+        </div>
+      </div>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className="rounded border border-neutral-500 px-3 py-2"
           onClick={() => choose("declined", "declined")}>{isItalian ? "Rifiuta tutti" : "Reject all"}</button>
