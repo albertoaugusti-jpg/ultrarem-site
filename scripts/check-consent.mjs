@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 const url = "http://127.0.0.1:4173";
 const browser = await chromium.launch({ headless: true });
 try {
-  const context = await browser.newContext();
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   let requests = 0;
   await context.route("**/*", async route => {
     const target = new URL(route.request().url());
@@ -24,6 +24,14 @@ try {
   const preference = page.getByRole("region", { name: "Preferenze cookie" });
   await preference.waitFor();
   assert.equal(requests, 0, "Meta script requested before consent");
+  const details = preference.getByText("Dettagli", { exact: true });
+  assert.equal(await details.count(), 2);
+  assert.equal(await preference.getByRole("link", { name: "Informativa Meta" }).isVisible(), false);
+  await details.nth(1).click();
+  assert.equal(await preference.getByRole("link", { name: "Informativa Meta" }).isVisible(), true);
+  assert.equal(await preference.getByRole("checkbox", { name: /Meta Pixel/ }).isChecked(), false);
+  await details.nth(1).click();
+
   assert.equal(await preference.getByRole("checkbox", { name: /Meta Pixel/ }).isChecked(), false);
   await preference.getByRole("checkbox", { name: /Google Analytics/ }).check();
   await preference.getByRole("button", { name: "Salva preferenze" }).click();
