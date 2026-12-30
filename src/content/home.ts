@@ -10,10 +10,11 @@ export const cover = {
 export const ladder = {
   "kicker": "I percorsi",
   "title": "Una scala di tre gradini, con i nomi della navigazione.",
-  "intro": "Tre modi di raccontarti, con i nomi della navigazione: Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
+  "intro": "Tre modi di raccontarti, con i nomi della navigazione: I naviganti, I marinai del tempo, I Capitani di lungo corso.",
   "steps": [
     {
       "tag": "Gradino 1 · personale · maggiorenni",
+      "hidden": true,
       "name": "Diario di bordo",
       "sub": "Creazione del Diario · consultazione separata",
       "img": "nave-diario",
@@ -27,6 +28,22 @@ export const ladder = {
         "Voce propria del Diario, selezionabile; nessun avatar e nessuna clonazione della tua voce"
       ],
       "note": "Raccolta e consultazione sono distinte: la creazione non include la consultazione continuativa. I primi dodici mesi di conservazione sono compresi nella creazione; dal secondo anno il Diario resta attivo solo con l’abbonamento di consultazione, altrimenti viene chiuso (puoi comunque esportarlo prima)."
+    },
+    {
+      "tag": "Gradino 1 · percorso certificato",
+      "name": "I naviganti",
+      "sub": "Percorso certificato, il gradino d’ingresso",
+      "img": "nave-diario",
+      "lead": "La tua autobiografia, riletta e approvata da te, con la guida dello psicologo: il modo più raccolto di lasciare la propria voce, senza rinunciare alla presenza di un professionista che ascolta.",
+      "tone": "light",
+      "items": [
+        "Autobiografia interattiva approvata dalla persona",
+        "5 ore con lo psicologo e 5 ore di raccolta con il companion",
+        "Sintesi professionale, riprese essenziali e tre storie filmate",
+        "Avatar con dieci ore di conversazione comprese",
+        "Voce dichiarata come sintetica; accessi secondo la volontà dell’autore"
+      ],
+      "note": "Il companion accompagna la raccolta e viene rimosso alla conclusione. Rimane l’autobiografia interattiva. Primo anno di custodia compreso."
     },
     {
       "tag": "Gradino 2 · percorso certificato",

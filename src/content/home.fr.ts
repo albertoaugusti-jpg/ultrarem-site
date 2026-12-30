@@ -11,10 +11,11 @@ export const fr: HomeContent = {
   "ladder": {
     "kicker": "Les parcours",
     "title": "Une échelle de trois échelons, avec les noms de la navigation.",
-    "intro": "Trois façons de vous raconter, aux noms inspirés de la navigation : Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
+    "intro": "Trois façons de vous raconter, aux noms inspirés de la navigation : I naviganti, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
         "tag": "Échelon 1 · personnel · adultes",
+        "hidden": true,
         "name": "Diario di bordo",
         "sub": "Création du Diario · consultation séparée",
         "img": "nave-diario",
@@ -28,6 +29,22 @@ export const fr: HomeContent = {
           "Voix propre du Diario, sélectionnable ; aucun avatar ni clonage de votre voix"
         ],
         "note": "Collecte et consultation sont distinctes : la création ne comprend pas la consultation continue. Les douze premiers mois de conservation sont compris dans la création ; à partir de la deuxième année, le Diario reste actif seulement avec l'abonnement de consultation, sinon il est clôturé (vous pouvez l'exporter avant)."
+      },
+      {
+        "tag": "Échelon 1 · parcours certifié",
+        "name": "I naviganti",
+        "sub": "Parcours certifié, le palier d’entrée",
+        "img": "nave-diario",
+        "lead": "Votre autobiographie, relue et approuvée par vous, avec l’accompagnement du psychologue : la façon la plus intime de laisser votre voix, sans renoncer à la présence d’un professionnel à l’écoute.",
+        "tone": "light",
+        "items": [
+          "Autobiographie interactive approuvée par son auteur",
+          "5 heures avec le psychologue et 5 heures de collecte avec le companion",
+          "Synthèse professionnelle, prises de vue essentielles et trois histoires filmées",
+          "Avatar avec dix heures de conversation comprises",
+          "Voix annoncée comme synthétique ; accès selon la volonté de l’auteur"
+        ],
+        "note": "Le companion accompagne la collecte et est retiré à la fin. Il reste l’autobiographie interactive. Première année de conservation comprise."
       },
       {
         "tag": "Échelon 2 · parcours certifié",

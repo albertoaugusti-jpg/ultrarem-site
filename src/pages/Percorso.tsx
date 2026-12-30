@@ -7,6 +7,7 @@ import { GuideBox } from "@/components/GuideBox";
 
 const GUIDE_PER_PERCORSO = [
   ["come-raccontare-la-propria-vita", "regalo-genitori-anziani-natale"],
+  ["come-raccontare-la-propria-vita", "regalo-genitori-anziani-natale"],
   ["domande-da-fare-ai-nonni", "domande-ricordi-genitori"],
   ["raccontare-vita-professionale", "come-raccontare-la-propria-vita"],
 ];

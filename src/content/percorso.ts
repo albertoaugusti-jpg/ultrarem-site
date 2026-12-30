@@ -12,6 +12,7 @@ export const percorso = {
         "Puoi scegliere di restare al Diario o passare a un percorso certificato. Solo nei percorsi certificati puoi condividere l’autobiografia secondo la tua volontà."
       ],
       [],
+      [],
       []
     ],
     "includes": "Che cosa comprende",
@@ -35,6 +36,7 @@ export const percorso = {
         "The Diary returns the stories and ideas it has received and says when information is missing. Consultation is contemplative: it does not seek a relationship, suggest new topics or prolong the conversation. Gathering new stories is separate from consulting existing material.",
         "You can stay with the Diary or choose a certified path. Only the certified paths allow you to share your autobiography according to your wishes."
       ],
+      [],
       [],
       []
     ],
@@ -60,6 +62,7 @@ export const percorso = {
         "Vous pouvez rester au Diario ou choisir un parcours certifié. Seuls les parcours certifiés permettent de partager votre autobiographie selon votre volonté."
       ],
       [],
+      [],
       []
     ],
     "includes": "Ce que cela comprend",
@@ -83,6 +86,7 @@ export const percorso = {
         "Das Diario gibt erhaltene Erzählungen und Ideen wieder und nennt fehlende Informationen. Die Abfrage ist kontemplativ: Es sucht keine Beziehung, schlägt keine neuen Themen vor und verlängert das Gespräch nicht. Neue Erzählungen zu sammeln und vorhandene Inhalte abzufragen sind getrennte Vorgänge.",
         "Du kannst beim Diario bleiben oder einen zertifizierten Weg wählen. Nur dort kannst du deine Autobiografie nach deinem Willen teilen."
       ],
+      [],
       [],
       []
     ],

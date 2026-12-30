@@ -11,10 +11,11 @@ export const en: HomeContent = {
   "ladder": {
     "kicker": "The paths",
     "title": "A ladder of three steps, named after seafaring.",
-    "intro": "Three ways to tell your story, with names inspired by seafaring: Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
+    "intro": "Three ways to tell your story, with names inspired by seafaring: I naviganti, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
         "tag": "Step 1 · personal · adults only",
+        "hidden": true,
         "name": "Diario di bordo",
         "sub": "Diary creation · consultation separate",
         "img": "nave-diario",
@@ -28,6 +29,22 @@ export const en: HomeContent = {
           "A selectable voice of the Diary’s own; no avatar and no cloning of your voice"
         ],
         "note": "Gathering and consultation are separate: creation does not include ongoing consultation. The first twelve months of storage are included in the creation; from the second year the Diary stays active only with the consultation subscription, otherwise it is closed (you can export it first)."
+      },
+      {
+        "tag": "Step 1 · certified path",
+        "name": "I naviganti",
+        "sub": "Certified path, the entry step",
+        "img": "nave-diario",
+        "lead": "Your autobiography, reread and approved by you, with the psychologist’s guidance: the most intimate way to leave your voice, without giving up the presence of a professional who listens.",
+        "tone": "light",
+        "items": [
+          "Interactive autobiography approved by the person",
+          "5 hours with the psychologist and 5 hours of collection with the companion",
+          "Professional synthesis, essential filming and three filmed stories",
+          "Avatar with ten hours of conversation included",
+          "Voice declared as synthetic; access according to the author’s wishes"
+        ],
+        "note": "The companion accompanies the collection and is removed at the end. What remains is the interactive autobiography. The first year of custody is included."
       },
       {
         "tag": "Step 2 · certified path",

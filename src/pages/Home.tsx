@@ -50,6 +50,7 @@ const GUIDES = [
     pdf: "/Steno_e_la_Balena.pdf",
     title: "Steno e la Balena",
   },
+  null, // I naviganti: nessun racconto guida ancora scritto per questo gradino
   {
     name: "Nemo",
     image: "guida-marinai.png",
@@ -843,6 +844,7 @@ export default function Home() {
 
             <div style={grid(280, 20)}>
               {ladder.steps.map((s, i) => {
+                if (s.hidden) return null; // gradino nascosto dalla vetrina (resta raggiungibile dal suo indirizzo diretto)
                 const guide = GUIDES[i];
                 const href = `/percorsi/${SLUGS[i]}`;
                 const t = toneStyle(s.tone);

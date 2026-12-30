@@ -13,4 +13,4 @@ export function useHome() {
 }
 
 // Indirizzi delle pagine dei tre percorsi, nello stesso ordine di ladder.steps.
-export const SLUGS = ["diario-di-bordo", "i-marinai-del-tempo", "i-capitani-di-lungo-corso"];
+export const SLUGS = ["diario-di-bordo", "i-naviganti", "i-marinai-del-tempo", "i-capitani-di-lungo-corso"];

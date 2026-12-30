@@ -11,10 +11,11 @@ export const de: HomeContent = {
   "ladder": {
     "kicker": "Die Wege",
     "title": "Eine Leiter mit drei Stufen, mit den Namen der Seefahrt.",
-    "intro": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt: Diario di bordo, I marinai del tempo, I Capitani di lungo corso.",
+    "intro": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt: I naviganti, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
         "tag": "Stufe 1 · persönlich · ab 18 Jahren",
+        "hidden": true,
         "name": "Diario di bordo",
         "sub": "Erstellung des Diario · Abfrage gesondert",
         "img": "nave-diario",
@@ -28,6 +29,22 @@ export const de: HomeContent = {
           "Eigene, wählbare Stimme des Diario; kein Avatar und kein Klonen deiner Stimme"
         ],
         "note": "Sammlung und Abfrage sind getrennt: die Erstellung umfasst keine laufende Abfrage. Die ersten zwölf Monate Aufbewahrung sind in der Erstellung enthalten; ab dem zweiten Jahr bleibt das Diario nur mit dem Abfrage-Abonnement aktiv, andernfalls wird es geschlossen (du kannst es vorher exportieren)."
+      },
+      {
+        "tag": "Stufe 1 · zertifizierter Weg",
+        "name": "I naviganti",
+        "sub": "Zertifizierter Weg, die Einstiegsstufe",
+        "img": "nave-diario",
+        "lead": "Deine Autobiografie, von dir gelesen und freigegeben, mit Begleitung durch den Psychologen: die persönlichste Art, deine Stimme zu hinterlassen, ohne auf die Anwesenheit eines zuhörenden Fachmenschen zu verzichten.",
+        "tone": "light",
+        "items": [
+          "Interaktive, von der Person freigegebene Autobiografie",
+          "5 Stunden mit dem Psychologen und 5 Stunden Sammlung mit dem Companion",
+          "Professionelle Zusammenfassung, wesentliche Aufnahmen und drei gefilmte Geschichten",
+          "Avatar mit zehn enthaltenen Gesprächsstunden",
+          "Stimme als synthetisch erklärt; Zugriff nach dem Willen der Autorin oder des Autors"
+        ],
+        "note": "Der Companion begleitet die Sammlung und wird am Ende entfernt. Es bleibt die interaktive Autobiografie. Das erste Jahr der Aufbewahrung ist inbegriffen."
       },
       {
         "tag": "Stufe 2 · zertifizierter Weg",
