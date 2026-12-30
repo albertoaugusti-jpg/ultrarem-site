@@ -43,8 +43,8 @@ export default function AvatarLanding() {
         </h1>
         <img
           src="/img/rivista/avatar-landing-ritratto.png"
-          alt=""
-          style={{ display: "block", margin: "0 auto 10px", maxWidth: 320, width: "70%", height: "auto" }}
+          alt="Alberto Augusti, fondatore di UltraRem"
+          style={{ display: "block", margin: "0 auto 14px", maxWidth: 440, width: "100%", height: "auto", borderRadius: 2 }}
         />
         <div style={{ maxWidth: 760, margin: "0 auto", background: V_CREAM, border: "1px solid rgba(242,193,78,0.6)", borderRadius: 2, boxShadow: "0 10px 30px rgba(0,0,0,0.25)" }}>
           <AvatarPiattaforma />
