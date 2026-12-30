@@ -21,30 +21,99 @@ import AvatarLanding from "@/pages/AvatarLanding";
 
 const measurementId = "G-4GETZMJFLT";
 const preferenceKey = "ultrarem-analytics";
+const marketingKey = "ultrarem-meta-marketing";
+const pixelId = "1360444565884530";
 const disableKey = `ga-disable-${measurementId}` as const;
 type AnalyticsPreference = "accepted" | "declined";
+type PixelFunction = {
+  (...args: unknown[]): void;
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  push?: PixelFunction;
+  loaded?: boolean;
+  version?: string;
+};
 type AnalyticsWindow = Window & {
+  fbq?: PixelFunction;
+  _fbq?: PixelFunction;
   dataLayer?: unknown[];
   [disableKey]?: boolean;
 };
 
+// Only the public homepage is measured by Meta. No personal content,
+// form interactions, avatar pages, or advanced matching are sent.
+function isPixelLanding() {
+  const { pathname, search, hash } = window.location;
+  if (pathname !== "/" || hash) return false;
+  return Array.from(new URLSearchParams(search).keys()).every(
+    key => key === "fbclid" || /^utm_(source|medium|campaign|id|content|term)$/.test(key),
+  );
+}
+function revokePixel() {
+  (window as AnalyticsWindow).fbq?.("consent", "revoke");
+}
+function clearTrackingCookies(names: string[]) {
+  for (const name of names) {
+    for (const domain of ["", "; Domain=ultrarem.eu", "; Domain=.ultrarem.eu"]) {
+      document.cookie = `${name}=; Max-Age=0; Path=/${domain}`;
+    }
+  }
+}
+
 function Analytics() {
   const [path] = useLocation();
   const [preference, setPreference] = useState<AnalyticsPreference>();
+  const [marketing, setMarketing] = useState<AnalyticsPreference>();
+  const [analyticsDraft, setAnalyticsDraft] = useState(false);
+  const [marketingDraft, setMarketingDraft] = useState(false);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const lastPage = useRef<string | undefined>(undefined);
+  const pixelPage = useRef<string | undefined>(undefined);
+  const pixelInitialized = useRef(false);
+  const pixelAllowed = useRef(false);
   const { lang } = useLang();
   const isItalian = lang === "it";
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(preferenceKey);
-      if (saved === "accepted" || saved === "declined") setPreference(saved);
+      if (saved === "accepted" || saved === "declined") {
+        setPreference(saved);
+        setAnalyticsDraft(saved === "accepted");
+      }
+      const savedMarketing = localStorage.getItem(marketingKey);
+      if (savedMarketing === "accepted" || savedMarketing === "declined") {
+        setMarketing(savedMarketing);
+        setMarketingDraft(savedMarketing === "accepted");
+      } else if (saved === "declined") {
+        // Respect an earlier refusal; never ask it to authorize Meta implicitly.
+        setMarketing("declined");
+      }
     } catch {
       // The visitor can still choose for the current page if storage is unavailable.
     }
     setReady(true);
+    function syncConsent(event: StorageEvent) {
+      if (event.key === marketingKey || event.key === null) {
+        const accepted = event.key === marketingKey && event.newValue === "accepted";
+        if (!accepted) {
+          pixelAllowed.current = false;
+          revokePixel();
+          clearTrackingCookies(["_fbp", "_fbc"]);
+        }
+        setMarketing(accepted ? "accepted" : "declined");
+        setMarketingDraft(accepted);
+      }
+      if (event.key === preferenceKey || event.key === null) {
+        const accepted = event.key === preferenceKey && event.newValue === "accepted";
+        if (!accepted) (window as AnalyticsWindow)[disableKey] = true;
+        setPreference(accepted ? "accepted" : "declined");
+        setAnalyticsDraft(accepted);
+      }
+    }
+    window.addEventListener("storage", syncConsent);
+    return () => window.removeEventListener("storage", syncConsent);
   }, []);
 
   useEffect(() => {
@@ -85,29 +154,90 @@ function Analytics() {
     lastPage.current = pageLocation;
   }, [path, preference]);
 
-  function choose(choice: AnalyticsPreference) {
-    if (choice === "declined") {
-      (window as AnalyticsWindow)[disableKey] = true;
-      for (const name of ["_ga", "_ga_4GETZMJFLT"]) {
-        for (const domain of ["", "; Domain=ultrarem.eu"]) {
-          document.cookie = `${name}=; Max-Age=0; Path=/${domain}`;
-        }
+  useEffect(() => {
+    const win = window as AnalyticsWindow;
+    pixelAllowed.current = marketing === "accepted" && isPixelLanding();
+    if (!pixelAllowed.current) {
+      revokePixel();
+      pixelPage.current = undefined;
+      return;
+    }
+    const currentPage = window.location.origin + window.location.pathname;
+    const firePageView = () => {
+      if (!pixelAllowed.current || !isPixelLanding() || pixelPage.current === currentPage) return;
+      const fbq = win.fbq;
+      if (!fbq) return;
+      fbq("consent", "grant");
+      if (!pixelInitialized.current) {
+        fbq("set", "autoConfig", false, pixelId);
+        fbq("init", pixelId);
+        pixelInitialized.current = true;
       }
+      fbq("trackSingle", pixelId, "PageView");
+      pixelPage.current = currentPage;
+    };
+    if (!win.fbq) {
+      const fbq = function (...args: unknown[]) {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, args);
+        else fbq.queue.push(args);
+      } as PixelFunction;
+      fbq.queue = [];
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = "2.0";
+      win.fbq = fbq;
+      win._fbq = fbq;
+      fbq("consent", "revoke");
+      const script = document.createElement("script");
+      script.id = "ultrarem-meta-pixel";
+      script.async = true;
+      script.src = "https://connect.facebook.net/en_US/fbevents.js";
+      script.addEventListener("load", firePageView, { once: true });
+      document.head.append(script);
+    } else if (win.fbq.callMethod) {
+      firePageView();
+    } else {
+      document.getElementById("ultrarem-meta-pixel")
+        ?.addEventListener("load", firePageView, { once: true });
+    }
+    return () => {
+      pixelAllowed.current = false;
+      revokePixel();
+    };
+  }, [path, marketing]);
+
+  function choose(analyticsChoice: AnalyticsPreference, marketingChoice: AnalyticsPreference) {
+    if (analyticsChoice === "declined") {
+      (window as AnalyticsWindow)[disableKey] = true;
+      clearTrackingCookies(["_ga", "_ga_4GETZMJFLT"]);
+    }
+    if (marketingChoice === "declined") {
+      pixelAllowed.current = false;
+      revokePixel();
+      clearTrackingCookies(["_fbp", "_fbc"]);
     }
     try {
-      localStorage.setItem(preferenceKey, choice);
+      localStorage.setItem(preferenceKey, analyticsChoice);
+      localStorage.setItem(marketingKey, marketingChoice);
     } catch {
-      // Keep the choice in memory for the current page.
+      // Keep choices in memory for the current page.
     }
-    setPreference(choice);
+    setPreference(analyticsChoice);
+    setMarketing(marketingChoice);
+    setAnalyticsDraft(analyticsChoice === "accepted");
+    setMarketingDraft(marketingChoice === "accepted");
     setOpen(false);
   }
 
   if (!ready) return null;
 
-  if (preference && !open) {
+  if (preference && marketing && !open) {
     return (
-      <button type="button" onClick={() => setOpen(true)}
+      <button type="button" onClick={() => {
+        setAnalyticsDraft(preference === "accepted");
+        setMarketingDraft(marketing === "accepted");
+        setOpen(true);
+      }}
         className="fixed bottom-3 left-3 z-40 rounded border border-neutral-300 bg-white px-3 py-1 text-xs text-neutral-800">
         {isItalian ? "Preferenze cookie" : "Cookie preferences"}
       </button>
@@ -117,14 +247,34 @@ function Analytics() {
   return (
     <section aria-label={isItalian ? "Preferenze cookie" : "Cookie preferences"}
       className="fixed inset-x-3 bottom-3 z-50 max-w-lg rounded-lg border border-neutral-300 bg-white p-4 text-sm text-neutral-900 shadow-lg">
-      <p>{isItalian
-        ? "Con il tuo consenso usiamo i cookie di Google Analytics per misurare le visite al sito. Puoi cambiare scelta in qualsiasi momento."
-        : "With your consent, we use Google Analytics cookies to measure site visits. You can change your choice at any time."}</p>
+      <p className="font-semibold">{isItalian ? "Preferenze cookie" : "Cookie preferences"}</p>
+      <p className="mt-1">{isItalian
+        ? "Scegli quali strumenti facoltativi autorizzare. Puoi cambiare scelta in qualsiasi momento."
+        : "Choose which optional tools to allow. You can change your choice at any time."}</p>
+      <label className="mt-3 flex items-start gap-2">
+        <input type="checkbox" className="mt-1" checked={analyticsDraft}
+          onChange={event => setAnalyticsDraft(event.target.checked)} />
+        <span><strong>Google Analytics</strong><br />{isItalian
+          ? "Statistiche aggregate di visita e navigazione."
+          : "Aggregate visit and navigation statistics."}</span>
+      </label>
+      <label className="mt-3 flex items-start gap-2">
+        <input type="checkbox" className="mt-1" checked={marketingDraft}
+          onChange={event => setMarketingDraft(event.target.checked)} />
+        <span><strong>Meta Pixel</strong><br />{isItalian
+          ? "Misurazione delle inserzioni: invia a Meta dati tecnici e la visita alla homepage pubblica, inclusi identificatori pubblicitari e cookie. Non inviamo contenuti di interviste, moduli o avatar."
+          : "Ad measurement: sends Meta technical data and public homepage visits, including advertising identifiers and cookies. We do not send interview, form or avatar content."}
+          {" "}<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer"
+            className="underline">{isItalian ? "Informativa Meta" : "Meta privacy policy"}</a></span>
+      </label>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className="rounded border border-neutral-500 px-3 py-2"
-          onClick={() => choose("declined")}>{isItalian ? "Rifiuta" : "Decline"}</button>
+          onClick={() => choose("declined", "declined")}>{isItalian ? "Rifiuta tutti" : "Reject all"}</button>
         <button type="button" className="rounded border border-neutral-500 px-3 py-2"
-          onClick={() => choose("accepted")}>{isItalian ? "Accetta" : "Accept"}</button>
+          onClick={() => choose(analyticsDraft ? "accepted" : "declined", marketingDraft ? "accepted" : "declined")}>
+          {isItalian ? "Salva preferenze" : "Save preferences"}</button>
+        <button type="button" className="rounded border border-neutral-500 px-3 py-2"
+          onClick={() => choose("accepted", "accepted")}>{isItalian ? "Accetta tutti" : "Accept all"}</button>
       </div>
     </section>
   );
