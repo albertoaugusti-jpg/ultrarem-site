@@ -4,6 +4,7 @@ import { useHome, SLUGS } from "@/content/useHome";
 import { useLang } from "@/lib/i18n";
 import { percorso } from "@/content/percorso";
 import { GuideBox } from "@/components/GuideBox";
+import SchedaTecnicaBox from "@/components/SchedaTecnica";
 
 const GUIDE_PER_PERCORSO = [
   ["come-raccontare-la-propria-vita", "regalo-genitori-anziani-natale"],
@@ -47,7 +48,8 @@ export default function Percorso() {
 
       {certified && (
         <Sec k={t.feeK} title="" bg={PALE}>
-          <p style={{ margin: 0, maxWidth: 820, fontSize: 16, lineHeight: 1.6 }}>{ladder.fee}</p>
+          <p style={{ margin: "0 0 20px", maxWidth: 820, fontSize: 16, lineHeight: 1.6 }}>{ladder.fee}</p>
+          <SchedaTecnicaBox pagina={`/percorsi/${SLUGS[i]}`} />
         </Sec>
       )}
 

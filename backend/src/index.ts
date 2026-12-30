@@ -136,6 +136,46 @@ async function handleTrial(product: "diario" | "marinai", req: Request, res: Res
 app.post("/api/trial/diario", rateLimit, (req, res) => handleTrial("diario", req, res));
 app.post("/api/trial/marinai", rateLimit, (req, res) => handleTrial("marinai", req, res));
 
+// Richiesta della scheda tecnica (PDF del percorso personale): il PDF si scarica comunque
+// (è servito come file statico dal sito), questa rotta registra soltanto la mail facoltativa
+// di chi vuole lasciarla, e avvisa UltraRem. Nessun campo è obbligatorio oltre, al più, la mail
+// stessa se presente deve avere un formato plausibile.
+interface SchedaTecnicaBody {
+  email?: string;
+  pagina?: string;
+}
+
+app.post("/api/scheda-tecnica", rateLimit, async (req, res) => {
+  if (!dbEnabled) return res.status(503).json({ error: DB_DISABLED_MESSAGE });
+  const { email, pagina } = req.body as SchedaTecnicaBody;
+  const trimmedEmail = email?.trim();
+  if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    return res.status(400).json({ error: "Email non valida." });
+  }
+  try {
+    await pool.query(
+      `INSERT INTO scheda_tecnica_richieste (email, pagina) VALUES ($1, $2)`,
+      [trimmedEmail || null, pagina?.trim() || null]
+    );
+  } catch (e) {
+    console.error("Errore salvataggio richiesta scheda tecnica:", e);
+    return res.status(500).json({ error: "Errore interno. Riprova più tardi." });
+  }
+  if (trimmedEmail) {
+    try {
+      await sendEmail(
+        "Richiesta scheda tecnica — percorso personale",
+        `<p>Qualcuno ha scaricato la scheda tecnica e ha lasciato la sua mail.</p>
+         <p><b>Email:</b> ${trimmedEmail}</p>
+         <p><b>Pagina:</b> ${pagina || "non indicata"}</p>`
+      );
+    } catch (e) {
+      console.error("Errore invio email di notifica (scheda tecnica):", e);
+    }
+  }
+  res.json({ ok: true });
+});
+
 // Pulsante di test richiesto: invia una email di prova ai due indirizzi, senza toccare il database.
 app.post("/api/trial/test-email", requireAdmin, async (_req, res) => {
   try {
@@ -161,6 +201,7 @@ app.get("/admin", requireAdmin, (_req, res) => {
   <button id="btn" style="padding: 10px 18px; font-size: 16px; cursor: pointer;">Invia email di test</button>
   <p id="out"></p>
   <p><a href="/admin/registrazioni">Vedi le registrazioni alle prove gratuite &rarr;</a></p>
+  <p><a href="/admin/scheda-tecnica">Vedi le richieste della scheda tecnica &rarr;</a></p>
   <script>
     document.getElementById('btn').addEventListener('click', async () => {
       const out = document.getElementById('out');
@@ -226,6 +267,43 @@ app.get("/admin/registrazioni", requireAdmin, async (_req, res) => {
 </body></html>`);
   } catch (e) {
     res.status(500).send("Errore nel leggere le registrazioni: " + String(e));
+  }
+});
+
+// Elenco di sola lettura delle richieste della scheda tecnica. Protetto come sopra.
+app.get("/admin/scheda-tecnica", requireAdmin, async (_req, res) => {
+  if (!dbEnabled) return res.status(503).send(DB_DISABLED_MESSAGE);
+  try {
+    const { rows } = await pool.query(
+      `SELECT id, email, pagina, created_at FROM scheda_tecnica_richieste ORDER BY created_at DESC LIMIT 500`
+    );
+    const righe = rows
+      .map(
+        (r) => `<tr>
+          <td>${new Date(r.created_at).toLocaleString("it-IT")}</td>
+          <td>${r.email ? escapeHtml(r.email) : "(nessuna)"}</td>
+          <td>${r.pagina ? escapeHtml(r.pagina) : ""}</td>
+        </tr>`
+      )
+      .join("");
+    res.type("html").send(`<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>UltraRem — Richieste scheda tecnica</title>
+<style>
+  body { font-family: sans-serif; margin: 40px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; }
+</style></head>
+<body>
+  <p><a href="/admin">&larr; Pannello</a></p>
+  <h1>Richieste scheda tecnica (${rows.length})</h1>
+  <table>
+    <thead><tr><th>Data</th><th>Email</th><th>Pagina</th></tr></thead>
+    <tbody>${righe || `<tr><td colspan="3">Nessuna richiesta ancora.</td></tr>`}</tbody>
+  </table>
+</body></html>`);
+  } catch (e) {
+    res.status(500).send("Errore nel leggere le richieste: " + String(e));
   }
 });
 

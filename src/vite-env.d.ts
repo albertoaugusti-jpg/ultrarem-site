@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_AVATAR_URL?: string;
+  readonly VITE_TRIAL_API_URL?: string;
 }
 
 interface ImportMeta {

@@ -3,6 +3,7 @@ import { Page, Hero, Sec, Prose, Cols, Card, CtaBand, Photo, btn, kicker, RED, I
 import { useHome } from "@/content/useHome";
 import { useLang } from "@/lib/i18n";
 import { come } from "@/content/come";
+import SchedaTecnicaBox from "@/components/SchedaTecnica";
 
 
 export default function ComeFunziona() {
@@ -17,6 +18,7 @@ export default function ComeFunziona() {
       <Sec k={c.stepsK} title={c.stepsT}>
         <Cols gap={20}>
           {ladder.steps.map(s => {
+            if (s.hidden) return null; // gradino nascosto dalla vetrina (resta raggiungibile dal suo indirizzo diretto)
             const red = s.tone === "red", dark = s.tone === "dark";
             return (
               <div key={s.name} style={{ flex: "1 1 300px", background: "#fff", border: `2px solid ${red ? RED : INK}`, display: "flex", flexDirection: "column" }}>
@@ -34,7 +36,8 @@ export default function ComeFunziona() {
             );
           })}
         </Cols>
-        <p style={{ margin: "24px 0 0", fontSize: 15, maxWidth: 900 }}>{ladder.fee}</p>
+        <p style={{ margin: "24px 0 20px", fontSize: 15, maxWidth: 900 }}>{ladder.fee}</p>
+        <SchedaTecnicaBox pagina="/come-funziona" />
       </Sec>
 
       <Sec k={c.whyK} title={c.whyT}>

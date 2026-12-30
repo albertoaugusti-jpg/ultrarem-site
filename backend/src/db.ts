@@ -11,7 +11,7 @@ export const pool = new Pool({
   ssl: process.env.DATABASE_URL?.includes("localhost") ? false : { rejectUnauthorized: false },
 });
 
-// Crea la tabella se non esiste ancora. Viene chiamata una volta all'avvio.
+// Crea le tabelle se non esistono ancora. Viene chiamata una volta all'avvio.
 export async function ensureSchema() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS trial_registrations (
@@ -25,6 +25,16 @@ export async function ensureSchema() {
       consenso_dati BOOLEAN NOT NULL DEFAULT FALSE,
       consenso_contatto BOOLEAN NOT NULL DEFAULT FALSE,
       status TEXT NOT NULL DEFAULT 'in_prova' CHECK (status IN ('in_prova', 'acquistato', 'cancellato')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+  `);
+  // Richieste della scheda tecnica (PDF del percorso personale): il download parte comunque,
+  // la mail è facoltativa e serve solo a UltraRem per ricontattare chi la lascia.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS scheda_tecnica_richieste (
+      id SERIAL PRIMARY KEY,
+      email TEXT,
+      pagina TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
   `);
