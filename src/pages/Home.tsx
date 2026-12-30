@@ -463,7 +463,7 @@ export default function Home() {
             {heroMuted ? ui.soundOn : ui.soundOff}
           </button>
 
-          <Wrap style={{ position: "relative", zIndex: 3, width: "100%", padding: "clamp(32px,6vw,72px) 0" }}>
+          <Wrap>
             <div
               style={{
                 display: "flex",
