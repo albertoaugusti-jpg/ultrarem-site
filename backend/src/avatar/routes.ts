@@ -13,6 +13,10 @@
 //                  massimo 20 per conversazione (poi 429), vedi questions.ts.
 //   POST /stop     chiude la sessione. Accetta anche text/plain, per navigator.sendBeacon
 //                  alla chiusura della scheda.
+//   POST /text     (SSE) prova rapida solo testo, senza LiveAvatar né budget: serve solo
+//                  OpenAI. Pensata per correggere il contenuto del corpus prima di vestirlo
+//                  di voce e volto. Un identificativo libero (sessionId) nel corpo basta a
+//                  contare le domande per conversazione, non serve un token cifrato.
 
 import express, { type Request, type Response } from "express";
 import { avatarConfig, missingVars } from "./config";
@@ -206,6 +210,49 @@ avatarRouter.post("/chat", async (req: Request, res: Response) => {
   } catch (e) {
     if (!abort.signal.aborted) {
       console.error(`[avatar] risposta scritta fallita ${claims.sessionId}:`, e);
+      send({ type: "error", error: "Non è stato possibile rispondere. Riprova." });
+    }
+  } finally {
+    if (!res.writableEnded) res.end();
+  }
+});
+
+function textConfigMissing(res: Response): boolean {
+  const missing = ["OPENAI_API_KEY", "OPENAI_INSTRUCTIONS"].filter((k) => !process.env[k]?.trim());
+  if (missing.length === 0) return false;
+  res.status(503).json({ error: `Avatar non configurato: mancano ${missing.join(", ")}.` });
+  return true;
+}
+
+avatarRouter.post("/text", async (req: Request, res: Response) => {
+  if (textConfigMissing(res)) return;
+  const sessionId = typeof req.body?.sessionId === "string" && req.body.sessionId ? req.body.sessionId : "anon";
+  const question = readQuestion(req, res);
+  if (!question) return;
+  const result = startQuestion(sessionId, Date.now() + 10 * 60 * 1000);
+  if ("error" in result) {
+    res.status(result.status).json({ error: result.error });
+    return;
+  }
+  res.on("close", () => endQuestion(sessionId, result.ticket));
+  const send = openEventStream(res);
+
+  const abort = new AbortController();
+  res.on("close", () => {
+    if (!res.writableEnded) abort.abort();
+  });
+
+  try {
+    const answer = await streamAnswer(
+      question.history,
+      question.prompt,
+      async (delta) => send({ type: "text_delta", delta }),
+      abort.signal
+    );
+    send({ type: "done", text: answer });
+  } catch (e) {
+    if (!abort.signal.aborted) {
+      console.error(`[avatar] risposta di prova fallita (${sessionId}):`, e);
       send({ type: "error", error: "Non è stato possibile rispondere. Riprova." });
     }
   } finally {

@@ -14,9 +14,10 @@ export const seoPages: Record<string, { title: string; description: string }> = 
   "/storie": { title: "Storie, ricordi e guide per raccontarsi | UltraRem", description: "Esplora i racconti di Steno, Nemo e Haddock e le guide UltraRem per cominciare a raccontarti, raccogliere ricordi e trasmettere la tua esperienza." },
   "/fondatori": { title: "Le persone dietro UltraRem | Fondatori e squadra", description: "Conosci le persone che costruiscono UltraRem e il loro lavoro per raccogliere e custodire autobiografie fedeli alla volontà di chi si racconta." },
   "/contatti": { title: "Contatta UltraRem | Informazioni sui percorsi autobiografici", description: "Hai domande sul Diario di bordo o sui percorsi autobiografici UltraRem? Contattaci per capire come cominciare a raccontare la tua storia." },
+  "/prova-avatar": { title: "Prova avatar | UltraRem", description: "Pagina di prova interna, non per il pubblico." },
 };
 // Pagine raggiungibili ma escluse da Google (contenuto quasi tutto interattivo).
-const noindex = new Set(["/avatar"]);
+const noindex = new Set(["/avatar", "/prova-avatar"]);
 export const aliases: Record<string, string> = { "/percorsi": "/come-funziona", "/incontra": "/avatar" };
 export function getSeo(path: string) {
   const clean = path.replace(/\/+$/, "") || "/";

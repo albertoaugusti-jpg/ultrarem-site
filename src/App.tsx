@@ -17,6 +17,7 @@ import Guida from "@/pages/Guida";
 import Officina from "@/pages/Officina";
 import Imprese from "@/pages/Imprese";
 import AvatarLanding from "@/pages/AvatarLanding";
+import ProvaAvatar from "@/pages/ProvaAvatar";
 
 
 const measurementId = "G-4GETZMJFLT";
@@ -324,6 +325,8 @@ function Router() {
       <Route path="/fondatori" component={Fondatori} />
       <Route path="/avatar" component={AvatarLanding} />
       <Route path="/incontra">{() => <Redirect to="/avatar" />}</Route>
+      {/* Pagina interna di prova per il contenuto dell'avatar personale, non linkata dal menu. */}
+      <Route path="/prova-avatar" component={ProvaAvatar} />
       <Route path="/contatti" component={Contatti} />
       <Route path="/officina-immagini" component={Officina} />
       <Route component={NotFound} />

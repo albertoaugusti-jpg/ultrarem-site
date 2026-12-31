@@ -98,6 +98,9 @@ services:
       - type: redirect
         source: /avatar
         destination: /avatar/
+      - type: redirect
+        source: /prova-avatar
+        destination: /prova-avatar/
       # Pagine degli avatar dei clienti: le serve la piattaforma. /avatar/ resta la pagina del sito.
       - type: rewrite
         source: /avatar/*
