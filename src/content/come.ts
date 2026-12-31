@@ -83,7 +83,7 @@ export const come = {
     "whyK": "Perché dura tanto",
     "whyT": "Il tempo non è un costo, è il metodo.",
     "why1": "Il tempo dà spazio ai ricordi, alle correzioni e ai dettagli che fanno tua una storia. Nei Marinai sono previste dieci ore con lo psicologo e dieci con il companion; nei Capitani trenta e trenta. Il risultato è il racconto che riconosci e approvi.",
-    "why2": "Tre modi di raccontarti, con i nomi della navigazione. Se passi dal Diario ai Marinai, quanto hai già speso per il Diario ti viene scalato; se passi dai Marinai ai Capitani, vale lo stesso per quanto hai già pagato per i Marinai.",
+    "why2": "Tre livelli, I naviganti, I marinai del tempo e I Capitani di lungo corso, formano un’unica scala: chi passa a un livello superiore versa soltanto la differenza, non si ricomincia da capo. Il Diario di bordo resta un prodotto a sé, con il suo abbonamento di consultazione.",
     "faqK": "Domande",
     "faqT": "Le cose che ci chiedono sempre.",
     "faq": [
@@ -109,7 +109,7 @@ export const come = {
       },
       {
         "q": "Posso fermarmi al Diario o passare a un altro percorso?",
-        "a": "Sì, il Diario ha valore anche da solo. Dal Diario ai Marinai ti viene scalato quanto hai già speso per il Diario; dai Marinai ai Capitani vale lo stesso per quanto hai già pagato per i Marinai. Abbonamenti e raccolte aggiuntive del Diario non rientrano nello sconto."
+        "a": "Sì. Tra I naviganti, I marinai del tempo e I Capitani di lungo corso c’è un’unica scala: chi passa a un livello superiore versa soltanto la differenza rispetto a quanto già pagato, non si ricomincia da capo. Il Diario di bordo resta invece un prodotto a sé, con il suo abbonamento di consultazione: non rientra in questa scala, né nel suo sconto."
       },
       {
         "q": "Che cosa rimane alla fine di un percorso certificato?",
@@ -218,7 +218,7 @@ export const come = {
     "whyK": "Why it takes so long",
     "whyT": "Time is not a cost, it is the method.",
     "why1": "Time makes room for memories, corrections and the details that make a story yours. The Marinai include ten hours with the psychologist and ten with the companion; the Capitani include thirty of each. The result is the narrative you recognise and approve.",
-    "why2": "Three ways to tell your story, with names inspired by seafaring. Moving from the Diario to the Marinai deducts what you already spent on the Diario; moving from the Marinai to the Capitani deducts what you already paid for the Marinai.",
+    "why2": "Three levels, I naviganti, I marinai del tempo and I Capitani di lungo corso, form a single ladder: moving to a higher level only costs the difference, you never start again from scratch. The Diario di bordo remains a separate product, with its own consultation subscription.",
     "faqK": "Questions",
     "faqT": "The things we are always asked.",
     "faq": [
@@ -244,7 +244,7 @@ export const come = {
       },
       {
         "q": "Can I stay with the Diary or move to another path?",
-        "a": "Yes, the Diary has value on its own. Moving to the Marinai deducts what you already spent on the Diary; moving from the Marinai to the Capitani deducts what you already paid for the Marinai. Diary subscriptions and additional gathering are not included in the deduction."
+        "a": "Yes. I naviganti, I marinai del tempo and I Capitani di lungo corso form a single ladder: moving to a higher level only costs the difference from what you already paid, you never start again from scratch. The Diario di bordo remains a separate product, with its own consultation subscription: it is not part of this ladder, nor of its deduction."
       },
       {
         "q": "What remains after a certified path?",
@@ -353,7 +353,7 @@ export const come = {
     "whyK": "Pourquoi c'est si long",
     "whyT": "Le temps n'est pas un coût, c'est la méthode.",
     "why1": "Le temps laisse place aux souvenirs, aux corrections et aux détails qui font votre histoire. Les Marinai comprennent dix heures avec le psychologue et dix avec le companion ; les Capitani, trente de chaque. Le résultat est le récit que vous reconnaissez et approuvez.",
-    "why2": "Trois façons de vous raconter, aux noms inspirés de la navigation. Du Diario aux Marinai, ce que vous avez déjà dépensé pour le Diario est déduit ; des Marinai aux Capitani, il en va de même pour ce que vous avez déjà payé pour les Marinai.",
+    "why2": "Trois niveaux, I naviganti, I marinai del tempo et I Capitani di lungo corso, forment une échelle unique : passer à un niveau supérieur ne coûte que la différence, on ne repart jamais de zéro. Le Diario di bordo reste un produit à part, avec son propre abonnement de consultation.",
     "faqK": "Questions",
     "faqT": "Ce qu'on nous demande toujours.",
     "faq": [
@@ -379,7 +379,7 @@ export const come = {
       },
       {
         "q": "Puis-je rester au Diario ou changer de parcours ?",
-        "a": "Oui, le Diario a sa valeur propre. Vers les Marinai, ce que vous avez déjà dépensé pour le Diario est déduit ; des Marinai aux Capitani, il en va de même pour ce que vous avez déjà payé pour les Marinai. Abonnements et collectes supplémentaires du Diario ne sont pas déduits."
+        "a": "Oui. I naviganti, I marinai del tempo et I Capitani di lungo corso forment une échelle unique : passer à un niveau supérieur ne coûte que la différence par rapport à ce qui a déjà été payé, on ne repart jamais de zéro. Le Diario di bordo reste en revanche un produit à part, avec son propre abonnement de consultation : il n’entre pas dans cette échelle, ni dans sa déduction."
       },
       {
         "q": "Que reste-t-il à la fin d’un parcours certifié ?",
@@ -488,7 +488,7 @@ export const come = {
     "whyK": "Warum es so lange dauert",
     "whyT": "Zeit ist kein Kostenfaktor, sie ist die Methode.",
     "why1": "Zeit schafft Raum für Erinnerungen, Korrekturen und die Details deiner Geschichte. Die Marinai umfassen zehn Stunden mit dem Psychologen und zehn mit dem Companion; die Capitani dreißig von beidem. Das Ergebnis ist die Erzählung, die du wiedererkennst und freigibst.",
-    "why2": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt. Beim Wechsel vom Diario zu den Marinai wird angerechnet, was du für das Diario bereits bezahlt hast; von den Marinai zu den Capitani gilt dasselbe für das, was du für die Marinai bereits bezahlt hast.",
+    "why2": "Drei Stufen, I naviganti, I marinai del tempo und I Capitani di lungo corso, bilden eine einzige Leiter: Beim Aufstieg in eine höhere Stufe zahlst du nur die Differenz, du fängst nie wieder von vorn an. Das Diario di bordo bleibt ein eigenständiges Produkt mit seinem eigenen Abfrage-Abonnement.",
     "faqK": "Fragen",
     "faqT": "Was wir immer wieder gefragt werden.",
     "faq": [
@@ -514,7 +514,7 @@ export const come = {
       },
       {
         "q": "Kann ich beim Diario bleiben oder wechseln?",
-        "a": "Ja, das Diario hat einen eigenständigen Wert. Beim Wechsel zu den Marinai wird angerechnet, was du für das Diario bereits bezahlt hast; von den Marinai zu den Capitani gilt dasselbe für das, was du für die Marinai bereits bezahlt hast. Diario-Abonnements und zusätzliche Sammlung werden nicht angerechnet."
+        "a": "Ja. I naviganti, I marinai del tempo und I Capitani di lungo corso bilden eine einzige Leiter: Beim Aufstieg in eine höhere Stufe zahlst du nur die Differenz zu dem, was du bereits bezahlt hast, du fängst nie wieder von vorn an. Das Diario di bordo bleibt dagegen ein eigenständiges Produkt mit seinem eigenen Abfrage-Abonnement: Es gehört nicht zu dieser Leiter und auch nicht zu ihrer Anrechnung."
       },
       {
         "q": "Was bleibt nach einem zertifizierten Weg?",

@@ -13,7 +13,7 @@ export const ladder = {
   "intro": "Tre modi di raccontarti, con i nomi della navigazione: I naviganti, I marinai del tempo, I Capitani di lungo corso.",
   "steps": [
     {
-      "tag": "Gradino 1 · personale · maggiorenni",
+      "tag": "Percorso personale · maggiorenni",
       "hidden": true,
       "name": "Diario di bordo",
       "sub": "Creazione del Diario · consultazione separata",
@@ -55,7 +55,8 @@ export const ladder = {
       "items": [
         "Autobiografia interattiva approvata dalla persona",
         "10 ore con lo psicologo e 10 ore di raccolta con il companion",
-        "Sintesi professionale, riprese essenziali e avatar semplice",
+        "Sintesi professionale, riprese essenziali e otto storie filmate, scelte insieme",
+        "Avatar con venti ore di conversazione comprese",
         "Voce dichiarata come sintetica; accessi secondo la volontà dell’autore"
       ],
       "note": "Il companion accompagna la raccolta e viene rimosso alla conclusione. Rimane l’autobiografia interattiva. Primo anno di custodia compreso."
@@ -70,8 +71,9 @@ export const ladder = {
       "items": [
         "Autobiografia interattiva approvata dalla persona",
         "30 ore con lo psicologo e 30 ore di raccolta con il companion",
-        "Sintesi professionale, riprese in studio e avatar",
-        "Elaborazione tridimensionale su richiesta",
+        "Sintesi professionale, riprese in studio con troupe completa e venti storie filmate, con video dedicati e regia curata",
+        "Avatar più ricco, con cinquanta ore di conversazione comprese; elaborazione tridimensionale su richiesta",
+        "Profilo pubblico compreso, su richiesta",
         "Voce dichiarata come sintetica; accessi secondo la volontà dell’autore"
       ],
       "note": "Il companion accompagna la raccolta e viene rimosso alla conclusione. Rimane l’autobiografia interattiva. Primo anno di custodia compreso."
@@ -132,13 +134,14 @@ export const who = {
       "ini": "MG",
       "name": "Dott. Michele Galgani",
       "role": "Psicologo e psicoterapeuta · la rete",
-      "text": "Costruisce la squadra che ti ascolterà: una selezione su base nazionale di venti psicologi e psicoterapeuti iscritti all'Albo, 48 ore di formazione sul protocollo di intervista e la supervisione sui primi casi.",
+      "text": "Costruisce la squadra che ti ascolterà: una selezione su base nazionale di venti psicologi e psicoterapeuti iscritti all'Albo, 48 ore di formazione su un protocollo di intervista che nasce da una letteratura già consolidata, e la supervisione sui primi casi.",
       "col": "#3d7a6b"
     }
   ],
   "method": {
     "k": "Il metodo",
     "t": "Un modello, non un programma.",
+    "p0": "Il modo di raccogliere e restituire una storia di vita non lo abbiamo inventato noi: si appoggia a una letteratura già ampia, sperimentata da decenni nella pratica clinica e di ricerca sulla raccolta autobiografica e sull’elaborazione del racconto di sé. La collaborazione con l’Università di Padova apre un capitolo nuovo, dedicato in modo specifico al sé digitale postumo, e parte il 1° novembre 2027: si aggiunge a una base già solida, non la sostituisce.",
     "p1": "Nei percorsi certificati lo psicologo ordina i racconti delle interviste e della raccolta con il companion, redige la sintesi e la restituisce alla persona. È l’autore a rileggere, correggere e approvare l’autobiografia. Alla conclusione il companion viene rimosso.",
     "p2": "La tecnologia è di QBT, fornitore tecnologico. Il valore sta nella qualità del dato e nella responsabilità della custodia."
   },

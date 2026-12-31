@@ -14,7 +14,7 @@ export const fr: HomeContent = {
     "intro": "Trois façons de vous raconter, aux noms inspirés de la navigation : I naviganti, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
-        "tag": "Échelon 1 · personnel · adultes",
+        "tag": "Parcours personnel · adultes",
         "hidden": true,
         "name": "Diario di bordo",
         "sub": "Création du Diario · consultation séparée",
@@ -56,7 +56,8 @@ export const fr: HomeContent = {
         "items": [
           "Autobiographie interactive approuvée par son auteur",
           "10 heures avec le psychologue et 10 heures de collecte avec le companion",
-          "Synthèse professionnelle, prises de vue essentielles et avatar simple",
+          "Synthèse professionnelle, prises de vue essentielles et huit histoires filmées, choisies ensemble",
+          "Avatar avec vingt heures de conversation comprises",
           "Voix annoncée comme synthétique ; accès selon la volonté de l’auteur"
         ],
         "note": "Le companion accompagne la collecte et est retiré à la fin du parcours. L’autobiographie interactive demeure. Première année de conservation comprise."
@@ -71,8 +72,9 @@ export const fr: HomeContent = {
         "items": [
           "Autobiographie interactive approuvée par son auteur",
           "30 heures avec le psychologue et 30 heures de collecte avec le companion",
-          "Synthèse professionnelle, prises de vue en studio et avatar",
-          "Modélisation tridimensionnelle sur demande",
+          "Synthèse professionnelle, tournage en studio complet et vingt histoires filmées, avec vidéos dédiées et réalisation soignée",
+          "Avatar plus riche, avec cinquante heures de conversation comprises ; modélisation tridimensionnelle sur demande",
+          "Profil public compris, sur demande",
           "Voix annoncée comme synthétique ; accès selon la volonté de l’auteur"
         ],
         "note": "Le companion accompagne la collecte et est retiré à la fin du parcours. L’autobiographie interactive demeure. Première année de conservation comprise."
@@ -131,13 +133,14 @@ export const fr: HomeContent = {
         "ini": "MG",
         "name": "Dr Michele Galgani",
         "role": "Psychologue et psychothérapeute · le réseau",
-        "text": "Il constitue l'équipe qui vous écoutera : une sélection nationale de vingt psychologues et psychothérapeutes inscrits à l'Ordre, 48 heures de formation au protocole d'entretien et la supervision des premiers cas.",
+        "text": "Il constitue l'équipe qui vous écoutera : une sélection nationale de vingt psychologues et psychothérapeutes inscrits à l'Ordre, 48 heures de formation à un protocole d'entretien fondé sur une littérature déjà établie, et la supervision des premiers cas.",
         "col": "#3d7a6b"
       }
     ],
     "method": {
       "k": "La méthode",
       "t": "Un modèle, pas un programme.",
+      "p0": "Nous n’avons pas inventé la façon de recueillir et de restituer une histoire de vie : elle s’appuie sur une littérature déjà abondante, éprouvée depuis des décennies dans la pratique clinique et la recherche sur la collecte autobiographique et sur l’élaboration du récit de soi. Le partenariat avec l’Université de Padoue ouvre un chapitre nouveau, consacré spécifiquement au soi numérique posthume, à partir du 1er novembre 2027 : il s’ajoute à une base déjà solide, il ne la remplace pas.",
       "p1": "Dans les parcours certifiés, le psychologue organise les entretiens et les récits recueillis par le companion, rédige la synthèse et la restitue à la personne. L’auteur relit, corrige et approuve son autobiographie. Le companion est retiré à la fin du parcours.",
       "p2": "La technologie est celle de QBT, fournisseur technologique. La valeur tient à la qualité de la donnée et à la responsabilité de la conservation."
     },

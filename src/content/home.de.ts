@@ -14,7 +14,7 @@ export const de: HomeContent = {
     "intro": "Drei Wege, deine Geschichte zu erzählen, mit Namen aus der Seefahrt: I naviganti, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
-        "tag": "Stufe 1 · persönlich · ab 18 Jahren",
+        "tag": "Persönlicher Weg · ab 18 Jahren",
         "hidden": true,
         "name": "Diario di bordo",
         "sub": "Erstellung des Diario · Abfrage gesondert",
@@ -56,7 +56,8 @@ export const de: HomeContent = {
         "items": [
           "Vom Autor freigegebene interaktive Autobiografie",
           "10 Stunden mit dem Psychologen und 10 Stunden Sammlung mit dem Companion",
-          "Professionelle Zusammenfassung, einfache Filmaufnahmen und einfacher Avatar",
+          "Professionelle Zusammenfassung, wesentliche Aufnahmen und acht gemeinsam ausgewählte gefilmte Geschichten",
+          "Avatar mit zwanzig enthaltenen Gesprächsstunden",
           "Als synthetisch gekennzeichnete Stimme; Zugang nach dem Willen des Autors"
         ],
         "note": "Der Companion begleitet die Sammlung und wird nach Abschluss entfernt. Die interaktive Autobiografie bleibt. Erstes Jahr Aufbewahrung enthalten."
@@ -71,8 +72,9 @@ export const de: HomeContent = {
         "items": [
           "Vom Autor freigegebene interaktive Autobiografie",
           "30 Stunden mit dem Psychologen und 30 Stunden Sammlung mit dem Companion",
-          "Professionelle Zusammenfassung, Studioaufnahmen und Avatar",
-          "Dreidimensionale Ausarbeitung auf Anfrage",
+          "Professionelle Zusammenfassung, vollständige Studioaufnahmen und zwanzig gefilmte Geschichten mit eigenen Videos und sorgfältiger Regie",
+          "Reichhaltigerer Avatar mit fünfzig enthaltenen Gesprächsstunden; dreidimensionale Ausarbeitung auf Anfrage",
+          "Öffentliches Profil auf Anfrage inbegriffen",
           "Als synthetisch gekennzeichnete Stimme; Zugang nach dem Willen des Autors"
         ],
         "note": "Der Companion begleitet die Sammlung und wird nach Abschluss entfernt. Die interaktive Autobiografie bleibt. Erstes Jahr Aufbewahrung enthalten."
@@ -131,13 +133,14 @@ export const de: HomeContent = {
         "ini": "MG",
         "name": "Dr. Michele Galgani",
         "role": "Psychologe und Psychotherapeut · das Netzwerk",
-        "text": "Er baut das Team auf, das dir zuhören wird: eine landesweite Auswahl von zwanzig in der Berufskammer eingetragenen Psychologen und Psychotherapeuten, 48 Stunden Schulung zum Interviewprotokoll und Supervision der ersten Fälle.",
+        "text": "Er baut das Team auf, das dir zuhören wird: eine landesweite Auswahl von zwanzig in der Berufskammer eingetragenen Psychologen und Psychotherapeuten, 48 Stunden Schulung zu einem Interviewprotokoll, das auf einer bereits etablierten Literatur beruht, und Supervision der ersten Fälle.",
         "col": "#3d7a6b"
       }
     ],
     "method": {
       "k": "Die Methode",
       "t": "Ein Modell, kein Programm.",
+      "p0": "Die Art, wie wir eine Lebensgeschichte sammeln und zurückgeben, haben wir nicht erfunden: Sie stützt sich auf eine bereits umfangreiche Literatur, die seit Jahrzehnten in der klinischen Praxis und der Forschung zur autobiografischen Sammlung und zur Verarbeitung der eigenen Lebenserzählung erprobt ist. Die Zusammenarbeit mit der Universität Padua eröffnet ein neues Kapitel, das sich speziell dem postmortalen digitalen Selbst widmet, und beginnt am 1. November 2027: Sie ergänzt eine bereits solide Grundlage, sie ersetzt sie nicht.",
       "p1": "In den zertifizierten Wegen ordnet der Psychologe Interviews und Companion-Erzählungen, erstellt die Zusammenfassung und gibt sie an die Person zurück. Du prüfst, korrigierst und genehmigst deine Autobiografie. Nach Abschluss wird der Companion entfernt.",
       "p2": "Die Technologie stammt von QBT, dem Technologielieferanten. Der Wert liegt in der Qualität der Daten und in der Verantwortung der Aufbewahrung."
     },

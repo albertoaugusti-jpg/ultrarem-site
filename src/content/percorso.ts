@@ -15,6 +15,8 @@ export const percorso = {
       [],
       []
     ],
+    "certifiedT": "Perché «certificato»",
+    "certifiedNote": "Lo chiamiamo così perché a condurre le interviste, ordinare il racconto e validarne la sintesi è sempre uno psicologo o psicoterapeuta iscritto all'Albo, selezionato su base nazionale e formato sul nostro protocollo: non basta l'intelligenza artificiale a raccontare una vita, serve chi sa ascoltarla. È lui o lei a restituirti il materiale da rileggere e approvare.",
     "includes": "Che cosa comprende",
     "feeK": "Dopo il primo anno",
     "next": "Il passo successivo",
@@ -40,6 +42,8 @@ export const percorso = {
       [],
       []
     ],
+    "certifiedT": "Why “certified”",
+    "certifiedNote": "We call it that because the interviews, the ordering of the account and the validation of its synthesis are always carried out by a psychologist or psychotherapist registered with the professional Order, selected nationwide and trained on our protocol: artificial intelligence alone is not enough to tell a life, it takes someone who knows how to listen to it. They are the one who hands you back the material to review and approve.",
     "includes": "What it includes",
     "feeK": "After the first year",
     "next": "The next step",
@@ -65,6 +69,8 @@ export const percorso = {
       [],
       []
     ],
+    "certifiedT": "Pourquoi « certifié »",
+    "certifiedNote": "Nous l'appelons ainsi parce que les entretiens, la mise en ordre du récit et la validation de sa synthèse sont toujours menés par un psychologue ou un psychothérapeute inscrit à l'Ordre, sélectionné à l'échelle nationale et formé à notre protocole : l'intelligence artificielle seule ne suffit pas à raconter une vie, il faut quelqu'un qui sache l'écouter. C'est cette personne qui vous restitue le matériau à relire et à approuver.",
     "includes": "Ce que cela comprend",
     "feeK": "Après la première année",
     "next": "L'étape suivante",
@@ -90,6 +96,8 @@ export const percorso = {
       [],
       []
     ],
+    "certifiedT": "Warum „zertifiziert“",
+    "certifiedNote": "Wir nennen es so, weil die Interviews, die Ordnung der Erzählung und die Validierung ihrer Zusammenfassung immer von einem in der Berufskammer eingetragenen Psychologen oder Psychotherapeuten durchgeführt werden, landesweit ausgewählt und auf unser Protokoll geschult: Künstliche Intelligenz allein genügt nicht, um ein Leben zu erzählen, es braucht jemanden, der zuzuhören versteht. Diese Person gibt dir das Material zum Lesen und Genehmigen zurück.",
     "includes": "Was enthalten ist",
     "feeK": "Nach dem ersten Jahr",
     "next": "Der nächste Schritt",

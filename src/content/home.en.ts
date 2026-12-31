@@ -14,7 +14,7 @@ export const en: HomeContent = {
     "intro": "Three ways to tell your story, with names inspired by seafaring: I naviganti, I marinai del tempo, I Capitani di lungo corso.",
     "steps": [
       {
-        "tag": "Step 1 · personal · adults only",
+        "tag": "Personal path · adults only",
         "hidden": true,
         "name": "Diario di bordo",
         "sub": "Diary creation · consultation separate",
@@ -56,7 +56,8 @@ export const en: HomeContent = {
         "items": [
           "Interactive autobiography approved by its author",
           "10 hours with a psychologist and 10 hours of gathering with the companion",
-          "Professional synthesis, essential filming and a simple avatar",
+          "Professional synthesis, essential filming and eight filmed stories, chosen together",
+          "Avatar with twenty hours of conversation included",
           "Voice clearly disclosed as synthetic; access as directed by the author"
         ],
         "note": "The companion supports gathering and is removed when the work is complete. The interactive autobiography remains. First year of custody included."
@@ -71,8 +72,9 @@ export const en: HomeContent = {
         "items": [
           "Interactive autobiography approved by its author",
           "30 hours with a psychologist and 30 hours of gathering with the companion",
-          "Professional synthesis, studio filming and an avatar",
-          "Three-dimensional rendering on request",
+          "Professional synthesis, full studio filming and twenty filmed stories, with dedicated videos and curated direction",
+          "A richer avatar, with fifty hours of conversation included; three-dimensional rendering on request",
+          "Public profile included, on request",
           "Voice clearly disclosed as synthetic; access as directed by the author"
         ],
         "note": "The companion supports gathering and is removed when the work is complete. The interactive autobiography remains. First year of custody included."
@@ -131,13 +133,14 @@ export const en: HomeContent = {
         "ini": "MG",
         "name": "Dr. Michele Galgani",
         "role": "Psychologist and psychotherapist · the network",
-        "text": "He is building the team that will listen to you: a nationwide selection of twenty psychologists and psychotherapists registered with the professional Order, 48 hours of training on the interview protocol and supervision of the first cases.",
+        "text": "He is building the team that will listen to you: a nationwide selection of twenty psychologists and psychotherapists registered with the professional Order, 48 hours of training on an interview protocol grounded in an already established literature, and supervision of the first cases.",
         "col": "#3d7a6b"
       }
     ],
     "method": {
       "k": "The method",
       "t": "A model, not a programme.",
+      "p0": "We did not invent the way we gather and return a life story: it rests on an already broad literature, tested for decades in clinical practice and research on autobiographical gathering and on working through one’s own account of self. The partnership with the University of Padua opens a new chapter, specifically dedicated to the posthumous digital self, starting on 1 November 2027: it adds to an already solid foundation, it does not replace it.",
       "p1": "In the certified paths, the psychologist organises the interviews and companion recordings, prepares a professional synthesis and returns it to the author. You review, correct and approve your autobiography. The companion is removed when the work is complete.",
       "p2": "The technology is by QBT, technology supplier. The value lies in the quality of the data and in the responsibility of custody."
     },

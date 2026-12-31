@@ -35,6 +35,12 @@ export default function Percorso() {
         </Sec>
       )}
 
+      {certified && (
+        <Sec k={t.whyK} title={t.certifiedT}>
+          <Prose><p>{t.certifiedNote}</p></Prose>
+        </Sec>
+      )}
+
       <Sec k={t.includes} bg={t.body[i]?.length > 0 ? PALE : "#fff"}>
         <Cols gap={40}>
           <div style={{ flex: "1 1 320px" }}>

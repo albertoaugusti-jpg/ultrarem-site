@@ -39,6 +39,9 @@ services:
         source: /percorsi/diario-di-bordo
         destination: /percorsi/diario-di-bordo/
       - type: redirect
+        source: /percorsi/i-naviganti
+        destination: /percorsi/i-naviganti/
+      - type: redirect
         source: /percorsi/i-marinai-del-tempo
         destination: /percorsi/i-marinai-del-tempo/
       - type: redirect

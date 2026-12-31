@@ -37,6 +37,7 @@ export default function Fondatori() {
 
       <Sec k={c.methodK} title={who.method.t} dark>
         <Prose>
+          <p>{who.method.p0}</p>
           <p>{who.method.p1}</p>
           <p>{who.method.p2}</p>
         </Prose>

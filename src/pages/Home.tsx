@@ -927,6 +927,17 @@ export default function Home() {
                               Leggi la mia storia ↓
                             </span>
                           </a>
+                          <p
+                            style={{
+                              margin: "6px 0 0",
+                              fontFamily: COURIER,
+                              fontSize: 10.5,
+                              letterSpacing: "0.03em",
+                              opacity: 0.7,
+                            }}
+                          >
+                            Personaggio di fantasia
+                          </p>
                         </figure>
                       )}
                     </div>
