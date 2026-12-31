@@ -44,13 +44,15 @@ const vbtn = (bg: string, fg: string, border?: string): CSSProperties => ({ ...b
 const vRule = (color = V_GOLD): CSSProperties => ({ width: 56, height: 3, background: color, margin: "10px 0 0" });
 
 const GUIDES = [
+  null, // Diario di bordo: card nascosta dalla vetrina, non serve un racconto qui
   {
+    // Racconto nato per il Diario di bordo; resta agganciato al personaggio (Steno),
+    // mostrato ora qui perché I naviganti ha preso il posto di Diario come primo gradino visibile.
     name: "Steno",
     image: "guida-diario.png",
     pdf: "/Steno_e_la_Balena.pdf",
     title: "Steno e la Balena",
   },
-  null, // I naviganti: nessun racconto guida ancora scritto per questo gradino
   {
     name: "Nemo",
     image: "guida-marinai.png",
