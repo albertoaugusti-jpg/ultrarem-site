@@ -155,6 +155,32 @@ services:
       - key: AVATAR_BUDGET_KEY
         sync: false
 
+  # TEMPORANEO: copia dal vecchio database al nuovo, avviata a mano. Si toglie a copia verificata.
+  - type: cron
+    name: copia-db-ultrarem
+    runtime: python
+    region: frankfurt
+    plan: starter
+    schedule: "0 0 1 12 *"
+    buildCommand: curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj bin/micromamba && ./bin/micromamba create -y -p $PWD/pg -c conda-forge "postgresql=18" && ./pg/bin/pg_dump --version
+    startCommand: bash scripts/copia-db.sh
+    envVars:
+      - key: OLD_URL
+        fromDatabase:
+          name: ultrarem-trial-db
+          property: connectionString
+      - key: NEW_URL
+        fromDatabase:
+          name: ultrarem-db
+          property: connectionString
+
 databases:
   - name: ultrarem-trial-db
     plan: basic_256mb
+  # La misura va sempre indicata: senza, Render assegna 15 GB. Si può aumentare, mai ridurre.
+  - name: ultrarem-db
+    region: frankfurt
+    plan: basic_256mb
+    diskSizeGB: 1
+    postgresMajorVersion: "18"
+    ipAllowList: []
