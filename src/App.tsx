@@ -239,7 +239,7 @@ function Analytics() {
         setMarketingDraft(marketing === "accepted");
         setOpen(true);
       }}
-        className="fixed top-3 left-3 z-40 rounded border border-neutral-300 bg-white px-3 py-1 text-xs text-neutral-800">
+        className="fixed top-3 left-3 z-[60] rounded border border-neutral-300 bg-white px-3 py-1 text-xs text-neutral-800">
         {isItalian ? "Preferenze cookie" : "Cookie preferences"}
       </button>
     );
@@ -247,7 +247,7 @@ function Analytics() {
 
   return (
     <section aria-label={isItalian ? "Preferenze cookie" : "Cookie preferences"}
-      className="fixed inset-x-3 top-3 z-50 max-h-[85dvh] max-w-lg overflow-y-auto rounded-lg border border-neutral-300 bg-white p-3.5 text-sm text-neutral-900 shadow-lg">
+      className="fixed inset-x-3 top-3 z-[60] max-h-[85dvh] max-w-lg overflow-y-auto rounded-lg border border-neutral-300 bg-white p-3.5 text-sm text-neutral-900 shadow-lg">
       <p className="font-semibold">{isItalian ? "Preferenze cookie" : "Cookie preferences"}</p>
       <p className="mt-1">{isItalian
         ? "Scegli quali strumenti facoltativi autorizzare. Puoi cambiare scelta in qualsiasi momento."
